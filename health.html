@@ -100,28 +100,23 @@
         services: [
           { name: 'Video Interview', url: 'https://videointerview.hireparamount.com/', checkUrl: 'https://videointerview.hireparamount.com/health', description: 'Candidate video interview recording and review.', kind: 'Assessment' },
           { name: 'Solix Assessment Hub', url: 'https://solix.hireparamount.com/', checkUrl: 'https://solix.hireparamount.com/health', description: 'Survey, both screening assessments, speed test and recorded video interview.', kind: 'Assessment' },
-          { name: 'Attendance Hub', url: 'https://hireparamount.eastus.cloudapp.azure.com/attendanceHub/', checkUrl: 'https://hireparamount.eastus.cloudapp.azure.com/attendanceHub/api/health', description: 'Paramount team attendance automation and reporting.', kind: 'VM App' },
           { name: 'Internet Speed Test', url: 'https://speedtest.hireparamount.com/', checkUrl: 'https://speedtest.hireparamount.com/health', description: 'Candidate internet speed verification.', kind: 'Assessment' },
           { name: 'Typing Assessment', url: 'https://hireparamount.eastus.cloudapp.azure.com/typingAssessment/', checkUrl: 'https://hireparamount.eastus.cloudapp.azure.com/typingAssessment/health', description: 'Typing speed and accuracy test.', kind: 'VM App' },
           { name: 'Computer Assessment', url: 'https://hireparamount.eastus.cloudapp.azure.com/computerAssessment/', checkUrl: 'https://hireparamount.eastus.cloudapp.azure.com/computerAssessment/health', description: 'Basic computer-literacy assessment.', kind: 'VM App' },
           { name: 'Comprehension Assessment', url: 'https://hireparamount.eastus.cloudapp.azure.com/comprehensionAssessment/', checkUrl: 'https://hireparamount.eastus.cloudapp.azure.com/comprehensionAssessment/health', description: 'Insurance concept comprehension assessment.', kind: 'VM App' },
           { name: 'Sales & Customer Service Assessment', url: 'https://hireparamount.eastus.cloudapp.azure.com/salesAssessment/', checkUrl: 'https://hireparamount.eastus.cloudapp.azure.com/salesAssessment/health', description: 'Sales and customer-service knowledge check.', kind: 'VM App' },
-          { name: 'Sales Assessment Hub', url: 'https://hireparamount.eastus.cloudapp.azure.com/hub_salesAssessment/', checkUrl: 'https://hireparamount.eastus.cloudapp.azure.com/hub_salesAssessment/health', description: 'Bundled assessment hub for sales roles.', kind: 'VM App' },
           { name: 'License Agent Hub', url: 'https://hireparamount.eastus.cloudapp.azure.com/hub_licenseAssessment/', checkUrl: 'https://hireparamount.eastus.cloudapp.azure.com/hub_licenseAssessment/health', description: 'Bundled assessment hub for license-agent roles.', kind: 'VM App' },
           { name: 'Candidate Survey', url: 'https://survey.hireparamount.com/', checkUrl: 'https://survey.hireparamount.com/health', description: 'Candidate profile and preference survey.', kind: 'Survey' },
           { name: 'AEP Licensed Agent Survey', url: 'https://apply.hireparamount.com/', checkUrl: 'https://apply.hireparamount.com/api/health', description: 'AEP pre-screening and booking flow.', kind: 'Survey' },
-          { name: 'Employment Verification', url: 'https://paramount-employment-app.azurewebsites.net/', checkUrl: 'https://paramount-employment-app.azurewebsites.net/health', description: 'Candidate employment verification submissions.', kind: 'Verification' },
           { name: 'Computer Diagnostic', url: 'https://www.hireparamount.com/computer-diagnostic', checkUrl: 'https://www.hireparamount.com/computer-diagnostic', description: 'Download page for the computer diagnostic tool.', kind: 'Download' }
         ]
       },
       {
         containerId: 'internalCards',
         services: [
-          { name: 'CST Portal', url: 'https://cst.hireparamount.com/', checkUrl: 'https://cst.hireparamount.com/api/health', description: 'Client services and operations portal.', kind: 'Internal' },
           { name: 'PIN Badge System', url: 'https://pin.hireparamount.com/', checkUrl: 'https://pin.hireparamount.com/api/health', description: 'NFC conference badge issuing and contact profiles.', kind: 'Badge' },
           { name: 'Resume Formatter', url: 'https://paramount-resume-formatter-app.azurewebsites.net/', checkUrl: 'https://paramount-resume-formatter-app.azurewebsites.net/health', description: 'Reformats candidate resumes into the Paramount template.', kind: 'Internal' },
           { name: 'Bullhorn Job Open Report', url: 'https://paramount-bullhorn-reporter-app.azurewebsites.net/', checkUrl: 'https://paramount-bullhorn-reporter-app.azurewebsites.net/health', description: 'Reporting on open Bullhorn job orders.', kind: 'Report' },
-          { name: 'Duplicate Candidates', url: '', description: 'Desktop/script automation. No public health endpoint.', kind: 'Script', manual: true },
           { name: 'Tearsheet Automation', url: '', description: 'Desktop/script automation. No public health endpoint.', kind: 'Script', manual: true }
         ]
       }
