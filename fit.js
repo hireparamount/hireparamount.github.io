@@ -19,20 +19,31 @@
     if (end) result();
     if (focus) { var h = end ? id("result-title") : all[n].querySelector("h2"); h.tabIndex = -1; h.focus({ preventScroll: true }); scrollTo(0, 0); }
   }
-  function missing() { return needs.filter(function (x, i) { return x && needs.indexOf(x) === i; }); }
+  /* An answer that starts with "?" is something the person does not know. */
+  function pick(unsure) { return needs.filter(function (x, i) { return x && (x.charAt(0) === "?") === unsure && needs.indexOf(x) === i; }).map(function (x) { return x.replace("?", ""); }); }
+  function fill(where, list) {
+    id(where).replaceChildren.apply(id(where), list.map(function (x) { var li = d.createElement("li"); li.textContent = x.charAt(0).toUpperCase() + x.slice(1); return li; }));
+    id(where).hidden = id(where === "missing" ? "result-text" : "unsure-text").hidden = !list.length;
+  }
   function result() {
-    var list = missing(), none = !list.length;
-    id("result-title").textContent = none ? "Good. You have what most jobs need." : "Some things are missing.";
+    var list = pick(false), open = pick(true), none = !list.length && !open.length;
+    fill("missing", list); fill("unsure", open);
+    id("result-title").textContent = none ? "Good. You have what most jobs need." : list.length ? "Some things are missing." : "Almost. Something to find out first.";
     id("result-text").textContent = none ? "Next: open our computer check on that computer. It takes about 2 minutes." : "Most jobs from home also need:";
-    id("missing").replaceChildren.apply(id("missing"), list.map(function (x) { var li = d.createElement("li"); li.textContent = x.charAt(0).toUpperCase() + x.slice(1); return li; }));
-    id("missing").hidden = id("wait").hidden = none;
+    if (none) id("result-text").hidden = false;
+    id("winver").hidden = open.indexOf("the Windows version") < 0;
+    id("wait").hidden = none;
     id("check").hidden = id("good").hidden = !none; id("copy-list").hidden = none;
     id("copied").replaceChildren();
   }
+  /* The second half of a double click must not press what just appeared under the pointer. */
+  id("main").addEventListener("click", function (e) {
+    if (Date.now() - since < 500) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
   all.forEach(function (q, i) {
     q.addEventListener("click", function (e) {
       var b = e.target.closest("[data-need]");
-      if (!b || Date.now() - since < 500) return; /* the second half of a double click */
+      if (!b) return;
       q.querySelectorAll("[data-need]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
       needs[i] = b.getAttribute("data-need");
       history.pushState({ n: i + 1 }, "");
@@ -46,8 +57,9 @@
     history.pushState({ n: 0 }, ""); show(0, true);
   });
   function copy() {
-    var list = missing(), says = d.createElement("p"), shown = d.createElement("p");
-    var text = "Hi, I looked at what I have for a job from home. " + (list.length ? "I do not have:\n- " + list.join("\n- ") + "\nIs that a problem for the job?"
+    var list = pick(false), open = pick(true), says = d.createElement("p"), shown = d.createElement("p");
+    var text = "Hi, I looked at what I have for a job from home. " + (list.length || open.length
+      ? (list.length ? "I do not have:\n- " + list.join("\n- ") + "\n" : "") + (open.length ? "I am not sure about:\n- " + open.join("\n- ") + "\n" : "") + (list.length ? "Is that a problem for the job?" : "I have the other things.")
       : "I have a Windows 11 computer, an internet cable, a USB headset, a webcam, a quiet room and a second screen.");
     shown.className = "app-message pm-pre"; shown.textContent = text;
     function done(ok) {

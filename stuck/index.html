@@ -28,7 +28,7 @@
 
   <main id="main" class="pm-one">
     <h1>Stuck?</h1>
-    <p>Press what happened.</p>
+    <p>Press what happened.<span id="still" hidden> Still stuck? The button at the bottom writes a message for your recruiter.</span></p>
     <div class="app-folds" id="topics">
       <details class="pm-details" name="stuck"><summary data-pm="stuck_no_email"><h2 class="app-summary">It does not know my email</h2></summary>
         <div class="pm-details__body" id="no-email">
@@ -112,9 +112,9 @@
       <details class="pm-details" name="stuck"><summary data-pm="stuck_call"><h2 class="app-summary">Nobody is in the call</h2></summary>
         <div class="pm-details__body" id="call">
           <ol>
-            <li>Wait 10 minutes. Somebody has to let you in.</li>
-            <li>Close it and open the link again. <a href="/call/">How to join a call</a></li>
-            <li>Still nobody? Write to your recruiter and stay in the call.</li>
+            <li>Somebody has to let you in. Wait until 10 minutes after the start time.</li>
+            <li>Still nobody? Write to your recruiter that you are there, and stay in the call.</li>
+            <li>Did Teams close the call? Open the link again. <a href="/call/">How to join a call</a></li>
           </ol>
         </div></details>
       <details class="pm-details" name="stuck"><summary data-pm="stuck_other"><h2 class="app-summary">Something else</h2></summary>
@@ -126,7 +126,6 @@
           </ol>
         </div></details>
     </div>
-    <p>Still stuck? The button below writes a message for your recruiter.</p>
     <div id="message" class="pm-block" role="status"></div>
     <div class="pm-actions">
       <button class="pm-btn" type="button" id="copy-message" data-pm="copy_message" hidden>Copy a message for my recruiter</button>

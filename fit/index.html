@@ -40,7 +40,7 @@
       <div class="pm-choices pm-choices--list">
         <button class="pm-choice" type="button" data-need="" data-pm="answer" aria-pressed="false">Yes, with Windows 11</button>
         <button class="pm-choice" type="button" data-need="a Windows 11 computer (I have an older Windows)" data-pm="answer" aria-pressed="false">Yes, with an older Windows</button>
-        <button class="pm-choice" type="button" data-need="a Windows 11 computer (I do not know which Windows I have)" data-pm="answer" aria-pressed="false">Yes, but I do not know which Windows</button>
+        <button class="pm-choice" type="button" data-need="?the Windows version" data-pm="answer" aria-pressed="false">Yes, but I do not know which Windows</button>
         <button class="pm-choice" type="button" data-need="a Windows 11 computer (I have a Mac, Chromebook or tablet)" data-pm="answer" aria-pressed="false">A Mac, Chromebook or tablet</button>
         <button class="pm-choice" type="button" data-need="a Windows 11 computer (I have no computer)" data-pm="answer" aria-pressed="false">No computer</button>
       </div>
@@ -51,7 +51,7 @@
       <div class="pm-choices pm-choices--list">
         <button class="pm-choice" type="button" data-need="" data-pm="answer" aria-pressed="false">Yes</button>
         <button class="pm-choice" type="button" data-need="an internet cable from the router to the computer" data-pm="answer" aria-pressed="false">No, only Wi-Fi</button>
-        <button class="pm-choice" type="button" data-need="an internet cable from the router to the computer (I am not sure)" data-pm="answer" aria-pressed="false">I do not know</button>
+        <button class="pm-choice" type="button" data-need="?an internet cable from the router to the computer" data-pm="answer" aria-pressed="false">I do not know</button>
       </div>
     </section>
     <section class="pm-block app-question" data-question="headset">
@@ -90,6 +90,9 @@
       <h1 tabindex="-1" id="result-title"></h1>
       <p id="result-text"></p>
       <ul id="missing"></ul>
+      <p id="unsure-text">Please find out:</p>
+      <ul id="unsure"></ul>
+      <p id="winver">To see your Windows: on that computer, press the Windows key and R together. Type <strong>winver</strong> and press Enter. Most jobs need Windows 11.</p>
       <p id="wait"><strong>Please do not buy anything yet.</strong> Ask your recruiter first. Every job is different, and some companies send you a computer.</p>
       <p id="good"><button class="pm-link" type="button" id="copy-good" data-pm="copy_message">Copy this for my recruiter</button></p>
       <p id="again"><button class="pm-link" type="button" data-pm="start_again">Start again</button></p>
