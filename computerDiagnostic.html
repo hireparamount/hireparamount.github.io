@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://errors.hireparamount.com/_pm/; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Computer Diagnostic · Paramount</title>
   <meta name="description" content="Check the Windows computer and internet you will use for your work-from-home job. About 2 minutes, nothing stays installed.">
   <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="/app.css">
   <script src="/pm/paramount.js?v=1.1.0" defer></script>
   <script src="/site.js" defer></script>
+  <script src="/usage.js" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="diagnostic" data-step="opened" async></script>
 </head>
 <body class="pm-page">
   <a class="pm-skip" href="#main">Skip to content</a>
@@ -33,44 +34,44 @@
     </div>
 
     <!-- site.js shows one of these when the visitor is not on Windows. The download stays on the page. -->
-    <div class="pm-alert pm-alert--warning" data-device="mac" hidden>
+    <div class="pm-alert pm-alert--warning" data-device="mac" data-pm-step="on_mac" hidden>
       <div class="pm-alert__body pm-stack pm-stack--sm">
         <h2 class="pm-alert__title">This looks like a Mac. The app only opens on Windows.</h2>
         <p>Use the check in your browser instead. Open it in Google Chrome or Microsoft Edge. Then tell your recruiter that you have a Mac, because some jobs need a Windows computer.</p>
-        <p><a class="pm-btn" href="https://readiness.hireparamount.com/check">Open the browser check</a></p>
+        <p><a class="pm-btn" href="https://readiness.hireparamount.com/check" data-pm="browser_check">Open the browser check</a></p>
       </div>
     </div>
-    <div class="pm-alert pm-alert--warning" data-device="chromebook" hidden>
+    <div class="pm-alert pm-alert--warning" data-device="chromebook" data-pm-step="on_chromebook" hidden>
       <div class="pm-alert__body pm-stack pm-stack--sm">
         <h2 class="pm-alert__title">This looks like a Chromebook. The app only opens on Windows.</h2>
         <p>Use the check in your browser instead. Then tell your recruiter that you have a Chromebook, because some jobs need a Windows computer.</p>
-        <p><a class="pm-btn" href="https://readiness.hireparamount.com/check">Open the browser check</a></p>
+        <p><a class="pm-btn" href="https://readiness.hireparamount.com/check" data-pm="browser_check">Open the browser check</a></p>
       </div>
     </div>
-    <div class="pm-alert pm-alert--warning" data-device="mobile" hidden>
+    <div class="pm-alert pm-alert--warning" data-device="mobile" data-pm-step="on_mobile" hidden>
       <div class="pm-alert__body pm-stack pm-stack--sm">
         <h2 class="pm-alert__title">This looks like a phone or tablet. Please open this page on your computer.</h2>
         <p>We need to check the computer you will work on. Send this link to yourself and open it there.</p>
-        <p><button class="pm-btn" type="button" data-pm-copy="https://hireparamount.github.io/computerDiagnostic.html">Copy the link</button></p>
+        <p><button class="pm-btn" type="button" data-pm-copy="https://hireparamount.github.io/computerDiagnostic.html" data-pm="copy_page">Copy the link</button></p>
       </div>
     </div>
-    <div class="pm-alert pm-alert--warning" data-device="other" hidden>
+    <div class="pm-alert pm-alert--warning" data-device="other" data-pm-step="on_other" hidden>
       <div class="pm-alert__body pm-stack pm-stack--sm">
         <h2 class="pm-alert__title">This does not look like a Windows computer. The app only opens on Windows.</h2>
         <p>Use the check in your browser instead. Then tell your recruiter which computer you have.</p>
-        <p><a class="pm-btn" href="https://readiness.hireparamount.com/check">Open the browser check</a></p>
+        <p><a class="pm-btn" href="https://readiness.hireparamount.com/check" data-pm="browser_check">Open the browser check</a></p>
       </div>
     </div>
 
     <!-- Version card: for a new version change the version, the date and the size here, and in executableProjects.html. -->
     <section class="pm-card pm-card--raised pm-stack" aria-labelledby="download">
       <div class="pm-card__header"><h2 class="pm-card__title" id="download">Download the app</h2><span class="pm-badge pm-badge--info">Windows 10 and 11 only</span></div>
-      <a class="pm-btn pm-btn--lg pm-btn--block" id="download-app" href="/executables/Paramount Computer Diagnostics.exe" download="Paramount Computer Diagnostics.exe">Download for Windows</a>
+      <a class="pm-btn pm-btn--lg pm-btn--block" id="download-app" data-pm="download" href="/executables/Paramount Computer Diagnostics.exe" download="Paramount Computer Diagnostics.exe">Download for Windows</a>
       <p class="pm-small pm-muted">Version 1.11 &middot; Last updated: December 23, 2026 &middot; 23 MB</p>
       <ul>
         <li><strong>Your recruiter sent you a personal link?</strong> Open that link and download the app there. Then you do not need to type your email.</li>
-        <li><strong>Mac, Chromebook, tablet or phone?</strong> The app will not open there. <a href="#not-windows">See what to do instead</a>.</li>
-        <li><strong>Blocked, or a warning?</strong> <a href="#warning">See how to open it</a>.</li>
+        <li><strong>Mac, Chromebook, tablet or phone?</strong> The app will not open there. <a href="#not-windows" data-pm="see_not_windows">See what to do instead</a>.</li>
+        <li><strong>Blocked, or a warning?</strong> <a href="#warning" data-pm="see_warning">See how to open it</a>.</li>
       </ul>
     </section>
 
@@ -92,15 +93,15 @@
       <h2 id="warning">If the download is blocked or will not open</h2>
       <p>Browsers and Windows often warn about a new program that not many people have downloaded yet. Our app is signed, so Windows shows the publisher as Paramount Staffing, LLC. If you see another name, do not open the file and tell your recruiter.</p>
       <div class="pm-stack pm-stack--sm">
-        <details class="pm-details" open><summary><h3 class="app-summary">Windows says "Windows protected your PC"</h3></summary>
+        <details class="pm-details" open><summary data-pm="warning_windows"><h3 class="app-summary">Windows says "Windows protected your PC"</h3></summary>
           <div class="pm-details__body"><ol><li>Choose <strong>More info</strong>.</li><li>Check that the publisher is Paramount Staffing, LLC.</li><li>Choose <strong>Run anyway</strong>.</li></ol></div></details>
-        <details class="pm-details"><summary><h3 class="app-summary">Edge says the file "isn't commonly downloaded"</h3></summary>
+        <details class="pm-details"><summary data-pm="warning_edge"><h3 class="app-summary">Edge says the file "isn't commonly downloaded"</h3></summary>
           <div class="pm-details__body"><ol><li>Open your downloads: press Ctrl and J.</li><li>Point at the file, choose the three dots, then <strong>Keep</strong>.</li><li>Choose <strong>Show more</strong>, then <strong>Keep anyway</strong>.</li></ol></div></details>
-        <details class="pm-details"><summary><h3 class="app-summary">Chrome blocks the download</h3></summary>
+        <details class="pm-details"><summary data-pm="warning_chrome"><h3 class="app-summary">Chrome blocks the download</h3></summary>
           <div class="pm-details__body"><ol><li>Open your downloads: press Ctrl and J.</li><li>Next to the file, choose <strong>Keep</strong> or <strong>Download suspicious file</strong>. The words depend on your version of Chrome.</li></ol></div></details>
-        <details class="pm-details"><summary><h3 class="app-summary">There is no "Run anyway", or Windows only allows apps from the Store</h3></summary>
+        <details class="pm-details"><summary data-pm="warning_no_run"><h3 class="app-summary">There is no "Run anyway", or Windows only allows apps from the Store</h3></summary>
           <div class="pm-details__body"><p>A computer from an employer or a school can block new programs. Use your own computer if you can.</p><p>Windows in S mode only opens apps from the Microsoft Store. To leave S mode, open Settings, System, Activation (on Windows 10: Settings, Update &amp; Security, Activation) and follow the link to the Store. It is free, but you cannot go back to S mode later.</p></div></details>
-        <details class="pm-details"><summary><h3 class="app-summary">Nothing happens, or something else is wrong</h3></summary>
+        <details class="pm-details"><summary data-pm="warning_other"><h3 class="app-summary">Nothing happens, or something else is wrong</h3></summary>
           <div class="pm-details__body"><p>Download the file again and open it from your Downloads folder. If it still does not open, tell your recruiter which message you see. A photo of the screen helps.</p></div></details>
       </div>
     </section>
@@ -112,7 +113,7 @@
           <h3 class="pm-card__title">Mac or Chromebook</h3>
           <p>Use the check in your browser. It takes about a minute and installs nothing. It needs Google Chrome or Microsoft Edge.</p>
           <p>Then tell your recruiter which computer you have. Some jobs need a Windows computer.</p>
-          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="https://readiness.hireparamount.com/check">Open the browser check</a></div>
+          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="https://readiness.hireparamount.com/check" data-pm="browser_check">Open the browser check</a></div>
         </div>
         <div class="pm-card">
           <h3 class="pm-card__title">Tablet or phone</h3>
@@ -127,21 +128,21 @@
       <h2 id="help-title">Help with messages in the app</h2>
       <p>Press the message you see. Still stuck? Ask your recruiter.</p>
       <div class="pm-stack pm-stack--sm">
-        <details class="pm-details"><summary><h3 class="app-summary">We could not reach the internet</h3></summary>
+        <details class="pm-details"><summary data-pm="help_internet"><h3 class="app-summary">We could not reach the internet</h3></summary>
           <div class="pm-details__body"><p>Check your connection, plug in a network cable if you can, and press Start again.</p></div></details>
-        <details class="pm-details"><summary><h3 class="app-summary">The two email addresses do not match</h3></summary>
+        <details class="pm-details"><summary data-pm="help_email"><h3 class="app-summary">The two email addresses do not match</h3></summary>
           <div class="pm-details__body"><p>Type the same address in both boxes. Capital letters and extra spaces do not matter.</p></div></details>
-        <details class="pm-details"><summary><h3 class="app-summary">We do not recognize that code</h3></summary>
+        <details class="pm-details"><summary data-pm="help_code"><h3 class="app-summary">We do not recognize that code</h3></summary>
           <div class="pm-details__body"><p>Check the code in your recruiter&#39;s email and type it again. If it still does not work, leave the box blank, run the check, and tell your recruiter.</p></div></details>
-        <details class="pm-details"><summary><h3 class="app-summary">We could not test your internet speed</h3></summary>
+        <details class="pm-details"><summary data-pm="help_speed"><h3 class="app-summary">We could not test your internet speed</h3></summary>
           <div class="pm-details__body"><p>Press Check again. If it still does not work, press Send results anyway. Your recruiter will follow up.</p></div></details>
-        <details class="pm-details"><summary><h3 class="app-summary">Something went wrong while checking</h3></summary>
+        <details class="pm-details"><summary data-pm="help_failed"><h3 class="app-summary">Something went wrong while checking</h3></summary>
           <div class="pm-details__body"><p>Press Check again. If it happens again, ask your recruiter.</p></div></details>
-        <details class="pm-details"><summary><h3 class="app-summary">We could not send your results</h3></summary>
+        <details class="pm-details"><summary data-pm="help_send"><h3 class="app-summary">We could not send your results</h3></summary>
           <div class="pm-details__body"><p>Check your internet and press Send results again. You do not need to run the check again.</p></div></details>
-        <details class="pm-details"><summary><h3 class="app-summary">That link code has run out or has been used</h3></summary>
+        <details class="pm-details"><summary data-pm="help_link_code_used"><h3 class="app-summary">That link code has run out or has been used</h3></summary>
           <div class="pm-details__body"><p>A link code works once, for 20 minutes. On the page your recruiter&#39;s link opened, press Get a new code and type the new one in the app&#39;s Link code box. If that page says your link has timed out, open the link from your recruiter again.</p></div></details>
-        <details class="pm-details"><summary><h3 class="app-summary">We do not recognize that link code</h3></summary>
+        <details class="pm-details"><summary data-pm="help_link_code"><h3 class="app-summary">We do not recognize that link code</h3></summary>
           <div class="pm-details__body"><p>Check the 8 letters against the page your recruiter&#39;s link opened and type them again. Or choose &quot;Use my email instead&quot;.</p></div></details>
       </div>
     </section>
@@ -149,16 +150,16 @@
     <section class="pm-stack" aria-labelledby="about">
       <h2 id="about">About the app</h2>
       <div class="pm-stack pm-stack--sm">
-        <details class="pm-details"><summary><h3 class="app-summary">What does it check?</h3></summary>
+        <details class="pm-details"><summary data-pm="about_check"><h3 class="app-summary">What does it check?</h3></summary>
           <div class="pm-details__body"><p>Your processor, memory, disk, screens, camera, microphone, antivirus and Windows Update. It also tests your internet. The full list is in the <a href="#privacy">privacy policy</a> below.</p></div></details>
-        <details class="pm-details"><summary><h3 class="app-summary">Is it safe?</h3></summary>
+        <details class="pm-details"><summary data-pm="about_safe"><h3 class="app-summary">Is it safe?</h3></summary>
           <div class="pm-details__body">
             <p>The app is signed by Paramount Staffing, LLC. It runs once and leaves nothing running. It needs no administrator rights and does not read your files, browsing, messages or passwords.</p>
             <p>It saves only your recruiter code on your computer, filled in for you for 3 days, and, if you came from a link, a pass for that link that stops working after 4 hours.</p>
             <p>Your results are saved with Paramount only when you press Send results. If you entered a recruiter code, your readings go to our readiness service first to build your checklist, and are not saved there.</p></div></details>
-        <details class="pm-details"><summary><h3 class="app-summary">Will it run on my computer?</h3></summary>
+        <details class="pm-details"><summary data-pm="about_run"><h3 class="app-summary">Will it run on my computer?</h3></summary>
           <div class="pm-details__body"><p>It needs 64-bit Windows 10 or 11. It will not open on 32-bit Windows or in Windows S mode. On a laptop with an ARM processor it runs, but many work programs do not, so ask your recruiter.</p></div></details>
-        <details class="pm-details"><summary><h3 class="app-summary">Link code or Recruiter code?</h3></summary>
+        <details class="pm-details"><summary data-pm="about_codes"><h3 class="app-summary">Link code or Recruiter code?</h3></summary>
           <div class="pm-details__body">
             <p>The <strong>Recruiter code</strong> is the short project code from your recruiter's email. Type it in the Recruiter code box.</p>
             <p>A <strong>link code</strong> has 8 letters, like WDJB-MJHT. It comes with your recruiter's personal link. The app reads it from the name of the file you downloaded there, and the first screen says so. If the app shows a Link code box instead, type the code shown on that page, or choose "I have a link code" on the first screen.</p></div></details>
@@ -178,7 +179,7 @@
           <li>The Tab key goes from your email straight to the Recruiter code box, and every drive is listed.</li>
         </ul>
       </div>
-      <details class="pm-details"><summary><h3 class="app-summary">Older versions</h3></summary>
+      <details class="pm-details"><summary data-pm="older_versions"><h3 class="app-summary">Older versions</h3></summary>
         <div class="pm-details__body app-history">
           <h4>Version 1.10 &middot; December 14, 2026</h4>
                   <ul>
@@ -321,6 +322,7 @@
       <span>Paramount Staffing, LLC</span>
       <ul class="pm-footer__links">
         <li><a href="https://www.hireparamount.com/privacy-policy">Privacy policy</a></li>
+        <li><a href="/privacyPolicy.html#usage">Usage data</a></li>
         <li><a href="/THIRD-PARTY-NOTICES.txt">Open source notices</a></li>
       </ul>
     </div>

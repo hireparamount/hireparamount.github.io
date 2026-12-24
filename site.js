@@ -1,4 +1,4 @@
-/* Computer Diagnostic page: shows the right advice when the visitor is not on Windows. Sends and stores nothing. */
+/* Computer Diagnostic page: shows the right advice when the visitor is not on Windows. */
 (function () {
   "use strict";
   var ua = navigator.userAgent || "", hints = navigator.userAgentData || {};
@@ -18,4 +18,8 @@
     document.getElementById("download-app").classList.add("pm-btn--secondary");
   }
 
+  /* Usage data: how many people who open this page press the download. */
+  document.getElementById("download-app").addEventListener("click", function () {
+    if (window.pm && window.pm.step) window.pm.step("download");
+  });
 })();
