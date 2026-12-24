@@ -5,7 +5,8 @@ This repo is public: no internal system, person, client detail or secret goes in
 
 | Page | For whom |
 |---|---|
-| `computerDiagnostic.html` | Candidates: download the Windows program, open it, what to do on a Mac, help, version history, privacy |
+| `computerDiagnostic.html` | Candidates. Shows the start for their device: Windows gets the download, a Mac or Chromebook the browser check, a phone the link for the computer. Help, versions and privacy are one press away |
+| `check.html` | The short address to type by hand, goes to the page above |
 | `privacyPolicy.html` | Everyone: what our tools collect. Other tools link to `#usage` |
 | `index.html`, `assessmentPortal.html`, `teamApps.html`, `executableProjects.html`, `health.html` | The team: links to copy, web apps, downloads, status |
 | `tablePrivacy.html` | An old address that sends people on |
@@ -35,8 +36,8 @@ Back: `git revert -m 1 <merge commit>` and push. Browsers keep a page for 10 min
 ## A new version of the Windows program
 
 1. Copy the signed file over `app.exe` and `executables/Paramount Computer Diagnostics.exe`. Both, and the same file.
-2. In `computerDiagnostic.html`: version, date and size in the version card, a new block on top of the version history, and the
-   privacy policy if the program reads something new. In `executableProjects.html`: version and date.
+2. In `computerDiagnostic.html`: version, date and size in the line under "About the app", a new block on top under "What is new", and
+   the privacy policy if the program reads something new. In `executableProjects.html`: version and date.
 3. Write the licences again. The folder is the `site-packages` of the build:
    `python3 -I tools/notices.py diagnostics --version X.Y --packages FOLDER`. It stops when a part has no licence text,
    and lists our own files, which you then name with `--own`.
@@ -51,6 +52,8 @@ list: a new name needs a line there too. The pages work the same when that serve
 
 ## Traps
 
+- `app.css` and `site.js` are loaded with `?v=2`. Changed one? Raise the number in the pages that need the change, browsers keep the old file for 10 minutes.
+- See the page as another device: `site.js` reads the browser's name, so change the user agent in the browser's tools. `tools/check.py` does not look at this.
 - **Never move or rename a file.** Emails, the program itself and other websites link to the pages, to `app.exe`, `executables/`, `images/`,
   `favicon.*` and `twilio/`, and to the places `#privacy`, `#help` and `#usage`.
 - The words "Paramount Computer Diagnostics.exe" must stay on `computerDiagnostic.html`: the uptime check looks for them.
