@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://errors.hireparamount.com/_pm/; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Can I do this job? · Paramount</title>
+  <meta name="description" content="Six questions about your computer and your room for a work-from-home job.">
+  <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/pm/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
+  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.0">
+  <link rel="stylesheet" href="/app.css?v=3">
+  <script src="/pm/paramount.js?v=1.2.0" defer></script>
+  <script src="/fit.js" defer></script>
+  <script src="/usage.js" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="fit" async></script>
+</head>
+<body class="pm-page">
+  <a class="pm-skip" href="#main">Skip to content</a>
+  <header class="pm-nav">
+    <div class="pm-container pm-nav__inner">
+      <a class="pm-nav__brand" href="https://www.hireparamount.com/">
+        <img src="/pm/logo-navy.svg" alt="Paramount" width="88" height="56">
+        <span class="pm-nav__app">Help</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="pm-one">
+    <button class="pm-back" type="button" id="back" data-pm="back" hidden>Back</button>
+    <div class="pm-where" id="where" hidden><p></p><progress class="pm-progress" value="1" max="6" aria-label="How far you are"></progress></div>
+    <div class="pm-block" id="intro">
+      <h1>Can I work from home with what I have?</h1>
+      <p>Six quick questions. We do not save your answers.</p>
+    </div>
+    <section class="pm-block app-question" data-question="computer">
+      <h2>Do you have a computer at home?</h2>
+      <p class="pm-muted">The computer you would work on. A work computer from another company does not count.</p>
+      <div class="pm-choices pm-choices--list">
+        <button class="pm-choice" type="button" data-need="" data-pm="answer" aria-pressed="false">Yes, with Windows 11</button>
+        <button class="pm-choice" type="button" data-need="a Windows 11 computer" data-pm="answer" aria-pressed="false">Yes, with an older Windows</button>
+        <button class="pm-choice" type="button" data-need="a Windows 11 computer" data-pm="answer" aria-pressed="false">A Mac, Chromebook or tablet</button>
+        <button class="pm-choice" type="button" data-need="a Windows 11 computer" data-pm="answer" aria-pressed="false">No computer</button>
+      </div>
+    </section>
+    <section class="pm-block app-question" data-question="cable">
+      <h2>Can you connect it to the internet with a cable?</h2>
+      <p class="pm-muted">The cable goes from the computer to the router, the box from your internet company.</p>
+      <div class="pm-choices pm-choices--list">
+        <button class="pm-choice" type="button" data-need="" data-pm="answer" aria-pressed="false">Yes</button>
+        <button class="pm-choice" type="button" data-need="a cable from the computer to your router" data-pm="answer" aria-pressed="false">No, only Wi-Fi</button>
+        <button class="pm-choice" type="button" data-need="a cable from the computer to your router" data-pm="answer" aria-pressed="false">I do not know</button>
+      </div>
+    </section>
+    <section class="pm-block app-question" data-question="headset">
+      <h2>Do you have a headset with a USB plug?</h2>
+      <p class="pm-muted">Headphones with a microphone.</p>
+      <div class="pm-choices pm-choices--list">
+        <button class="pm-choice" type="button" data-need="" data-pm="answer" aria-pressed="false">Yes</button>
+        <button class="pm-choice" type="button" data-need="a USB headset" data-pm="answer" aria-pressed="false">No, or another plug</button>
+      </div>
+    </section>
+    <section class="pm-block app-question" data-question="camera">
+      <h2>Do you have a webcam?</h2>
+      <p class="pm-muted">Most laptops have one above the screen.</p>
+      <div class="pm-choices pm-choices--list">
+        <button class="pm-choice" type="button" data-need="" data-pm="answer" aria-pressed="false">Yes</button>
+        <button class="pm-choice" type="button" data-need="a webcam" data-pm="answer" aria-pressed="false">No</button>
+      </div>
+    </section>
+    <section class="pm-block app-question" data-question="room">
+      <h2>Do you have a quiet room for work?</h2>
+      <p class="pm-muted">A door you can close. No TV, no other people talking.</p>
+      <div class="pm-choices pm-choices--list">
+        <button class="pm-choice" type="button" data-need="" data-pm="answer" aria-pressed="false">Yes</button>
+        <button class="pm-choice" type="button" data-need="a quiet room" data-pm="answer" aria-pressed="false">No</button>
+      </div>
+    </section>
+    <section class="pm-block app-question" data-question="screens">
+      <h2>Do you have a second screen?</h2>
+      <p class="pm-muted">A laptop with one more screen counts as two.</p>
+      <div class="pm-choices pm-choices--list">
+        <button class="pm-choice" type="button" data-need="" data-pm="answer" aria-pressed="false">Yes</button>
+        <button class="pm-choice" type="button" data-need="a second screen (for many jobs)" data-pm="answer" aria-pressed="false">No</button>
+      </div>
+    </section>
+    <section class="pm-block" id="result" hidden>
+      <h1 tabindex="-1" id="result-title"></h1>
+      <p id="result-text"></p>
+      <ul id="missing"></ul>
+      <p id="wait"><strong>Please do not buy anything yet.</strong> Ask your recruiter first. Every job is different, and some companies send you a computer.</p>
+      <p id="again"><button class="pm-link" type="button" data-pm="start_again">Start again</button></p>
+      <p role="status" id="copied"></p>
+    </section>
+    <div class="pm-actions" id="actions" hidden>
+      <a class="pm-btn" id="check" href="/computerDiagnostic.html" data-pm="go_computer_check">Check my computer</a>
+      <button class="pm-btn" type="button" id="copy-list" data-pm="copy_message">Copy this for my recruiter</button>
+    </div>
+  </main>
+
+  <footer class="pm-footer pm-footer--quiet">
+    <div class="pm-container pm-footer__inner">
+      <span>Paramount Staffing, LLC</span>
+      <a href="https://www.hireparamount.com/privacy-policy" target="_blank" rel="noopener">Privacy policy</a>
+      <a href="/privacyPolicy.html#usage">Usage data</a>
+    </div>
+  </footer>
+</body>
+</html>

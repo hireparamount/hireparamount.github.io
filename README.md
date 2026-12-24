@@ -6,16 +6,18 @@ This repo is public: no internal system, person, client detail or secret goes in
 | Page | For whom |
 |---|---|
 | `computerDiagnostic.html` | Candidates. Shows the start for their device: Windows gets the download, a Mac or Chromebook the browser check, a phone the link for the computer. Help, versions and privacy are one press away |
-| `check.html` | The short address to type by hand, goes to the page above |
+| `check/`, `check.html` | The short address to type by hand, goes to the page above |
+| `real/`, `stuck/`, `fit/`, `call/` | Candidates: "Is this really Paramount?", help when something does not work, "Can I work from home with what I have?", how to join the call. Other tools and messages link to them |
 | `privacyPolicy.html` | Everyone: what our tools collect. Other tools link to `#usage` |
+| `messages.html` | Recruiters: ready texts and emails to copy. The words are in `messages.js` |
 | `index.html`, `assessmentPortal.html`, `teamApps.html`, `executableProjects.html`, `health.html` | The team: links to copy, web apps, downloads, status |
 | `tablePrivacy.html` | An old address that sends people on |
 
 | File | What it is |
 |---|---|
 | `app.exe`, `executables/` | The signed Windows programs. `app.exe` is the same file as `Paramount Computer Diagnostics.exe` |
-| `pm/` | The shared look, version 1.1.0. A copy: never edit it here |
-| `app.css`, `site.js`, `health.js` | The little that only these pages need |
+| `pm/` | The shared look, version 1.2.0. A copy: never edit it here |
+| `app.css`, `site.js`, `help.js`, `fit.js`, `messages.js`, `health.js` | The little that only these pages need |
 | `THIRD-PARTY-NOTICES.txt`, `tools/notices*` | Licences of the free software inside the programs, and the script that writes the file |
 
 ## Look at it and check it
@@ -54,7 +56,8 @@ same when that server is away.
 
 ## Traps
 
-- `app.css` and `site.js` are loaded with `?v=2`. Changed one? Raise the number in the pages that need the change, browsers keep the old file for 10 minutes.
+- **A new web address for candidates belongs on `real/`**, or people take it for a fake. `tools/check.py` fails when one is missing. Every address that ends in hireparamount.com is covered.
+- `app.css` and `site.js` are loaded with a number (`?v=3`). Changed one? Raise the number in the pages that need the change, browsers keep the old file for 10 minutes.
 - See the page as another device: `site.js` reads the browser's name, so change the user agent in the browser's tools. `tools/check.py` does not look at this.
 - **Never move or rename a file.** Emails, the program itself and other websites link to the pages, to `app.exe`, `executables/`, `images/`,
   `favicon.*` and `twilio/`, and to the places `#privacy`, `#help` and `#usage`.

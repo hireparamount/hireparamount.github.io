@@ -49,3 +49,11 @@ html:not([data-start]) [data-for="windows"], [data-start="windows"] [data-for="w
 .app-history p, .app-history ul { margin-top: var(--pm-space-2); }
 .app-history li + li { margin-top: var(--pm-space-1); }
 @media (max-width: 40em) { .pm-card ul:not([class]), .pm-details__body ul, .pm-details__body ol { padding-left: var(--pm-space-5); } }
+
+/* Help pages: real/, stuck/, fit/, call/, and messages.html. */
+.pm-one .app-folds { margin-top: 0; border-top: var(--pm-border-width) solid var(--pm-border); }
+.pm-one .app-folds .pm-details > summary { min-height: 3.75rem; font-size: var(--pm-text-md); }
+.pm-one .app-folds .app-summary { font-size: inherit; }
+.app-message { padding: var(--pm-space-3) var(--pm-space-4); border-left: 4px solid var(--pm-info); background: var(--pm-info-soft); overflow-wrap: anywhere; }
+.app-question { gap: var(--pm-space-3); }
+[tabindex="-1"]:focus { outline: none; } /* a heading that gets the focus by script */

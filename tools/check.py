@@ -46,7 +46,7 @@ def answer(url, method="GET"):
         return str(error)
 
 
-pages = {p.name: Page(p) for p in ROOT.glob("*.html")}
+pages = {str(p.relative_to(ROOT)): Page(p) for p in [*ROOT.glob("*.html"), *ROOT.glob("*/index.html")]}
 outside = set()
 for name, page in pages.items():
     bad += [f"{name}: id {i} is there twice" for i in {i for i in page.ids if page.ids.count(i) > 1}]
@@ -54,12 +54,22 @@ for name, page in pages.items():
         url = urllib.parse.urlsplit(link.replace("https://hireparamount.github.io", ""))
         if url.scheme in ("http", "https"):
             outside.add(link)
-        elif url.scheme != "mailto":
+        elif url.scheme not in ("mailto", "tel"):
             path = urllib.parse.unquote(url.path).lstrip("/") or ("index.html" if url.path else name)
+            path += "index.html" if path.endswith("/") else ""
             if not (ROOT / path).is_file():
                 bad.append(f"{name}: {link} does not exist")
             elif url.fragment and url.fragment not in pages[path].ids:
                 bad.append(f"{name}: {link} has no such place")
+
+# "Is this really Paramount?" must know every address of ours that these pages and the ready messages use.
+real = (ROOT / "real/index.html").read_text()
+TEAM = ("teamApps.html", "health.html")  # apps a candidate never gets a link to
+seen = {u for name, page in pages.items() if name not in TEAM for u in page.links if u.startswith("https://")}
+seen |= set(re.findall(r"https://[\w./-]+", " ".join(p.read_text() for p in ROOT.glob("*.js"))))
+for host in {urllib.parse.urlsplit(u).hostname for u in seen}:
+    if "paramount" in host and not host.endswith(".hireparamount.com") and f"<strong>{host}</strong>" not in real:
+        bad.append(f"real/index.html: our address {host} is missing")
 
 digests = {hashlib.sha256((ROOT / f).read_bytes()).hexdigest() for f in ("app.exe", "executables/Paramount Computer Diagnostics.exe")}
 if len(digests) != 1:
