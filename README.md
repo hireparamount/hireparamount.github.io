@@ -56,7 +56,7 @@ same when that server is away.
 
 ## Traps
 
-- **A new web address for candidates belongs on `real/`**, or people take it for a fake. `tools/check.py` fails when one is missing. Every address that ends in hireparamount.com is covered.
+- **A new web address for candidates belongs on `real/`**, or people take it for a fake. `tools/check.py` fails when a page or a ready message here uses an address with our name that is missing. It cannot see what only our apps or mails use. Every address that ends in .hireparamount.com is covered.
 - `app.css` and `site.js` are loaded with a number (`?v=3`). Changed one? Raise the number in the pages that need the change, browsers keep the old file for 10 minutes.
 - See the page as another device: `site.js` reads the browser's name, so change the user agent in the browser's tools. `tools/check.py` does not look at this.
 - **Never move or rename a file.** Emails, the program itself and other websites link to the pages, to `app.exe`, `executables/`, `images/`,

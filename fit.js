@@ -2,10 +2,12 @@
 (function () {
   "use strict";
   var d = document, id = function (x) { return d.getElementById(x); };
-  var all = Array.prototype.slice.call(d.querySelectorAll("[data-question]")), needs = [], now = 0;
+  var all = Array.prototype.slice.call(d.querySelectorAll("[data-question]")), needs = [], now = 0, since = 0;
 
   function show(n, focus) {
-    now = n;
+    /* Back, Forward or a reload can ask for a page whose questions have no answer any more. */
+    for (var i = 0; i < n; i++) if (needs[i] === undefined) { n = i; break; }
+    now = n; since = focus ? Date.now() : 0;
     var end = n === all.length;
     all.forEach(function (q, i) { q.hidden = i !== n; });
     id("intro").hidden = n > 0;
@@ -21,16 +23,16 @@
   function result() {
     var list = missing(), none = !list.length;
     id("result-title").textContent = none ? "Good. You have what most jobs need." : "Some things are missing.";
-    id("result-text").textContent = none ? "Next: check your computer. It takes about 2 minutes." : "Most jobs from home also need:";
+    id("result-text").textContent = none ? "Next: open our computer check on that computer. It takes about 2 minutes." : "Most jobs from home also need:";
     id("missing").replaceChildren.apply(id("missing"), list.map(function (x) { var li = d.createElement("li"); li.textContent = x.charAt(0).toUpperCase() + x.slice(1); return li; }));
     id("missing").hidden = id("wait").hidden = none;
-    id("check").hidden = !none; id("copy-list").hidden = none;
-    id("copied").textContent = "";
+    id("check").hidden = id("good").hidden = !none; id("copy-list").hidden = none;
+    id("copied").replaceChildren();
   }
   all.forEach(function (q, i) {
     q.addEventListener("click", function (e) {
       var b = e.target.closest("[data-need]");
-      if (!b) return;
+      if (!b || Date.now() - since < 500) return; /* the second half of a double click */
       q.querySelectorAll("[data-need]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
       needs[i] = b.getAttribute("data-need");
       history.pushState({ n: i + 1 }, "");
@@ -43,11 +45,19 @@
     needs = []; d.querySelectorAll("[aria-pressed]").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
     history.pushState({ n: 0 }, ""); show(0, true);
   });
-  id("copy-list").addEventListener("click", function () {
-    var text = "Hi, I looked at what I have for a job from home. I do not have:\n- " + missing().join("\n- ") + "\nIs that a problem for the job?";
-    function done(ok) { id("copied").textContent = ok ? "Copied. Paste it into a text or email to your recruiter." : "Copying did not work. Please tell your recruiter what is on this list."; }
+  function copy() {
+    var list = missing(), says = d.createElement("p"), shown = d.createElement("p");
+    var text = "Hi, I looked at what I have for a job from home. " + (list.length ? "I do not have:\n- " + list.join("\n- ") + "\nIs that a problem for the job?"
+      : "I have a Windows 11 computer, an internet cable, a USB headset, a webcam, a quiet room and a second screen.");
+    shown.className = "app-message pm-pre"; shown.textContent = text;
+    function done(ok) {
+      says.textContent = ok ? "Copied. Paste it into a text or email to your recruiter." : "Copying did not work. Press and hold the text below to copy it.";
+      id("copied").replaceChildren(says, shown); id("copied").scrollIntoView({ block: "center" });
+    }
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); }); else done(false);
-  });
+  }
+  id("copy-list").addEventListener("click", copy);
+  id("copy-good").addEventListener("click", copy);
   history.replaceState({ n: 0 }, "");
   show(0);
 })();

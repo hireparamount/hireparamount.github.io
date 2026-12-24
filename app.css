@@ -37,6 +37,7 @@ html:not([data-start]) [data-for="windows"], [data-start="windows"] [data-for="w
 .app-folds .pm-details { border: 0; border-bottom: var(--pm-border-width) solid var(--pm-border); border-radius: 0; background: none; }
 .app-folds .pm-details > summary { min-height: 3.25rem; padding-inline: 0; }
 .app-folds .pm-details__body { padding-inline: 0; scroll-margin-top: 9rem; }
+.app-folds strong { overflow-wrap: anywhere; }
 .app-folds h4 { font-family: inherit; font-size: var(--pm-text-base); }
 .app-folds .pm-details__body > * + * { margin-top: var(--pm-space-3); }
 .app-messages { margin: 0; }

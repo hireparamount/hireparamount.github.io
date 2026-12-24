@@ -38,7 +38,7 @@
 
   <main id="main" class="pm-one">
     <h1>Messages to candidates</h1>
-    <p>For our recruiters. Pick the step, copy the text or the email, paste it where you write. This page sends and saves nothing.</p>
+    <p>For our recruiters. Pick the step, copy the text or the email, paste it where you write. This page sends nothing.</p>
     <div class="pm-field">
       <label class="pm-label" for="step">What is it about?</label>
       <select class="pm-select" id="step" data-pm="pick_step"></select>
@@ -52,9 +52,15 @@
     </div>
     <div class="pm-grid pm-grid--narrow">
       <div class="pm-field"><label class="pm-label" for="who">Their first name</label><input class="pm-input" id="who" autocomplete="off" data-pm="type_name"></div>
-      <div class="pm-field"><label class="pm-label" for="job">The job</label><input class="pm-input" id="job" autocomplete="off" data-pm="type_job"></div>
+      <div class="pm-field"><label class="pm-label" for="job">The job</label><input class="pm-input" id="job" autocomplete="off" placeholder="customer service" data-pm="type_job"></div>
       <div class="pm-field"><label class="pm-label" for="me">Your name</label><input class="pm-input" id="me" autocomplete="off" data-pm="type_me"></div>
     </div>
+    <div class="pm-field" id="link-field" hidden>
+      <label class="pm-label" for="link">The link they need</label>
+      <p class="pm-help" id="link-help"></p>
+      <input class="pm-input" id="link" autocomplete="off" aria-describedby="link-help" data-pm="type_link">
+    </div>
+    <p class="pm-muted">Many people at once? Type the code that your texting tool uses for the first name. We keep only your own name, in this browser.</p>
     <section class="pm-block" aria-labelledby="text-title">
       <h2 id="text-title">Text message</h2>
       <p class="app-message pm-pre" id="text"></p>
@@ -68,7 +74,7 @@
       <p class="app-message pm-pre" id="mail"></p>
       <p><button class="pm-btn pm-btn--secondary" type="button" data-from="mail" data-pm="copy_mail">Copy the email</button></p>
     </section>
-    <p class="pm-muted">The words in [brackets] are yours to fill in.</p>
+    <p id="said" role="status" class="pm-sr-only"></p>
   </main>
 
   <footer class="pm-footer pm-footer--quiet">

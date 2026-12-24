@@ -33,23 +33,25 @@
       <h1>Can I work from home with what I have?</h1>
       <p>Six quick questions. We do not save your answers.</p>
     </div>
+    <noscript><p>Most jobs from home need: a Windows 11 computer, a cable from the computer to the router, a USB headset, a webcam, a quiet room, and for many jobs a second screen. Ask your recruiter before you buy anything.</p></noscript>
     <section class="pm-block app-question" data-question="computer">
       <h2>Do you have a computer at home?</h2>
       <p class="pm-muted">The computer you would work on. A work computer from another company does not count.</p>
       <div class="pm-choices pm-choices--list">
         <button class="pm-choice" type="button" data-need="" data-pm="answer" aria-pressed="false">Yes, with Windows 11</button>
-        <button class="pm-choice" type="button" data-need="a Windows 11 computer" data-pm="answer" aria-pressed="false">Yes, with an older Windows</button>
-        <button class="pm-choice" type="button" data-need="a Windows 11 computer" data-pm="answer" aria-pressed="false">A Mac, Chromebook or tablet</button>
-        <button class="pm-choice" type="button" data-need="a Windows 11 computer" data-pm="answer" aria-pressed="false">No computer</button>
+        <button class="pm-choice" type="button" data-need="a Windows 11 computer (I have an older Windows)" data-pm="answer" aria-pressed="false">Yes, with an older Windows</button>
+        <button class="pm-choice" type="button" data-need="a Windows 11 computer (I do not know which Windows I have)" data-pm="answer" aria-pressed="false">Yes, but I do not know which Windows</button>
+        <button class="pm-choice" type="button" data-need="a Windows 11 computer (I have a Mac, Chromebook or tablet)" data-pm="answer" aria-pressed="false">A Mac, Chromebook or tablet</button>
+        <button class="pm-choice" type="button" data-need="a Windows 11 computer (I have no computer)" data-pm="answer" aria-pressed="false">No computer</button>
       </div>
     </section>
     <section class="pm-block app-question" data-question="cable">
-      <h2>Can you connect it to the internet with a cable?</h2>
+      <h2>At home, can you connect a computer to the internet with a cable?</h2>
       <p class="pm-muted">The cable goes from the computer to the router, the box from your internet company.</p>
       <div class="pm-choices pm-choices--list">
         <button class="pm-choice" type="button" data-need="" data-pm="answer" aria-pressed="false">Yes</button>
-        <button class="pm-choice" type="button" data-need="a cable from the computer to your router" data-pm="answer" aria-pressed="false">No, only Wi-Fi</button>
-        <button class="pm-choice" type="button" data-need="a cable from the computer to your router" data-pm="answer" aria-pressed="false">I do not know</button>
+        <button class="pm-choice" type="button" data-need="an internet cable from the router to the computer" data-pm="answer" aria-pressed="false">No, only Wi-Fi</button>
+        <button class="pm-choice" type="button" data-need="an internet cable from the router to the computer (I am not sure)" data-pm="answer" aria-pressed="false">I do not know</button>
       </div>
     </section>
     <section class="pm-block app-question" data-question="headset">
@@ -78,7 +80,7 @@
     </section>
     <section class="pm-block app-question" data-question="screens">
       <h2>Do you have a second screen?</h2>
-      <p class="pm-muted">A laptop with one more screen counts as two.</p>
+      <p class="pm-muted">You have a laptop and one more screen? Press Yes.</p>
       <div class="pm-choices pm-choices--list">
         <button class="pm-choice" type="button" data-need="" data-pm="answer" aria-pressed="false">Yes</button>
         <button class="pm-choice" type="button" data-need="a second screen (for many jobs)" data-pm="answer" aria-pressed="false">No</button>
@@ -89,8 +91,9 @@
       <p id="result-text"></p>
       <ul id="missing"></ul>
       <p id="wait"><strong>Please do not buy anything yet.</strong> Ask your recruiter first. Every job is different, and some companies send you a computer.</p>
+      <p id="good"><button class="pm-link" type="button" id="copy-good" data-pm="copy_message">Copy this for my recruiter</button></p>
       <p id="again"><button class="pm-link" type="button" data-pm="start_again">Start again</button></p>
-      <p role="status" id="copied"></p>
+      <div role="status" id="copied"></div>
     </section>
     <div class="pm-actions" id="actions" hidden>
       <a class="pm-btn" id="check" href="/computerDiagnostic.html" data-pm="go_computer_check">Check my computer</a>
