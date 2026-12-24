@@ -1,55 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Paramount Team Apps</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/favicon.png">
-  <link rel="stylesheet" href="styles.css">
-  <script src="portal.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Team apps · Paramount</title>
+  <meta name="description" content="Web apps for the Paramount team.">
+  <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/pm/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
+  <link rel="stylesheet" href="/pm/paramount.css?v=1.1.0">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/pm/paramount.js?v=1.1.0" defer></script>
 </head>
-<body data-page="apps">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <nav class="nav-bar" aria-label="Primary navigation">
-      <a class="brand-link" href="index.html">
-        <img src="images/paramount_logo.png" alt="Paramount logo">
-        <span><span class="brand-title">Paramount Tech</span><span class="brand-subtitle">Team tools and status</span></span>
+<body class="pm-page">
+  <a class="pm-skip" href="#main">Skip to content</a>
+
+  <header class="pm-nav">
+    <div class="pm-container pm-nav__inner">
+      <a class="pm-nav__brand" href="/">
+        <img src="/pm/logo-navy.svg" alt="Paramount" width="88" height="56">
+        <span class="pm-nav__app">Tools</span>
       </a>
-      <ul class="nav-links">
-        <li><a href="index.html" data-nav="home">Overview</a></li>
-        <li><a href="assessmentPortal.html" data-nav="assessments">Assessments</a></li>
-        <li><a href="teamApps.html" data-nav="apps">Team Apps</a></li>
-        <li><a href="health.html" data-nav="status">Status</a></li>
-        <li><a href="executableProjects.html" data-nav="downloads">Downloads</a></li>
-        <li><button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme"></button></li>
-      </ul>
-    </nav>
+      <nav aria-label="Main">
+        <ul class="pm-nav__links">
+          <li><a href="/">Overview</a></li>
+          <li><a href="/assessmentPortal.html">Links</a></li>
+          <li><a href="/teamApps.html" aria-current="page">Apps</a></li>
+          <li><a href="/executableProjects.html">Downloads</a></li>
+          <li><a href="/health.html">Status</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main id="main" class="site-shell">
-    <section class="hero">
-      <div class="hero-content">
-        <p class="eyebrow">Team Apps</p>
-        <h1>Web apps for the Paramount team.</h1>
-        <p>These open in your browser. Sign in with your Paramount Microsoft account; there is nothing to install. If you can't get in, ask IT to add you.</p>
-      </div>
-    </section>
+  <main id="main" class="pm-container pm-section pm-stack pm-stack--lg">
+    <div class="pm-stack pm-stack--sm">
+      <h1>Team apps</h1>
+      <p class="pm-lead">These open in your browser, there is nothing to install. Sign in with your Paramount Microsoft account. If you can't get in, ask IT to add you.</p>
+    </div>
 
-    <section class="section">
-      <div class="section-header"><div><h2>Apps</h2><p>Internal tools for sales and recruiting.</p></div></div>
-      <div class="grid two">
-        <article class="card"><div class="card-body"><span class="tag is-blue">Web app</span><h3>Contact Uploader</h3><p class="last-updated">Last updated: October 29, 2026</p><p>Adds client contacts from a CSV or Excel sheet to Bullhorn, with a review step and a mail-merge list. Sign in with your Paramount Microsoft account.</p><div class="link-actions"><a class="btn primary" href="https://uploader.hireparamount.com/" target="_blank" rel="noopener">Open</a><button class="copy-button" data-copy="https://uploader.hireparamount.com/">Copy URL</button><span class="copy-confirm">Copied</span></div></div></article>
-        <article class="card"><div class="card-body"><span class="tag is-blue">Web app</span><h3>Attendance</h3><p class="last-updated">Last updated: October 29, 2026</p><p>Shows who joined your Teams meetings, when, and for how long, and compares sign-ups with who showed up. Sign in with your Paramount Microsoft account.</p><div class="link-actions"><a class="btn primary" href="https://attendance.hireparamount.com/" target="_blank" rel="noopener">Open</a><button class="copy-button" data-copy="https://attendance.hireparamount.com/">Copy URL</button><span class="copy-confirm">Copied</span></div></div></article>
-      </div>
+    <section class="pm-card" aria-labelledby="g-all-apps">
+      <div class="pm-stack pm-stack--sm"><h2 class="pm-card__title" id="g-all-apps">All apps</h2><p class="pm-muted">An app that nobody used for a while can take up to a minute to start.</p></div>
+      <ul class="app-rows">
+      <li class="app-row">
+        <div class="app-row__text"><h3 class="app-row__title" id="contact-uploader">Contact Uploader</h3><p>Adds client contacts from a CSV or Excel sheet to Bullhorn, with a review step and a mail-merge list.</p></div>
+        <div class="pm-cluster">
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://uploader.hireparamount.com/" aria-describedby="contact-uploader">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://uploader.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="contact-uploader">Open<span class="pm-sr-only"> in a new tab</span></a>
+        </div>
+      </li>
+      <li class="app-row">
+        <div class="app-row__text"><h3 class="app-row__title" id="attendance">Attendance</h3><p>Who joined your Teams meetings, when, and for how long. Compares sign-ups with who showed up.</p></div>
+        <div class="pm-cluster">
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://attendance.hireparamount.com/" aria-describedby="attendance">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://attendance.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="attendance">Open<span class="pm-sr-only"> in a new tab</span></a>
+        </div>
+      </li>
+      <li class="app-row">
+        <div class="app-row__text"><h3 class="app-row__title" id="resume-formatter">Resume Formatter</h3><p>Puts a candidate's resume into the Paramount template.</p></div>
+        <div class="pm-cluster">
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://paramount-resume-formatter-app.azurewebsites.net/" aria-describedby="resume-formatter">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://paramount-resume-formatter-app.azurewebsites.net/" target="_blank" rel="noopener" aria-describedby="resume-formatter">Open<span class="pm-sr-only"> in a new tab</span></a>
+        </div>
+      </li>
+      <li class="app-row">
+        <div class="app-row__text"><h3 class="app-row__title" id="job-open-report">Job Open Report</h3><p>Open job orders from Bullhorn.</p></div>
+        <div class="pm-cluster">
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://paramount-bullhorn-reporter-app.azurewebsites.net/" aria-describedby="job-open-report">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://paramount-bullhorn-reporter-app.azurewebsites.net/" target="_blank" rel="noopener" aria-describedby="job-open-report">Open<span class="pm-sr-only"> in a new tab</span></a>
+        </div>
+      </li>
+      <li class="app-row">
+        <div class="app-row__text"><h3 class="app-row__title" id="pin-badges">PIN badges</h3><p>Conference badges with a contact profile.</p></div>
+        <div class="pm-cluster">
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://pin.hireparamount.com/" aria-describedby="pin-badges">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://pin.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="pin-badges">Open<span class="pm-sr-only"> in a new tab</span></a>
+        </div>
+      </li>
+      </ul>
     </section>
   </main>
 
-  <footer class="site-footer"><div class="footer-inner"><p>&copy; 2026 Paramount Staffing. All rights reserved.</p><div class="footer-links"><a href="https://www.hireparamount.com/">Main website</a><a href="mailto:support@hireparamount.com">Support</a></div></div></footer>
+  <footer class="pm-footer">
+    <div class="pm-container pm-footer__inner">
+      <span>Paramount Staffing, LLC</span>
+      <ul class="pm-footer__links">
+        <li><a href="https://www.hireparamount.com/privacy-policy">Privacy policy</a></li>
+        <li><a href="mailto:support@hireparamount.com">support@hireparamount.com</a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>

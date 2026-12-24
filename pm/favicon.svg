@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Paramount">
+  <defs>
+    <linearGradient id="pm-g" x1="6" y1="0" x2="58" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#18efe4"/>
+      <stop offset="1" stop-color="#12096d"/>
+    </linearGradient>
+  </defs>
+  <polygon points="32,6 59,55 5,55" fill="none" stroke="url(#pm-g)" stroke-width="6" stroke-linejoin="miter"/>
+</svg>

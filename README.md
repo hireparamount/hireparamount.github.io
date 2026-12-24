@@ -1,0 +1,54 @@
+# Paramount's public pages
+
+Plain web pages for candidates and for the Paramount team, published by GitHub Pages at https://hireparamount.github.io.
+This repo is public: no internal system, person, client detail or secret goes in here, also not in a commit message.
+
+| Page | For whom |
+|---|---|
+| `computerDiagnostic.html` | Candidates: download the Windows program, open it, what to do on a Mac, help, version history, privacy |
+| `privacyPolicy.html` | Everyone: what our tools collect. Other tools link to `#usage` |
+| `index.html`, `assessmentPortal.html`, `teamApps.html`, `executableProjects.html`, `health.html` | The team: links to copy, web apps, downloads, status |
+| `tablePrivacy.html` | An old address that sends people on |
+
+| File | What it is |
+|---|---|
+| `app.exe`, `executables/` | The signed Windows programs. `app.exe` is the same file as `Paramount Computer Diagnostics.exe` |
+| `pm/` | The shared look, version 1.1.0. A copy: never edit it here |
+| `app.css`, `site.js`, `health.js` | The little that only these pages need |
+| `THIRD-PARTY-NOTICES.txt`, `tools/notices*` | Licences of the free software inside the programs, and the script that writes the file |
+
+## Look at it and check it
+
+```
+python3 -m http.server 8941 --bind 127.0.0.1                        # then open http://127.0.0.1:8941
+python3 -I tools/check.py                                           # links, places, same program twice, same version
+python3 -I tools/check.py https://hireparamount.github.io           # the same, and every file answers live
+```
+
+Look at 390 and 1280 px, and go through the page with the Tab key.
+
+## Publish, and go back
+
+A push to `main` is live after about two minutes, so work on a branch and open a pull request.
+Back: `git revert -m 1 <merge commit>` and push. Browsers keep a page for 10 minutes.
+
+## A new version of the Windows program
+
+1. Copy the signed file over `app.exe` and `executables/Paramount Computer Diagnostics.exe`. Both, and the same file.
+2. In `computerDiagnostic.html`: version, date and size in the version card, a new block on top of the version history, and the
+   privacy policy if the program reads something new. In `executableProjects.html`: version and date.
+3. Write the licences again. The folder is the `site-packages` of the build:
+   `python3 -I tools/notices.py diagnostics --version X.Y --packages FOLDER`. It stops when a part has no licence text,
+   and lists our own files, which you then name with `--own`.
+   Texts that no package brings along are in `tools/notices/`: raise their version there too.
+4. Run the check, publish, then download the file from the live page and compare its SHA-256.
+
+## Traps
+
+- **Never move or rename a file.** Emails, the program itself and other websites link to the pages, to `app.exe`, `executables/`, `images/`,
+  `favicon.*` and `twilio/`, and to the places `#privacy`, `#help` and `#usage`.
+- The words "Paramount Computer Diagnostics.exe" must stay on `computerDiagnostic.html`: the uptime check looks for them.
+- The pages forbid inline scripts and styles, and files from other sites (the `Content-Security-Policy` line). A new script goes into a file.
+- The program's Help button opens `computerDiagnostic.html#help`. The titles there are the program's own messages: keep them the same.
+- The label "Recruiter code" is in emails to candidates. Don't rename it.
+- The status page can only see that another site answers, not what it answers: the browser does not allow more.

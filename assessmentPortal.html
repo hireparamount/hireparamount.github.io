@@ -1,98 +1,159 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Paramount Assessment Portal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/favicon.png">
-  <link rel="stylesheet" href="styles.css">
-  <script src="portal.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Links for candidates · Paramount</title>
+  <meta name="description" content="Copy the link to a Paramount test, survey or check for candidates.">
+  <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/pm/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
+  <link rel="stylesheet" href="/pm/paramount.css?v=1.1.0">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/pm/paramount.js?v=1.1.0" defer></script>
 </head>
-<body data-page="assessments">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <nav class="nav-bar" aria-label="Primary navigation">
-      <a class="brand-link" href="index.html">
-        <img src="images/paramount_logo.png" alt="Paramount logo">
-        <span><span class="brand-title">Paramount Tech</span><span class="brand-subtitle">Team tools and status</span></span>
+<body class="pm-page">
+  <a class="pm-skip" href="#main">Skip to content</a>
+
+  <header class="pm-nav">
+    <div class="pm-container pm-nav__inner">
+      <a class="pm-nav__brand" href="/">
+        <img src="/pm/logo-navy.svg" alt="Paramount" width="88" height="56">
+        <span class="pm-nav__app">Tools</span>
       </a>
-      <ul class="nav-links">
-        <li><a href="index.html" data-nav="home">Overview</a></li>
-        <li><a href="assessmentPortal.html" data-nav="assessments">Assessments</a></li>
-        <li><a href="teamApps.html" data-nav="apps">Team Apps</a></li>
-        <li><a href="health.html" data-nav="status">Status</a></li>
-        <li><a href="executableProjects.html" data-nav="downloads">Downloads</a></li>
-        <li><button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme"></button></li>
-      </ul>
-    </nav>
+      <nav aria-label="Main">
+        <ul class="pm-nav__links">
+          <li><a href="/">Overview</a></li>
+          <li><a href="/assessmentPortal.html" aria-current="page">Links</a></li>
+          <li><a href="/teamApps.html">Apps</a></li>
+          <li><a href="/executableProjects.html">Downloads</a></li>
+          <li><a href="/health.html">Status</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main id="main" class="site-shell">
-    <section class="hero">
-      <div class="hero-content">
-        <p class="eyebrow">Team URL Hub</p>
-        <h1>Every Paramount service, grouped by job.</h1>
-        <p>Open or copy the current production URLs for candidate assessments, surveys, hubs, diagnostics, and internal team tools.</p>
-        <div class="hero-actions"><a class="btn secondary" href="health.html">Check status first</a></div>
-      </div>
-    </section>
+  <main id="main" class="pm-container pm-section pm-stack pm-stack--lg">
+    <div class="pm-stack pm-stack--sm">
+      <h1>Links for candidates</h1>
+      <p class="pm-lead">Copy a link and paste it into your email or text. Looking for a tool you use yourself? See <a href="/teamApps.html">Team apps</a>.</p>
+    </div>
 
-    <section class="section">
-      <div class="section-header"><div><h2>Interviews &amp; Screening</h2><p>First-touch candidate screening and recorded interviews. The three Solix variants share one hub but run different steps &mdash; send the one that matches the role.</p></div></div>
-      <div class="grid">
-        <article class="card"><div class="card-body"><span class="tag is-pink">Interview</span><h3>Video Interview</h3><p>Candidate video interview recording and review.</p><div class="link-actions"><a class="btn primary" href="https://videointerview.hireparamount.com/" target="_blank" rel="noopener noreferrer">Open</a><button class="copy-button" data-copy="https://videointerview.hireparamount.com/">Copy URL</button><span class="copy-confirm">Copied</span></div></div></article>
-        <article class="card"><div class="card-body"><span class="tag is-teal">Screening</span><h3>Solix &mdash; Assessment Hub</h3><p>All five steps: candidate survey, both Testmoz assessments, the internet speed test and the recorded video interview.</p><div class="link-actions"><a class="btn primary" href="https://solix.hireparamount.com/" target="_blank" rel="noopener noreferrer">Open</a><button class="copy-button" data-copy="https://solix.hireparamount.com/">Copy URL</button><span class="copy-confirm">Copied</span></div></div></article>
-      </div>
+    <section class="pm-card" aria-labelledby="g-computer-and-internet">
+      <div class="pm-stack pm-stack--sm"><h2 class="pm-card__title" id="g-computer-and-internet">Computer and internet</h2><p class="pm-muted">What computer and connection the candidate has.</p></div>
+      <ul class="app-rows">
+      <li class="app-row">
+        <div class="app-row__text"><h3 class="app-row__title" id="computer-diagnostic">Computer Diagnostic</h3><p>The Windows program and how to open it. About 2 minutes.</p></div>
+        <div class="pm-cluster">
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://hireparamount.github.io/computerDiagnostic.html" aria-describedby="computer-diagnostic">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://hireparamount.github.io/computerDiagnostic.html" target="_blank" rel="noopener" aria-describedby="computer-diagnostic">Open<span class="pm-sr-only"> in a new tab</span></a>
+        </div>
+      </li>
+      <li class="app-row">
+        <div class="app-row__text"><h3 class="app-row__title" id="browser-check">Browser check</h3><p>For a Mac or Chromebook. Sees less than the Windows program. About a minute.</p></div>
+        <div class="pm-cluster">
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://readiness.hireparamount.com/check" aria-describedby="browser-check">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://readiness.hireparamount.com/check" target="_blank" rel="noopener" aria-describedby="browser-check">Open<span class="pm-sr-only"> in a new tab</span></a>
+        </div>
+      </li>
+      <li class="app-row">
+        <div class="app-row__text"><h3 class="app-row__title" id="internet-speed-test">Internet speed test</h3><p>Speed and quality of the internet connection.</p></div>
+        <div class="pm-cluster">
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://speedtest.hireparamount.com/" aria-describedby="internet-speed-test">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://speedtest.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="internet-speed-test">Open<span class="pm-sr-only"> in a new tab</span></a>
+        </div>
+      </li>
+      </ul>
     </section>
-
-    <section class="section">
-      <div class="section-header"><div><h2>Skills Assessments</h2><p>Individual skill tests candidates may be sent directly.</p></div></div>
-      <div class="grid two">
-        <article class="card"><div class="card-body"><span class="tag is-blue">Assessment</span><h3>Typing Assessment</h3><p>Typing speed and accuracy tests.</p><div class="link-actions"><a class="btn primary" href="https://hireparamount.eastus.cloudapp.azure.com/typingAssessment/" target="_blank" rel="noopener noreferrer">Open</a><button class="copy-button" data-copy="https://hireparamount.eastus.cloudapp.azure.com/typingAssessment/">Copy URL</button><span class="copy-confirm">Copied</span></div></div></article>
-        <article class="card"><div class="card-body"><span class="tag is-blue">Assessment</span><h3>Computer Assessment</h3><p>Basic computer-literacy assessment.</p><div class="link-actions"><a class="btn primary" href="https://hireparamount.eastus.cloudapp.azure.com/computerAssessment/" target="_blank" rel="noopener noreferrer">Open</a><button class="copy-button" data-copy="https://hireparamount.eastus.cloudapp.azure.com/computerAssessment/">Copy URL</button><span class="copy-confirm">Copied</span></div></div></article>
-        <article class="card"><div class="card-body"><span class="tag is-blue">Assessment</span><h3>Comprehension Assessment</h3><p>Insurance concept comprehension assessment.</p><div class="link-actions"><a class="btn primary" href="https://hireparamount.eastus.cloudapp.azure.com/comprehensionAssessment/" target="_blank" rel="noopener noreferrer">Open</a><button class="copy-button" data-copy="https://hireparamount.eastus.cloudapp.azure.com/comprehensionAssessment/">Copy URL</button><span class="copy-confirm">Copied</span></div></div></article>
-        <article class="card"><div class="card-body"><span class="tag is-blue">Assessment</span><h3>Sales &amp; Customer Service Assessment</h3><p>Sales and customer-service knowledge check.</p><div class="link-actions"><a class="btn primary" href="https://hireparamount.eastus.cloudapp.azure.com/salesAssessment/" target="_blank" rel="noopener noreferrer">Open</a><button class="copy-button" data-copy="https://hireparamount.eastus.cloudapp.azure.com/salesAssessment/">Copy URL</button><span class="copy-confirm">Copied</span></div></div></article>
-      </div>
+    <section class="pm-card" aria-labelledby="g-skills-tests">
+      <div class="pm-stack pm-stack--sm"><h2 class="pm-card__title" id="g-skills-tests">Skills tests</h2><p class="pm-muted">One test each. The candidate signs in with their email address.</p></div>
+      <ul class="app-rows">
+      <li class="app-row">
+        <div class="app-row__text"><h3 class="app-row__title" id="typing">Typing</h3><p>Typing speed and accuracy.</p></div>
+        <div class="pm-cluster">
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://hireparamount.eastus.cloudapp.azure.com/typingAssessment/" aria-describedby="typing">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://hireparamount.eastus.cloudapp.azure.com/typingAssessment/" target="_blank" rel="noopener" aria-describedby="typing">Open<span class="pm-sr-only"> in a new tab</span></a>
+        </div>
+      </li>
+      <li class="app-row">
+        <div class="app-row__text"><h3 class="app-row__title" id="computer-skills">Computer skills</h3><p>Basic use of a computer.</p></div>
+        <div class="pm-cluster">
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://hireparamount.eastus.cloudapp.azure.com/computerAssessment/" aria-describedby="computer-skills">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://hireparamount.eastus.cloudapp.azure.com/computerAssessment/" target="_blank" rel="noopener" aria-describedby="computer-skills">Open<span class="pm-sr-only"> in a new tab</span></a>
+        </div>
+      </li>
+      <li class="app-row">
+        <div class="app-row__text"><h3 class="app-row__title" id="comprehension">Comprehension</h3><p>Understanding insurance terms.</p></div>
+        <div class="pm-cluster">
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://hireparamount.eastus.cloudapp.azure.com/comprehensionAssessment/" aria-describedby="comprehension">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://hireparamount.eastus.cloudapp.azure.com/comprehensionAssessment/" target="_blank" rel="noopener" aria-describedby="comprehension">Open<span class="pm-sr-only"> in a new tab</span></a>
+        </div>
+      </li>
+      <li class="app-row">
+        <div class="app-row__text"><h3 class="app-row__title" id="sales-and-customer-service">Sales and customer service</h3><p>Knowledge of sales and service.</p></div>
+        <div class="pm-cluster">
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://hireparamount.eastus.cloudapp.azure.com/salesAssessment/" aria-describedby="sales-and-customer-service">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://hireparamount.eastus.cloudapp.azure.com/salesAssessment/" target="_blank" rel="noopener" aria-describedby="sales-and-customer-service">Open<span class="pm-sr-only"> in a new tab</span></a>
+        </div>
+      </li>
+      </ul>
     </section>
-
-    <section class="section">
-      <div class="section-header"><div><h2>Assessment Hubs</h2><p>Bundled flows that run several skill tests in one sitting.</p></div></div>
-      <div class="grid two">
-        <article class="card"><div class="card-body"><span class="tag is-teal">Hub</span><h3>License Agent Hub</h3><p>Includes computer assessment, internet speed test, and comprehension assessment.</p><div class="link-actions"><a class="btn primary" href="https://hireparamount.eastus.cloudapp.azure.com/hub_licenseAssessment/" target="_blank" rel="noopener noreferrer">Open</a><button class="copy-button" data-copy="https://hireparamount.eastus.cloudapp.azure.com/hub_licenseAssessment/">Copy URL</button><span class="copy-confirm">Copied</span></div></div></article>
-      </div>
+    <section class="pm-card" aria-labelledby="g-interview-and-test-bundles">
+      <div class="pm-stack pm-stack--sm"><h2 class="pm-card__title" id="g-interview-and-test-bundles">Interview and test bundles</h2><p class="pm-muted">A bundle takes the candidate through several steps with one link.</p></div>
+      <ul class="app-rows">
+      <li class="app-row">
+        <div class="app-row__text"><h3 class="app-row__title" id="video-interview">Video interview</h3><p>The candidate records answers. You watch them later.</p></div>
+        <div class="pm-cluster">
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://videointerview.hireparamount.com/" aria-describedby="video-interview">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://videointerview.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="video-interview">Open<span class="pm-sr-only"> in a new tab</span></a>
+        </div>
+      </li>
+      <li class="app-row">
+        <div class="app-row__text"><h3 class="app-row__title" id="solix-hub">Solix hub</h3><p>Survey, two assessments, speed test and video interview.</p></div>
+        <div class="pm-cluster">
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://solix.hireparamount.com/" aria-describedby="solix-hub">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://solix.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="solix-hub">Open<span class="pm-sr-only"> in a new tab</span></a>
+        </div>
+      </li>
+      <li class="app-row">
+        <div class="app-row__text"><h3 class="app-row__title" id="license-agent-hub">License agent hub</h3><p>Computer skills, speed test and comprehension.</p></div>
+        <div class="pm-cluster">
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://hireparamount.eastus.cloudapp.azure.com/hub_licenseAssessment/" aria-describedby="license-agent-hub">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://hireparamount.eastus.cloudapp.azure.com/hub_licenseAssessment/" target="_blank" rel="noopener" aria-describedby="license-agent-hub">Open<span class="pm-sr-only"> in a new tab</span></a>
+        </div>
+      </li>
+      </ul>
     </section>
-
-    <section class="section">
-      <div class="section-header"><div><h2>Surveys &amp; Applications</h2><p>Candidate profile and campaign-specific intake flows.</p></div></div>
-      <div class="grid two">
-        <article class="card"><div class="card-body"><span class="tag is-peach">Survey</span><h3>Candidate Profile Survey</h3><p>Profile, availability, call-center experience, and work-preference survey.</p><div class="link-actions"><a class="btn primary" href="https://survey.hireparamount.com/" target="_blank" rel="noopener noreferrer">Open</a><button class="copy-button" data-copy="https://survey.hireparamount.com/">Copy URL</button><span class="copy-confirm">Copied</span></div></div></article>
-        <article class="card"><div class="card-body"><span class="tag is-peach">Survey</span><h3>AEP Licensed Agent Survey</h3><p>AEP pre-screening, license collection, and booking flow.</p><div class="link-actions"><a class="btn primary" href="https://apply.hireparamount.com/" target="_blank" rel="noopener noreferrer">Open</a><button class="copy-button" data-copy="https://apply.hireparamount.com/">Copy URL</button><span class="copy-confirm">Copied</span></div></div></article>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-header"><div><h2>Device &amp; Network Readiness</h2><p>Checks candidates run to confirm they can work remotely.</p></div></div>
-      <div class="grid two">
-        <article class="card"><div class="card-body"><span class="tag is-green">Readiness</span><h3>Internet Speed Test</h3><p>Candidate internet speed verification.</p><div class="link-actions"><a class="btn primary" href="https://speedtest.hireparamount.com/" target="_blank" rel="noopener noreferrer">Open</a><button class="copy-button" data-copy="https://speedtest.hireparamount.com/">Copy URL</button><span class="copy-confirm">Copied</span></div></div></article>
-        <article class="card"><div class="card-body"><span class="tag is-green">Readiness</span><h3>Computer Diagnostic</h3><p>Candidate device diagnostic download page.</p><div class="link-actions"><a class="btn primary" href="https://www.hireparamount.com/computer-diagnostic" target="_blank" rel="noopener noreferrer">Open</a><button class="copy-button" data-copy="https://www.hireparamount.com/computer-diagnostic">Copy URL</button><span class="copy-confirm">Copied</span></div></div></article>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-header"><div><h2>Team &amp; Internal Tools</h2><p>Operations apps used by the Paramount team, not sent to candidates.</p></div></div>
-      <div class="grid">
-        <article class="card"><div class="card-body"><span class="tag is-peach">Events</span><h3>PIN Badge System</h3><p>NFC conference badge issuing and contact profiles.</p><div class="link-actions"><a class="btn primary" href="https://pin.hireparamount.com/" target="_blank" rel="noopener noreferrer">Open</a><button class="copy-button" data-copy="https://pin.hireparamount.com/">Copy URL</button><span class="copy-confirm">Copied</span></div></div></article>
-        <article class="card"><div class="card-body"><span class="tag is-blue">Bullhorn</span><h3>Resume Formatter</h3><p>Reformats candidate resumes into the Paramount template.</p><div class="link-actions"><a class="btn primary" href="https://paramount-resume-formatter-app.azurewebsites.net/" target="_blank" rel="noopener noreferrer">Open</a><button class="copy-button" data-copy="https://paramount-resume-formatter-app.azurewebsites.net/">Copy URL</button><span class="copy-confirm">Copied</span></div></div></article>
-        <article class="card"><div class="card-body"><span class="tag is-blue">Bullhorn</span><h3>Bullhorn Job Open Report</h3><p>Reporting on open Bullhorn job orders.</p><div class="link-actions"><a class="btn primary" href="https://paramount-bullhorn-reporter-app.azurewebsites.net/" target="_blank" rel="noopener noreferrer">Open</a><button class="copy-button" data-copy="https://paramount-bullhorn-reporter-app.azurewebsites.net/">Copy URL</button><span class="copy-confirm">Copied</span></div></div></article>
-      </div>
+    <section class="pm-card" aria-labelledby="g-surveys-and-applications">
+      <div class="pm-stack pm-stack--sm"><h2 class="pm-card__title" id="g-surveys-and-applications">Surveys and applications</h2><p class="pm-muted">What the candidate wants and has done before.</p></div>
+      <ul class="app-rows">
+      <li class="app-row">
+        <div class="app-row__text"><h3 class="app-row__title" id="candidate-profile-survey">Candidate profile survey</h3><p>Profile, availability, call center experience and work preferences.</p></div>
+        <div class="pm-cluster">
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://survey.hireparamount.com/" aria-describedby="candidate-profile-survey">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://survey.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="candidate-profile-survey">Open<span class="pm-sr-only"> in a new tab</span></a>
+        </div>
+      </li>
+      <li class="app-row">
+        <div class="app-row__text"><h3 class="app-row__title" id="aep-licensed-agent-survey">AEP licensed agent survey</h3><p>First questions, licenses and booking.</p></div>
+        <div class="pm-cluster">
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://apply.hireparamount.com/" aria-describedby="aep-licensed-agent-survey">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://apply.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="aep-licensed-agent-survey">Open<span class="pm-sr-only"> in a new tab</span></a>
+        </div>
+      </li>
+      </ul>
     </section>
   </main>
 
-  <footer class="site-footer"><div class="footer-inner"><p>&copy; 2026 Paramount Staffing. All rights reserved.</p><div class="footer-links"><a href="https://www.hireparamount.com/">Main website</a><a href="mailto:support@hireparamount.com">Support</a></div></div></footer>
+  <footer class="pm-footer">
+    <div class="pm-container pm-footer__inner">
+      <span>Paramount Staffing, LLC</span>
+      <ul class="pm-footer__links">
+        <li><a href="https://www.hireparamount.com/privacy-policy">Privacy policy</a></li>
+        <li><a href="mailto:support@hireparamount.com">support@hireparamount.com</a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>

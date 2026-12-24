@@ -1,0 +1,5 @@
+Copyright Tim Golden - mail at timgolden.me.uk 2003 - 2015
+
+Licensed under the (GPL-compatible) MIT License:
+
+http://www.opensource.org/licenses/mit-license.php

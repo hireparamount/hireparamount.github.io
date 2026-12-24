@@ -1,0 +1,2 @@
+# GitHub publishes everything in this folder except these.
+exclude: [README.md, tools, _config.yml]
