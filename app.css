@@ -1,0 +1,22 @@
+/* What the shared look in pm/ does not have. Role colours only. */
+
+/* A heading inside a fold-out title or a card row reads like normal text. */
+.app-summary, .app-row__title { font-family: inherit; font-size: var(--pm-text-base); font-weight: var(--pm-weight-semibold); line-height: var(--pm-leading-snug); letter-spacing: 0; }
+
+/* Rows with a name on the left and buttons on the right. On a phone the buttons go below. */
+.app-rows { list-style: none; margin: var(--pm-space-3) 0 0; padding: 0; }
+.app-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pm-space-2) var(--pm-space-4); max-width: none; padding: var(--pm-space-3) 0; border-top: var(--pm-border-width) solid var(--pm-border); }
+.app-row:last-child { padding-bottom: 0; }
+.app-row__text { flex: 1 1 18rem; min-width: 0; }
+.app-row--short .app-row__text { flex-basis: 7rem; }
+.app-row__text p { color: var(--pm-text-muted); font-size: var(--pm-text-sm); }
+
+/* Menu words stay on one line on a phone. */
+.pm-nav__links li { text-wrap: nowrap; }
+
+/* Long text: version history and privacy policy. */
+.app-history h3, .app-history h4 { margin-top: var(--pm-space-5); font-size: var(--pm-text-base); }
+.app-history > h3:first-child, .app-history > h4:first-child { margin-top: 0; }
+.app-history p, .app-history ul { margin-top: var(--pm-space-2); }
+.app-history li + li { margin-top: var(--pm-space-1); }
+@media (max-width: 40em) { .pm-card ul:not([class]), .pm-details__body ul, .pm-details__body ol { padding-left: var(--pm-space-5); } }

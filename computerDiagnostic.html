@@ -1,89 +1,174 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Paramount Computer Diagnostic</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/favicon.png">
-  <link rel="stylesheet" href="styles.css">
-  <script src="portal.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Computer Diagnostic · Paramount</title>
+  <meta name="description" content="Check the Windows computer and internet you will use for your work-from-home job. About 2 minutes, nothing stays installed.">
+  <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/pm/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
+  <link rel="stylesheet" href="/pm/paramount.css?v=1.1.0">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/pm/paramount.js?v=1.1.0" defer></script>
+  <script src="/site.js" defer></script>
 </head>
-<body data-page="downloads">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <nav class="nav-bar" aria-label="Primary navigation">
-      <a class="brand-link" href="index.html">
-        <img src="images/paramount_logo.png" alt="Paramount logo">
-        <span><span class="brand-title">Paramount Tech</span><span class="brand-subtitle">Team tools and status</span></span>
+<body class="pm-page">
+  <a class="pm-skip" href="#main">Skip to content</a>
+
+  <header class="pm-nav">
+    <div class="pm-container pm-nav__inner">
+      <a class="pm-nav__brand" href="https://www.hireparamount.com/">
+        <img src="/pm/logo-navy.svg" alt="Paramount" width="88" height="56">
+        <span class="pm-nav__app">Computer check</span>
       </a>
-      <ul class="nav-links">
-        <li><a href="index.html" data-nav="home">Overview</a></li>
-        <li><a href="assessmentPortal.html" data-nav="assessments">Assessments</a></li>
-        <li><a href="teamApps.html" data-nav="apps">Team Apps</a></li>
-        <li><a href="health.html" data-nav="status">Status</a></li>
-        <li><a href="executableProjects.html" data-nav="downloads">Downloads</a></li>
-        <li><button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme"></button></li>
-      </ul>
-    </nav>
+    </div>
   </header>
 
-  <main id="main" class="site-shell">
-    <section class="hero">
-      <div class="hero-content">
-        <p class="eyebrow">For candidates</p>
-        <h1>Paramount Computer Diagnostic.</h1>
-        <p>Check that your computer and internet are ready for your work-from-home job. It takes about 2 minutes and nothing stays installed.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="/executables/Paramount Computer Diagnostics.exe" download="Paramount Computer Diagnostics.exe">Download app</a>
-          <a class="btn secondary" href="#privacy">Privacy policy</a>
-        </div>
-      </div>
-    </section>
+  <main id="main" class="pm-container pm-container--narrow pm-section pm-stack pm-stack--lg">
+    <div class="pm-stack pm-stack--sm">
+      <h1>Paramount Computer Diagnostic</h1>
+      <p class="pm-lead">Checks the computer and internet you will use for your work-from-home job. It takes about 2 minutes and nothing stays installed.</p>
+    </div>
 
-    <section class="section">
-      <div class="section-header"><div><h2>Download</h2><p>For Windows 10 and 11. Your browser or Windows may warn you about a downloaded program. That is normal: choose Keep, or More info and then Run anyway.</p></div></div>
-      <div class="content-panel download-card">
-        <div>
-          <h3>Paramount Computer Diagnostics</h3>
-          <p class="last-updated">Version 1.11 &middot; Last updated: December 23, 2026</p>
-          <p>The check takes about 2 minutes once the app is open. It looks at your processor, memory, disk, screens, camera, microphone, antivirus and Windows Update, and tests your internet.</p>
-          <ol>
-            <li>Download the app and open it. If your recruiter sent you a link, open the link and download the app from there instead: then you do not need to type your email.</li>
-            <li>Without a link, type your email address twice. Use the address you applied with.</li>
-            <li>If your recruiter emailed you a code, type it in the Recruiter code box. Otherwise leave it blank.</li>
-            <li>Press Start and keep the window open while it checks.</li>
-            <li>If anything needs fixing, the app says what and how. Fix what you can, press Check again, then press Send results. You can close the app after that.</li>
-          </ol>
-          <p><strong>Came from a link?</strong> The page your recruiter's link opens names the download after an 8-letter link code, like WDJB-MJHT, and the app reads the code from the file name. The first screen then says "Link code ..., read from this file's name". If the app shows a Link code box instead, type the code shown on that page, or choose "I have a link code" on the first screen. A link code is not the Recruiter code: the Recruiter code is the short project code from your recruiter's email, and it still goes in the Recruiter code box.</p>
-          <p><strong>Is this safe?</strong> The app is signed by Paramount Staffing, LLC, so Windows names us as the publisher. It runs once and leaves nothing running. It needs no administrator rights and does not read your files, browsing, messages or passwords. It saves only your recruiter code on your computer, filled in for you for 3 days, and, if you came from a link, a pass for that link that stops working after 4 hours. The Privacy Policy below lists what it reads and what it sends. Your results are saved with Paramount only when you press Send results. If you entered a recruiter code, your readings go to our readiness service first to build your checklist, and are not saved there.</p>
-          <p><strong>Will it run on my computer?</strong> It needs 64-bit Windows 10 or 11. It will not open on 32-bit Windows or in Windows S mode: to leave S mode, open Settings, System, Activation, and switch out of S mode, which is free. On an ARM laptop it runs, but many work programs do not, so ask your recruiter. On a Mac or Chromebook, use the <a href="https://readiness.hireparamount.com/check">browser check</a> instead, then tell your recruiter which computer you have.</p>
-        </div>
-        <a class="btn primary" href="/executables/Paramount Computer Diagnostics.exe" download="Paramount Computer Diagnostics.exe">Download app</a>
+    <!-- site.js shows one of these when the visitor is not on Windows. The download stays on the page. -->
+    <div class="pm-alert pm-alert--warning" data-device="mac" hidden>
+      <div class="pm-alert__body pm-stack pm-stack--sm">
+        <h2 class="pm-alert__title">This looks like a Mac. The app only opens on Windows.</h2>
+        <p>Use the check in your browser instead. Open it in Google Chrome or Microsoft Edge. Then tell your recruiter that you have a Mac, because some jobs need a Windows computer.</p>
+        <p><a class="pm-btn" href="https://readiness.hireparamount.com/check">Open the browser check</a></p>
       </div>
-    </section>
+    </div>
+    <div class="pm-alert pm-alert--warning" data-device="chromebook" hidden>
+      <div class="pm-alert__body pm-stack pm-stack--sm">
+        <h2 class="pm-alert__title">This looks like a Chromebook. The app only opens on Windows.</h2>
+        <p>Use the check in your browser instead. Then tell your recruiter that you have a Chromebook, because some jobs need a Windows computer.</p>
+        <p><a class="pm-btn" href="https://readiness.hireparamount.com/check">Open the browser check</a></p>
+      </div>
+    </div>
+    <div class="pm-alert pm-alert--warning" data-device="mobile" hidden>
+      <div class="pm-alert__body pm-stack pm-stack--sm">
+        <h2 class="pm-alert__title">This looks like a phone or tablet. Please open this page on your computer.</h2>
+        <p>We need to check the computer you will work on. Send this link to yourself and open it there.</p>
+        <p><button class="pm-btn" type="button" data-pm-copy="https://hireparamount.github.io/computerDiagnostic.html">Copy the link</button></p>
+      </div>
+    </div>
+    <div class="pm-alert pm-alert--warning" data-device="other" hidden>
+      <div class="pm-alert__body pm-stack pm-stack--sm">
+        <h2 class="pm-alert__title">This does not look like a Windows computer. The app only opens on Windows.</h2>
+        <p>Use the check in your browser instead. Then tell your recruiter which computer you have.</p>
+        <p><a class="pm-btn" href="https://readiness.hireparamount.com/check">Open the browser check</a></p>
+      </div>
+    </div>
 
-    <section id="help" class="section">
-      <div class="section-header"><div><h2>Help</h2><p>What the app's messages mean and what to do. If you are still stuck, ask your recruiter.</p></div></div>
-      <ul class="screenshot-list">
-        <li class="card"><div class="card-body"><h3>Windows Protected Your PC</h3><p>Windows can show this for a new program. Choose More info, then Run anyway. The publisher shown is Paramount Staffing, LLC.</p></div></li>
-        <li class="card"><div class="card-body"><h3>We Could Not Reach the Internet</h3><p>Check your connection, plug in a network cable if you can, and press Start again.</p></div></li>
-        <li class="card"><div class="card-body"><h3>The Two Email Addresses Do Not Match</h3><p>Type the same address in both boxes. Capital letters and extra spaces do not matter.</p></div></li>
-        <li class="card"><div class="card-body"><h3>That Link Code Has Run Out or Has Been Used</h3><p>A link code works once, for 20 minutes. On the page your recruiter's link opened, press Get a new code and type the new one in the app's Link code box. If that page says your link has timed out, open the link from your recruiter again.</p></div></li>
-        <li class="card"><div class="card-body"><h3>We Do Not Recognize That Link Code</h3><p>Check the 8 letters against the page your recruiter's link opened and type them again. Or choose "Use my email instead".</p></div></li>
-        <li class="card"><div class="card-body"><h3>We Do Not Recognize That Code</h3><p>Check the code in your recruiter's email and type it again. If it still does not work, leave the box blank, run the check, and tell your recruiter.</p></div></li>
-        <li class="card"><div class="card-body"><h3>Something Went Wrong While Checking</h3><p>Press Check again. If it happens again, ask your recruiter.</p></div></li>
-        <li class="card"><div class="card-body"><h3>We Could Not Send Your Results</h3><p>Check your internet and press Send results again. You do not need to run the check again.</p></div></li>
+    <!-- Version card: for a new version change the version, the date and the size here, and in executableProjects.html. -->
+    <section class="pm-card pm-card--raised pm-stack" aria-labelledby="download">
+      <div class="pm-card__header"><h2 class="pm-card__title" id="download">Download the app</h2><span class="pm-badge pm-badge--info">Windows 10 and 11 only</span></div>
+      <a class="pm-btn pm-btn--lg pm-btn--block" id="download-app" href="/executables/Paramount Computer Diagnostics.exe" download="Paramount Computer Diagnostics.exe">Download for Windows</a>
+      <p class="pm-small pm-muted">Version 1.11 &middot; Last updated: December 23, 2026 &middot; 23 MB</p>
+      <ul>
+        <li><strong>Your recruiter sent you a personal link?</strong> Open that link and download the app there. Then you do not need to type your email.</li>
+        <li><strong>Mac, Chromebook, tablet or phone?</strong> The app will not open there. <a href="#not-windows">See what to do instead</a>.</li>
+        <li><strong>Blocked, or a warning?</strong> <a href="#warning">See how to open it</a>.</li>
       </ul>
     </section>
 
-    <section class="section">
-      <div class="section-header"><div><h2>Version History</h2><p>Changes to the app candidates download from this page.</p></div></div>
-      <div class="content-panel">
+    <section class="pm-stack" aria-labelledby="steps">
+      <h2 id="steps">What to do</h2>
+      <ol class="pm-steps">
+        <li><strong>Download the app and open it.</strong> The file is called Paramount Computer Diagnostics.exe and is in your Downloads folder.</li>
+        <li><strong>Type your email address twice.</strong> Use the address you applied with. If your recruiter emailed you a code, type it in the Recruiter code box. Otherwise leave it blank.</li>
+        <li><strong>Press Start.</strong> Keep the window open for about 2 minutes while it checks.</li>
+        <li><strong>Fix what the app tells you to fix,</strong> if you can. Then press Check again.</li>
+        <li><strong>Press Send results.</strong> We do not have your results before that.</li>
+      </ol>
+      <div class="pm-alert pm-alert--success">
+        <div class="pm-alert__body"><h3 class="pm-alert__title">What happens next</h3><p>When the app says "Results sent", you are done and can close it. Your recruiter can see your results and will contact you if anything else is needed.</p></div>
+      </div>
+    </section>
+
+    <section class="pm-stack" aria-labelledby="warning">
+      <h2 id="warning">If the download is blocked or will not open</h2>
+      <p>Browsers and Windows often warn about a new program that not many people have downloaded yet. Our app is signed, so Windows shows the publisher as Paramount Staffing, LLC. If you see another name, do not open the file and tell your recruiter.</p>
+      <div class="pm-stack pm-stack--sm">
+        <details class="pm-details" open><summary><h3 class="app-summary">Windows says "Windows protected your PC"</h3></summary>
+          <div class="pm-details__body"><ol><li>Choose <strong>More info</strong>.</li><li>Check that the publisher is Paramount Staffing, LLC.</li><li>Choose <strong>Run anyway</strong>.</li></ol></div></details>
+        <details class="pm-details"><summary><h3 class="app-summary">Edge says the file "isn't commonly downloaded"</h3></summary>
+          <div class="pm-details__body"><ol><li>Open your downloads: press Ctrl and J.</li><li>Point at the file, choose the three dots, then <strong>Keep</strong>.</li><li>Choose <strong>Show more</strong>, then <strong>Keep anyway</strong>.</li></ol></div></details>
+        <details class="pm-details"><summary><h3 class="app-summary">Chrome blocks the download</h3></summary>
+          <div class="pm-details__body"><ol><li>Open your downloads: press Ctrl and J.</li><li>Next to the file, choose <strong>Keep</strong> or <strong>Download suspicious file</strong>. The words depend on your version of Chrome.</li></ol></div></details>
+        <details class="pm-details"><summary><h3 class="app-summary">There is no "Run anyway", or Windows only allows apps from the Store</h3></summary>
+          <div class="pm-details__body"><p>A computer from an employer or a school can block new programs. Use your own computer if you can.</p><p>Windows in S mode only opens apps from the Microsoft Store. To leave S mode, open Settings, System, Activation (on Windows 10: Settings, Update &amp; Security, Activation) and follow the link to the Store. It is free, but you cannot go back to S mode later.</p></div></details>
+        <details class="pm-details"><summary><h3 class="app-summary">Nothing happens, or something else is wrong</h3></summary>
+          <div class="pm-details__body"><p>Download the file again and open it from your Downloads folder. If it still does not open, tell your recruiter which message you see. A photo of the screen helps.</p></div></details>
+      </div>
+    </section>
+
+    <section class="pm-stack" aria-labelledby="not-windows">
+      <h2 id="not-windows">No Windows computer?</h2>
+      <div class="pm-grid">
+        <div class="pm-card">
+          <h3 class="pm-card__title">Mac or Chromebook</h3>
+          <p>Use the check in your browser. It takes about a minute and installs nothing. It needs Google Chrome or Microsoft Edge.</p>
+          <p>Then tell your recruiter which computer you have. Some jobs need a Windows computer.</p>
+          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="https://readiness.hireparamount.com/check">Open the browser check</a></div>
+        </div>
+        <div class="pm-card">
+          <h3 class="pm-card__title">Tablet or phone</h3>
+          <p>The check has to run on the computer you will work on. Open this page there.</p>
+          <p>No computer yet? Ask your recruiter what you need for the job before you buy anything.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The app's Help link opens #help. -->
+    <section id="help" class="pm-stack" aria-labelledby="help-title">
+      <h2 id="help-title">Help with messages in the app</h2>
+      <p>Press the message you see. Still stuck? Ask your recruiter.</p>
+      <div class="pm-stack pm-stack--sm">
+        <details class="pm-details"><summary><h3 class="app-summary">We could not reach the internet</h3></summary>
+          <div class="pm-details__body"><p>Check your connection, plug in a network cable if you can, and press Start again.</p></div></details>
+        <details class="pm-details"><summary><h3 class="app-summary">The two email addresses do not match</h3></summary>
+          <div class="pm-details__body"><p>Type the same address in both boxes. Capital letters and extra spaces do not matter.</p></div></details>
+        <details class="pm-details"><summary><h3 class="app-summary">We do not recognize that code</h3></summary>
+          <div class="pm-details__body"><p>Check the code in your recruiter&#39;s email and type it again. If it still does not work, leave the box blank, run the check, and tell your recruiter.</p></div></details>
+        <details class="pm-details"><summary><h3 class="app-summary">We could not test your internet speed</h3></summary>
+          <div class="pm-details__body"><p>Press Check again. If it still does not work, press Send results anyway. Your recruiter will follow up.</p></div></details>
+        <details class="pm-details"><summary><h3 class="app-summary">Something went wrong while checking</h3></summary>
+          <div class="pm-details__body"><p>Press Check again. If it happens again, ask your recruiter.</p></div></details>
+        <details class="pm-details"><summary><h3 class="app-summary">We could not send your results</h3></summary>
+          <div class="pm-details__body"><p>Check your internet and press Send results again. You do not need to run the check again.</p></div></details>
+        <details class="pm-details"><summary><h3 class="app-summary">That link code has run out or has been used</h3></summary>
+          <div class="pm-details__body"><p>A link code works once, for 20 minutes. On the page your recruiter&#39;s link opened, press Get a new code and type the new one in the app&#39;s Link code box. If that page says your link has timed out, open the link from your recruiter again.</p></div></details>
+        <details class="pm-details"><summary><h3 class="app-summary">We do not recognize that link code</h3></summary>
+          <div class="pm-details__body"><p>Check the 8 letters against the page your recruiter&#39;s link opened and type them again. Or choose &quot;Use my email instead&quot;.</p></div></details>
+      </div>
+    </section>
+
+    <section class="pm-stack" aria-labelledby="about">
+      <h2 id="about">About the app</h2>
+      <div class="pm-stack pm-stack--sm">
+        <details class="pm-details"><summary><h3 class="app-summary">What does it check?</h3></summary>
+          <div class="pm-details__body"><p>Your processor, memory, disk, screens, camera, microphone, antivirus and Windows Update. It also tests your internet. The full list is in the <a href="#privacy">privacy policy</a> below.</p></div></details>
+        <details class="pm-details"><summary><h3 class="app-summary">Is it safe?</h3></summary>
+          <div class="pm-details__body">
+            <p>The app is signed by Paramount Staffing, LLC. It runs once and leaves nothing running. It needs no administrator rights and does not read your files, browsing, messages or passwords.</p>
+            <p>It saves only your recruiter code on your computer, filled in for you for 3 days, and, if you came from a link, a pass for that link that stops working after 4 hours.</p>
+            <p>Your results are saved with Paramount only when you press Send results. If you entered a recruiter code, your readings go to our readiness service first to build your checklist, and are not saved there.</p></div></details>
+        <details class="pm-details"><summary><h3 class="app-summary">Will it run on my computer?</h3></summary>
+          <div class="pm-details__body"><p>It needs 64-bit Windows 10 or 11. It will not open on 32-bit Windows or in Windows S mode. On a laptop with an ARM processor it runs, but many work programs do not, so ask your recruiter.</p></div></details>
+        <details class="pm-details"><summary><h3 class="app-summary">Link code or Recruiter code?</h3></summary>
+          <div class="pm-details__body">
+            <p>The <strong>Recruiter code</strong> is the short project code from your recruiter's email. Type it in the Recruiter code box.</p>
+            <p>A <strong>link code</strong> has 8 letters, like WDJB-MJHT. It comes with your recruiter's personal link. The app reads it from the name of the file you downloaded there, and the first screen says so. If the app shows a Link code box instead, type the code shown on that page, or choose "I have a link code" on the first screen.</p></div></details>
+      </div>
+    </section>
+
+    <!-- Version history: the newest version goes on top. Move the last one into "Older versions". -->
+    <section class="pm-stack" aria-labelledby="history">
+      <h2 id="history">Version history</h2>
+      <div class="pm-card app-history">
         <h3>Version 1.11 &middot; December 23, 2026</h3>
         <ul>
           <li>Upload speed counts only what the test server accepted. If the speed test is blocked after several checks in a row, the app keeps the speed from your last check on the same connection.</li>
@@ -92,113 +177,111 @@
           <li>The phone step keeps waiting for hours instead of 30 minutes.</li>
           <li>The Tab key goes from your email straight to the Recruiter code box, and every drive is listed.</li>
         </ul>
-
-        <h3>Version 1.10 &middot; December 14, 2026</h3>
-        <ul>
-          <li>Results now carry a one-way computer ID, so we can tell when one computer is used for several people's checks. See "Computer ID" in the privacy policy below.</li>
-          <li>Nothing changes on screen: same screens, same steps.</li>
-        </ul>
-
-        <h3>Version 1.9 &middot; November 24, 2026</h3>
-        <ul>
-          <li>Some jobs also need a certain phone. For those, the app shows a QR code: scan it with your phone's camera and answer one or two questions on your phone. The app updates by itself.</li>
-          <li>Some jobs need Microsoft Defender and Windows Firewall. If yours does, the app tells you what to turn on or uninstall.</li>
-          <li>Without a recruiter code nothing changes: same screens, same steps.</li>
-        </ul>
-
-        <h3>Version 1.8.1 &middot; November 10, 2026</h3>
-        <ul>
-          <li>Microphone now means a real microphone. A Line In jack or Stereo Mix no longer counts as one.</li>
-          <li>Screen sizes are shown in real pixels when your screens use different display scaling.</li>
-          <li>Fixes a check that could fail on Windows 10 computers that have not been updated in a long time.</li>
-          <li>Nothing else changed: same screens, same steps.</li>
-        </ul>
-
-        <h3>Version 1.8 &middot; November 9, 2026</h3>
-        <ul>
-          <li>If your recruiter sends you a link, download the app from that link. The app then knows who you are: no email to type, and your results go straight to your record.</li>
-          <li>The app reads the link code from its own file name. If it cannot, choose "I have a link code" and type the code from the page your link opened. This is not the Recruiter code, which works as before.</li>
-          <li>Without a link nothing changes: type your email twice.</li>
-          <li>Clear messages when a link code has been used, has run out, or cannot be checked.</li>
-        </ul>
-
-        <h3>Version 1.7.1 &middot; November 6, 2026</h3>
-        <ul>
-          <li>Clearer words on every screen. The first screen says how long the check takes and that nothing stays installed.</li>
-          <li>The Help link now opens this page, and the app says to ask your recruiter if something keeps going wrong.</li>
-          <li>The results count only what you can fix on this computer. A speed test that could not run is now said at the top.</li>
-          <li>Everything in the window works from the keyboard. What the app reads and sends did not change.</li>
-        </ul>
-
-        <h3>Version 1.7 &middot; November 6, 2026</h3>
-        <ul>
-          <li>The check now reads how busy the processor is on a quiet moment, and whether the computer has a TPM security chip.</li>
-          <li>Wi-Fi reads the radio itself, so a radio that is on but not connected now shows as on.</li>
-          <li>Ping is also sampled to a second address, because some client tools use it.</li>
-          <li>The app sends less. It no longer sends device names, network adapter names, lists of VPN or call-centre software, Windows Update titles, install or start-up dates, your city, or your network name.</li>
-          <li>Printers and scanners are no longer counted as webcams.</li>
-          <li>If the speed test cannot run, the app says it could not tell. It no longer falls back to the old test that used servers in Brazil.</li>
-        </ul>
-
-        <h3>Version 1.6 &middot; November 4, 2026</h3>
-        <ul>
-          <li>Everything now happens in one window: start, checking, results, sent. Mistakes such as mismatched email addresses are shown under the box instead of in a pop-up.</li>
-          <li>While it checks, the app lists each step and ticks it off, so you can see it is still working.</li>
-          <li>If your recruiter gave you a code, type it in the Recruiter code box on the first screen. Leave it blank if you were not given one.</li>
-          <li>With a code, the results say what your computer is missing for the job and how to fix it. Quick fixes come first, then anything that needs a different computer. Fix what you can, press Check again, then Send results.</li>
-          <li>The app remembers the code on your computer, so you do not need to find it again if you run the app a second time.</li>
-          <li>The window is sharper on high-resolution screens.</li>
-        </ul>
-
-        <details class="disclosure">
-        <summary>Older versions</summary>
-        <div class="disclosure-body">
-        <h3>Version 1.5 &middot; October 28, 2026</h3>
-        <ul>
-          <li>October 30, 2026: the app is now digitally signed. Windows shows "Paramount Staffing, LLC" as the publisher instead of "Unknown publisher". The app itself did not change.</li>
-          <li>Internet speed is now measured against a nearby server. Earlier versions measured against a server in Brazil, which made fast connections look much slower than they are, especially for download speed.</li>
-          <li>The app now checks connection quality as well as speed: ping, jitter and packet loss, both on a quiet line and while the speed test is running.</li>
-          <li>A second tab, "Security and setup", shows the new readings: whether the antivirus is switched on and up to date, Windows Update, whether Windows is activated and 64-bit, the firewall, whether the computer is managed by a work or school, whether a VPN is connected, whether Wi-Fi is on, and whether a USB or Bluetooth headset is plugged in.</li>
-          <li>Several clients require these, so candidates no longer need to send screenshots for most of them.</li>
-        </ul>
-
-        <h3>Version 1.4 &middot; October 22, 2026</h3>
-        <ul>
-          <li>Internal change only. The app now sends its access token in a request header rather than in the web address, so the token is no longer written into the service logs on every submission.</li>
-        </ul>
-
-        <h3>Version 1.3 &middot; October 22, 2026</h3>
-        <ul>
-          <li>The results now include each monitor's screen size. Some clients state a minimum, and the app could not report it before.</li>
-          <li>Results are now labelled with the tool that produced them, so a desktop run is never confused with the browser check.</li>
-        </ul>
-
-        <h3>Version 1.2 &middot; October 22, 2026</h3>
-        <ul>
-          <li>New look, matching Windows 11 rather than the older grey styling.</li>
-          <li>The download is about a third of the size, so it arrives faster.</li>
-          <li>Antivirus is now detected correctly. Earlier versions could report "Windows Defender" or "None" on a machine running Avast, Norton or similar.</li>
-          <li>The network check reports whether Wi-Fi is still switched on alongside a wired connection, which some clients require to be off.</li>
-          <li>The results screen now shows the camera, microphone and antivirus readings, which were previously collected but not displayed.</li>
-          <li>Messages no longer get cut off in the smaller windows.</li>
-        </ul>
-        <h3>Version 1.1 &middot; October 21, 2026</h3>
-        <ul>
-          <li>Results now save directly to Paramount's systems. The email address no longer has to match an existing record before the scan can start.</li>
-          <li>Candidates type their email address twice to catch typos.</li>
-          <li>The app only reports "Submitted Successfully" once the results are saved, and shows an error the candidate can retry if they are not.</li>
-        </ul>
-        <h3>Version 1.0 &middot; June 26, 2026</h3>
-        <ul>
-          <li>Rebuilt on Python 3.13, with more reliable network checks and total RAM reporting.</li>
-        </ul>
-        </div>
-        </details>
       </div>
+      <details class="pm-details"><summary><h3 class="app-summary">Older versions</h3></summary>
+        <div class="pm-details__body app-history">
+          <h4>Version 1.10 &middot; December 14, 2026</h4>
+                  <ul>
+                    <li>Results now carry a one-way computer ID, so we can tell when one computer is used for several people's checks. See "Computer ID" in the privacy policy below.</li>
+                    <li>Nothing changes on screen: same screens, same steps.</li>
+                  </ul>
+
+                  <h4>Version 1.9 &middot; November 24, 2026</h4>
+                  <ul>
+                    <li>Some jobs also need a certain phone. For those, the app shows a QR code: scan it with your phone's camera and answer one or two questions on your phone. The app updates by itself.</li>
+                    <li>Some jobs need Microsoft Defender and Windows Firewall. If yours does, the app tells you what to turn on or uninstall.</li>
+                    <li>Without a recruiter code nothing changes: same screens, same steps.</li>
+                  </ul>
+
+                  <h4>Version 1.8.1 &middot; November 10, 2026</h4>
+                  <ul>
+                    <li>Microphone now means a real microphone. A Line In jack or Stereo Mix no longer counts as one.</li>
+                    <li>Screen sizes are shown in real pixels when your screens use different display scaling.</li>
+                    <li>Fixes a check that could fail on Windows 10 computers that have not been updated in a long time.</li>
+                    <li>Nothing else changed: same screens, same steps.</li>
+                  </ul>
+
+                  <h4>Version 1.8 &middot; November 9, 2026</h4>
+                  <ul>
+                    <li>If your recruiter sends you a link, download the app from that link. The app then knows who you are: no email to type, and your results go straight to your record.</li>
+                    <li>The app reads the link code from its own file name. If it cannot, choose "I have a link code" and type the code from the page your link opened. This is not the Recruiter code, which works as before.</li>
+                    <li>Without a link nothing changes: type your email twice.</li>
+                    <li>Clear messages when a link code has been used, has run out, or cannot be checked.</li>
+                  </ul>
+
+                  <h4>Version 1.7.1 &middot; November 6, 2026</h4>
+                  <ul>
+                    <li>Clearer words on every screen. The first screen says how long the check takes and that nothing stays installed.</li>
+                    <li>The Help link now opens this page, and the app says to ask your recruiter if something keeps going wrong.</li>
+                    <li>The results count only what you can fix on this computer. A speed test that could not run is now said at the top.</li>
+                    <li>Everything in the window works from the keyboard. What the app reads and sends did not change.</li>
+                  </ul>
+
+                  <h4>Version 1.7 &middot; November 6, 2026</h4>
+                  <ul>
+                    <li>The check now reads how busy the processor is on a quiet moment, and whether the computer has a TPM security chip.</li>
+                    <li>Wi-Fi reads the radio itself, so a radio that is on but not connected now shows as on.</li>
+                    <li>Ping is also sampled to a second address, because some client tools use it.</li>
+                    <li>The app sends less. It no longer sends device names, network adapter names, lists of VPN or call-centre software, Windows Update titles, install or start-up dates, your city, or your network name.</li>
+                    <li>Printers and scanners are no longer counted as webcams.</li>
+                    <li>If the speed test cannot run, the app says it could not tell. It no longer falls back to the old test that used servers in Brazil.</li>
+                  </ul>
+
+                  <h4>Version 1.6 &middot; November 4, 2026</h4>
+                  <ul>
+                    <li>Everything now happens in one window: start, checking, results, sent. Mistakes such as mismatched email addresses are shown under the box instead of in a pop-up.</li>
+                    <li>While it checks, the app lists each step and ticks it off, so you can see it is still working.</li>
+                    <li>If your recruiter gave you a code, type it in the Recruiter code box on the first screen. Leave it blank if you were not given one.</li>
+                    <li>With a code, the results say what your computer is missing for the job and how to fix it. Quick fixes come first, then anything that needs a different computer. Fix what you can, press Check again, then Send results.</li>
+                    <li>The app remembers the code on your computer, so you do not need to find it again if you run the app a second time.</li>
+                    <li>The window is sharper on high-resolution screens.</li>
+                  </ul>
+
+          <h4>Version 1.5 &middot; October 28, 2026</h4>
+                  <ul>
+                    <li>October 30, 2026: the app is now digitally signed. Windows shows "Paramount Staffing, LLC" as the publisher instead of "Unknown publisher". The app itself did not change.</li>
+                    <li>Internet speed is now measured against a nearby server. Earlier versions measured against a server in Brazil, which made fast connections look much slower than they are, especially for download speed.</li>
+                    <li>The app now checks connection quality as well as speed: ping, jitter and packet loss, both on a quiet line and while the speed test is running.</li>
+                    <li>A second tab, "Security and setup", shows the new readings: whether the antivirus is switched on and up to date, Windows Update, whether Windows is activated and 64-bit, the firewall, whether the computer is managed by a work or school, whether a VPN is connected, whether Wi-Fi is on, and whether a USB or Bluetooth headset is plugged in.</li>
+                    <li>Several clients require these, so candidates no longer need to send screenshots for most of them.</li>
+                  </ul>
+
+                  <h4>Version 1.4 &middot; October 22, 2026</h4>
+                  <ul>
+                    <li>Internal change only. The app now sends its access token in a request header rather than in the web address, so the token is no longer written into the service logs on every submission.</li>
+                  </ul>
+
+                  <h4>Version 1.3 &middot; October 22, 2026</h4>
+                  <ul>
+                    <li>The results now include each monitor's screen size. Some clients state a minimum, and the app could not report it before.</li>
+                    <li>Results are now labelled with the tool that produced them, so a desktop run is never confused with the browser check.</li>
+                  </ul>
+
+                  <h4>Version 1.2 &middot; October 22, 2026</h4>
+                  <ul>
+                    <li>New look, matching Windows 11 rather than the older grey styling.</li>
+                    <li>The download is about a third of the size, so it arrives faster.</li>
+                    <li>Antivirus is now detected correctly. Earlier versions could report "Windows Defender" or "None" on a machine running Avast, Norton or similar.</li>
+                    <li>The network check reports whether Wi-Fi is still switched on alongside a wired connection, which some clients require to be off.</li>
+                    <li>The results screen now shows the camera, microphone and antivirus readings, which were previously collected but not displayed.</li>
+                    <li>Messages no longer get cut off in the smaller windows.</li>
+                  </ul>
+                  <h4>Version 1.1 &middot; October 21, 2026</h4>
+                  <ul>
+                    <li>Results now save directly to Paramount's systems. The email address no longer has to match an existing record before the scan can start.</li>
+                    <li>Candidates type their email address twice to catch typos.</li>
+                    <li>The app only reports "Submitted Successfully" once the results are saved, and shows an error the candidate can retry if they are not.</li>
+                  </ul>
+                  <h4>Version 1.0 &middot; June 26, 2026</h4>
+                  <ul>
+                    <li>Rebuilt on Python 3.13, with more reliable network checks and total RAM reporting.</li>
+                  </ul>
+        </div>
+      </details>
     </section>
 
-    <section id="privacy" class="section content-panel">
-      <h2>Privacy Policy</h2>
+    <section id="privacy" class="pm-card app-history" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Privacy Policy</h2>
       <p>Our commitment to your privacy is paramount. This Privacy Policy explains how Paramount Computer Diagnostic collects, uses, and protects information.</p>
 
       <h3>Information Collection and Use</h3>
@@ -233,6 +316,14 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="footer-inner"><p>&copy; 2026 Paramount Staffing. All rights reserved.</p><div class="footer-links"><a href="https://www.hireparamount.com/">Main website</a></div></div></footer>
+  <footer class="pm-footer">
+    <div class="pm-container pm-footer__inner">
+      <span>Paramount Staffing, LLC</span>
+      <ul class="pm-footer__links">
+        <li><a href="https://www.hireparamount.com/privacy-policy">Privacy policy</a></li>
+        <li><a href="/THIRD-PARTY-NOTICES.txt">Open source notices</a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>
