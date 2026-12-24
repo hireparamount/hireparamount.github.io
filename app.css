@@ -11,9 +11,6 @@
 .app-row--short .app-row__text { flex-basis: 7rem; }
 .app-row__text p { color: var(--pm-text-muted); font-size: var(--pm-text-sm); }
 
-/* Menu words stay on one line on a phone. */
-.pm-nav__links li { text-wrap: nowrap; }
-
 /* Computer Diagnostic: site.js names the device, only the start for it is shown. */
 [data-for], [data-if] { display: none; }
 html:not([data-start]) [data-for="windows"], [data-start="windows"] [data-for="windows"], [data-start="computer"] [data-for="computer"], [data-start="mobile"] [data-for="mobile"],

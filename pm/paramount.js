@@ -2,9 +2,11 @@
  * Optional helpers for paramount.css. A copy: do not edit it in an app.
  *   <script src="paramount.js" defer></script>     no inline script needed, sends nothing
  * In the HTML:  form[data-pm-form]  form[data-pm-steps]  form[data-pm-keep=KEY]  [data-pm-forget=KEY]  input[data-pm-email]
+ *               form[data-pm-sent=URL]  fieldset[data-pm-any=TEXT]  [data-pm-kept=KEY]  button[data-pm-sure=TEXT]
  *               a[data-pm-share=URL]  [data-pm-ask]  [data-pm-open=ID]  [data-pm-close]  [data-pm-copy=TEXT]  [data-pm-drop]  html[data-pm-frame]
- * From a script: pm.toast  pm.notice  pm.errors  pm.clearErrors  pm.busy  pm.timer  pm.online  pm.forget  pm.scan
+ * From a script: pm.toast  pm.notice  pm.errors  pm.clearErrors  pm.busy  pm.timer  pm.online  pm.go  pm.forget  pm.scan
  * Stores nothing, except what was typed into a form[data-pm-keep]: on this device only, for one day, or until data-pm-forget.
+ * data-pm-forget leaves one mark "sent" in this tab, for the back button.
  */
 (function () {
   "use strict";
@@ -122,6 +124,7 @@
       if (other && other.value.trim().toLowerCase() !== c.value.trim().toLowerCase()) return own || "The two entries do not match. Check for a typing mistake.";
       return "";
     }
+    if (v.customError) return c.validationMessage;
     if (own) return own;
     if (v.valueMissing) return (c.type === "checkbox" ? "Tick: " : c.type === "radio" || c.tagName === "SELECT" ? "Choose an answer: " : c.type === "file" ? "Choose a file: " : "Fill in: ") + labelOf(c);
     if (v.typeMismatch && c.type === "email") return "Enter an email address like name@example.com";
@@ -137,8 +140,19 @@
       if (!c.id) c.id = "pm-" + (c.name || "field") + "-" + list.length;
       list.push({ id: c.id, text: text });
     });
+    all("fieldset[data-pm-any]", form).forEach(function (g) {
+      var c = g.querySelector("input");
+      if ((inside && !inside.contains(g)) || g.closest("[data-pm-skip]") || g.querySelector(":checked")) return;
+      if (!c.id) c.id = "pm-any-" + c.name; list.push({ id: c.id, text: g.getAttribute("data-pm-any") });
+    });
     return list;
   };
+  /* Mended: the red message goes at once. */
+  ["input", "change"].forEach(function (n) { d.addEventListener(n, function (e) {
+    if (n === "change" && !/^(file|radio|checkbox|select-one)$/.test(e.target.type)) return;   /* a typed field moves nothing while you press a button */
+    var c = e.target, h = c.form && c.form.pmOn && holder(c), g = h && h.closest("[data-pm-any]");
+    if (h && h.querySelector(".pm-error[data-pm-auto]") && !problem(c) && !(g && !g.querySelector(":checked"))) clearField(c);
+  }); });
   /* Capture: runs before the app's own submit handler. A form with a problem never reaches it. */
   d.addEventListener("submit", function (e) {
     var f = e.target, b = e.submitter;
@@ -180,6 +194,18 @@
       .then(function () { return true; }, function () { return new Promise(function (go) { setTimeout(function () { go(forbidden); }, 50); }); })
       .then(function (ok) { clearTimeout(t); return ok; });
   };
+  /* Go on to a page: pm.go("/done", button). Offline it says so, waits, and goes by itself: never the browser's own error page. */
+  pm.go = function (url, btn) {
+    if (btn) { if (btn.getAttribute("aria-busy") === "true") return; pm.busy(btn, true); }
+    (function ask() {
+      pm.online().then(function (ok) {
+        var m = d.querySelector("main");
+        if (ok) { location.replace(url); return; }
+        if (!m.querySelector("[data-pm-notice]")) pm.notice(m, { title: "You are offline.", text: "Please keep this page open. We go on when your internet is back." });
+        setTimeout(ask, 3000);
+      });
+    })();
+  };
   function offline(f) {
     pm.notice(f, { title: "You are offline.", text: "What you typed is still here. Check your internet, then press the button again." });
   }
@@ -195,12 +221,14 @@
     });
   }
   pm.forget = function (key) { store(function (s) { s.removeItem(PRE + key); }); };
+  function files(f) { return all("input[type=file]", f).filter(function (c) { return c.name && !c.closest("[data-pm-nokeep]"); }); }
   function save(f) {
-    var v = {};
+    var v = {}, names = {};
+    files(f).forEach(function (c) { var n = c.files.length ? c.files[0].name : c.pmLost; if (n) names[c.name] = n; });
     fields(f).forEach(function (c) {
       if (c.type === "radio" || c.type === "checkbox") { v[c.name] = v[c.name] || []; if (c.checked) v[c.name].push(c.value); } else v[c.name] = c.value;
     });
-    store(function (s) { s.setItem(PRE + f.getAttribute("data-pm-keep"), JSON.stringify({ t: Date.now(), step: f.pmSteps ? f.pmSteps.at() : 0, v: v })); });
+    store(function (s) { s.setItem(PRE + f.getAttribute("data-pm-keep"), JSON.stringify({ t: Date.now(), step: f.pmSteps ? f.pmSteps.at() : 0, v: v, files: names })); });
   }
   function restore(f) {
     var got = store(function (s) { return JSON.parse(s.getItem(PRE + f.getAttribute("data-pm-keep"))); });
@@ -211,10 +239,24 @@
       else { if (c.value === v) return; c.value = v; }
       c.dispatchEvent(new Event("change", { bubbles: true }));
     });
+    /* A browser cannot give a file back: say so where it is missing. */
+    if (got) files(f).forEach(function (c) {
+      var n = (got.files || {})[c.name], p;
+      if (!n || c.files.length) return;
+      p = make("p", "pm-suggest", "Please add this file again: " + n); c.pmLost = got.lost = n; holder(c).appendChild(p);
+      c.addEventListener("change", function () { c.pmLost = ""; p.remove(); });
+    });
     f.addEventListener("input", function () { save(f); });
     f.addEventListener("change", function () { save(f); });
     return got;
   }
+  /* form[data-pm-sent=URL]: the back button after the end does not show the old form, it opens URL (your "already done" page). */
+  function sent(f, again) {
+    var n = window.performance && performance.getEntriesByType("navigation")[0];
+    if (!f.hasAttribute("data-pm-sent") || !(again || (n && n.type === "back_forward"))) return;
+    try { if (sessionStorage.getItem("pm-sent:" + f.getAttribute("data-pm-keep"))) location.replace(f.getAttribute("data-pm-sent")); } catch (x) { /* no storage */ }
+  }
+  window.addEventListener("pageshow", function (e) { all("form[data-pm-sent]").forEach(function (f) { sent(f, e.persisted); }); });
   store(function (s) {
     Object.keys(s).forEach(function (k) { if (!k.indexOf(PRE) && !(Date.now() - (JSON.parse(s.getItem(k)) || {}).t < DAY)) s.removeItem(k); });
   });
@@ -286,7 +328,7 @@
             return x.tagName === "SELECT" ? (x.value && x.selectedOptions[0].textContent) : x.value;
           }).filter(Boolean).join("\n");
           var row = list.appendChild(make("div")), lab = /^(radio|checkbox)$/.test(c.type) && c.closest("fieldset") ? c.closest("fieldset").querySelector("legend") : c.labels[0], name = lab ? bare(lab) : labelOf(c);
-          row.appendChild(make("dt", "", name)); row.appendChild(make("dd", "", text || "No answer"));
+          row.appendChild(make("dt", "", name)); row.appendChild(make("dd", "", text || (c.pmLost ? "Please add it again: " + c.pmLost : c.type === "file" ? "Not added" : "No answer")));
           var ch = row.appendChild(make("dd")).appendChild(make("button", "pm-btn pm-btn--ghost", "Change")); ch.type = "button";
           ch.appendChild(make("span", "pm-sr-only", ": " + name));
           ch.addEventListener("click", function () { toReview = true; show(i, "push"); });
@@ -301,8 +343,11 @@
         var s = history.state && history.state.pmStep, old = got && got.step;
         show(s != null ? s : old || 0, "first");
         if (s != null || !old) return;
-        var p = make("p", "pm-muted", "Welcome back. We kept your answers. "), b = p.appendChild(make("button", "pm-link", "Start again")); b.type = "button";
-        b.addEventListener("click", function () { pm.forget(f.getAttribute("data-pm-keep")); f.reset(); history.replaceState({}, ""); p.remove(); show(0, "replace"); });
+        var p = make("p", "pm-muted", "Welcome back. We kept your answers. " + (got.lost ? "Please add your file again. " : "")), b = p.appendChild(make("button", "pm-link", "Start again")); b.type = "button";
+        b.setAttribute("data-pm-sure", "Yes, delete my answers");
+        b.addEventListener("click", function () {
+          files(f).forEach(function (c) { c.pmLost = ""; }); all(".pm-suggest", f).forEach(function (x) { x.remove(); });
+          pm.forget(f.getAttribute("data-pm-keep")); f.reset(); history.replaceState({}, ""); p.remove(); show(0, "replace"); });
         f.insertBefore(p, f.firstChild); f.addEventListener("pm:step", function () { p.remove(); });
       }
     };
@@ -313,6 +358,15 @@
     });
     window.addEventListener("popstate", function (e) { toReview = false; if (e.state && e.state.pmStep != null) show(e.state.pmStep, "replace"); });
   }
+
+  /* ---- data-pm-sure="Yes, start over": the first press only changes the words, the second one does it. ---- */
+  d.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-pm-sure]");
+    if (!b || b.pmSure) return;
+    var old = b.textContent; b.pmSure = true; b.textContent = b.getAttribute("data-pm-sure");
+    e.preventDefault(); e.stopImmediatePropagation();
+    setTimeout(function () { b.pmSure = false; b.textContent = old; }, 6000);
+  }, true);
 
   /* ---- Clicks: open and close a <dialog>, copy a text. ---- */
   d.addEventListener("click", function (e) {
@@ -337,8 +391,8 @@
     function done(ok) {
       if (ok && btn.getAttribute("data-pm-done")) { var say = d.getElementById(btn.getAttribute("data-pm-done")); if (say) say.hidden = false; }
       if (btn.hasAttribute("data-pm-was")) return;
-      btn.setAttribute("data-pm-was", ""); btn.textContent = ok ? "Copied" : "Copy it by hand";
-      setTimeout(function () { btn.textContent = old; btn.removeAttribute("data-pm-was"); }, 2500);
+      btn.setAttribute("data-pm-was", ""); btn.style.minWidth = btn.offsetWidth + "px"; btn.textContent = ok ? "Copied" : "Copy it by hand";
+      setTimeout(function () { btn.textContent = old; btn.style.minWidth = ""; btn.removeAttribute("data-pm-was"); }, 2500);
     }
     /* A frame (Bullhorn tab) may refuse the clipboard: select the text next to the button instead. */
     function manual() {
@@ -378,7 +432,14 @@
       var got = f.hasAttribute("data-pm-keep") && restore(f);
       if (f.hasAttribute("data-pm-steps")) { steps(f); f.pmSteps.start(got); }
     });
-    all("[data-pm-forget]", root).forEach(function (x) { pm.forget(x.getAttribute("data-pm-forget")); });
+    all("[data-pm-forget]", root).forEach(function (x) {
+      var k = x.getAttribute("data-pm-forget"); pm.forget(k);
+      try { sessionStorage.setItem("pm-sent:" + k, "1"); } catch (y) { /* no storage */ }
+    });
+    /* The start page says "Continue" to somebody who is in the middle. */
+    all("[data-pm-kept]", root).forEach(function (x) {
+      if (store(function (s) { return s.getItem(PRE + x.getAttribute("data-pm-kept")); })) x.textContent = x.getAttribute("data-pm-kept-text");
+    });
     all("table.pm-table--stack", root).forEach(function (t) {
       var heads = all("thead th", t).map(function (h) { return h.getAttribute("data-label") || h.querySelector(".pm-sr-only") ? h.getAttribute("data-label") : h.textContent.replace(/[\u2191\u2193\u2195]/g, "").replace(/\s+/g, " ").trim(); });
       all("tbody tr", t).forEach(function (r) {
@@ -401,11 +462,15 @@
       ["dragenter", "dragover"].forEach(function (n) { box.addEventListener(n, function () { box.classList.add("is-over"); }); });
       ["dragleave", "drop"].forEach(function (n) { box.addEventListener(n, function () { box.classList.remove("is-over"); }); });
       input.addEventListener("change", function () {
-        list.textContent = ""; var big = "";
+        list.textContent = ""; var big = "", types = (input.accept || "").toLowerCase().split(/\s*,\s*/).filter(Boolean);
         Array.prototype.forEach.call(input.files, function (f) {
           var mb = f.size / 1048576;
           if (max && mb > max) big = f.name + " is " + mb.toFixed(1) + " MB. The limit is " + max + " MB.";
-          list.appendChild(make("li", "", f.name + " (" + (mb < 0.1 ? Math.ceil(f.size / 1024) + " KB" : mb.toFixed(1) + " MB") + ")"));
+          var ext = types.filter(function (t) { return t[0] === "."; });
+          if (types.length && ext.length === types.length && !ext.some(function (t) { return f.name.toLowerCase().endsWith(t); })) big = f.name + " does not work here. Please choose one of these: " + ext.join(" ").replace(/\./g, "").toUpperCase().replace(/ /g, ", ") + ".";
+          var li = list.appendChild(make("li", "", "Added: " + f.name + " (" + (mb < 0.1 ? Math.ceil(f.size / 1024) + " KB" : mb.toFixed(1) + " MB") + ") "));
+          var no = li.appendChild(make("button", "pm-link", "Remove")); no.type = "button"; no.appendChild(make("span", "pm-sr-only", " " + f.name));
+          no.addEventListener("click", function () { input.value = ""; input.dispatchEvent(new Event("change", { bubbles: true })); input.focus(); });
         });
         input.setCustomValidity(big);
         if (big) list.appendChild(make("li", "pm-error", big));
