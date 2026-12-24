@@ -1,8 +1,8 @@
-/* Paramount design system v1.2.0 (2026-12-24)
+/* Paramount design system v1.2.3 (2026-12-24)
  * Optional helpers for paramount.css. A copy: do not edit it in an app.
  *   <script src="paramount.js" defer></script>     no inline script needed, sends nothing
  * In the HTML:  form[data-pm-form]  form[data-pm-steps]  form[data-pm-keep=KEY]  [data-pm-forget=KEY]  input[data-pm-email]
- *               form[data-pm-sent=URL]  fieldset[data-pm-any=TEXT]  [data-pm-kept=KEY]  button[data-pm-sure=TEXT]
+ *               form[data-pm-sent=URL]  fieldset[data-pm-any=TEXT]  [data-pm-kept=KEY]  button[data-pm-sure=TEXT]  a[data-pm-go]
  *               a[data-pm-share=URL]  [data-pm-ask]  [data-pm-open=ID]  [data-pm-close]  [data-pm-copy=TEXT]  [data-pm-drop]  html[data-pm-frame]
  * From a script: pm.toast  pm.notice  pm.errors  pm.clearErrors  pm.busy  pm.timer  pm.online  pm.go  pm.forget  pm.scan
  * Stores nothing, except what was typed into a form[data-pm-keep]: on this device only, for one day, or until data-pm-forget.
@@ -11,7 +11,7 @@
 (function () {
   "use strict";
   var d = document, pm = (window.pm = window.pm || {});
-  pm.version = "1.2.0";
+  pm.version = "1.2.3";
 
   function make(tag, cls, text) {
     var e = d.createElement(tag);
@@ -93,6 +93,9 @@
       msg.id = c.id + "-error"; msg.setAttribute("data-pm-auto", "");
       if (group) {
         h.classList.add("is-invalid"); describe(h, msg.id, true);
+        /* On the answers, not on the fieldset: the usage tool takes the name from there, and counts the group once. */
+        all("input", h).forEach(function (x) { if (x.name && x.name === c.name) x.setAttribute("aria-invalid", "true"); });
+        c.setAttribute("aria-invalid", "true");
         var lg = h.querySelector("legend"); h.insertBefore(msg, lg ? lg.nextSibling : h.firstChild);
       } else {
         c.setAttribute("aria-invalid", "true"); describe(c, msg.id, true);
@@ -120,11 +123,11 @@
   function problem(c) {
     var v = c.validity, own = c.getAttribute("data-error"), other = c.getAttribute("data-pm-match");
     if (v.valid) {
+      if (c.hasAttribute("data-pm-email") && c.value && !/@[^@]+[.][^@.]{2,}$/.test(c.value.trim())) return own || "Type your full email, like name@gmail.com";
       other = other && d.getElementById(other);
       if (other && other.value.trim().toLowerCase() !== c.value.trim().toLowerCase()) return own || "The two entries do not match. Check for a typing mistake.";
       return "";
     }
-    if (v.customError) return c.validationMessage;
     if (own) return own;
     if (v.valueMissing) return (c.type === "checkbox" ? "Tick: " : c.type === "radio" || c.tagName === "SELECT" ? "Choose an answer: " : c.type === "file" ? "Choose a file: " : "Fill in: ") + labelOf(c);
     if (v.typeMismatch && c.type === "email") return "Enter an email address like name@example.com";
@@ -163,6 +166,11 @@
     var w = f.pmSteps, list = pm.check(f, w && w.now());
     if (list.length) { stop(); pm.errors(f, list); return; }
     pm.clearErrors(f); pm.notice(f);
+    var gone = (!w || w.last()) && !f.pmNoFile && files(f).filter(function (c) { return c.pmLost; })[0];
+    if (gone) {
+      stop(); f.pmNoFile = true;
+      pm.notice(f, { title: "Your file is missing.", text: "Please add " + gone.pmLost + " again. Or press the button again to send without it." }); return;
+    }
     if (all("[data-pm-email]", w ? w.now() : f).some(suggest)) { stop(); return; }
     if (w && !w.last()) { stop(); w.next(); return; }
     if (w && (list = pm.check(f)).length) { stop(); w.find(list[0].id); pm.errors(f, list.slice(0, 1)); }
@@ -201,11 +209,18 @@
       pm.online().then(function (ok) {
         var m = d.querySelector("main");
         if (ok) { location.replace(url); return; }
+        m.classList.add("is-offline");
         if (!m.querySelector("[data-pm-notice]")) pm.notice(m, { title: "You are offline.", text: "Please keep this page open. We go on when your internet is back." });
         setTimeout(ask, 3000);
       });
     })();
   };
+  /* a[data-pm-go]: the same for a link, like "Try again". */
+  d.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-pm-go]");
+    if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); pm.go(a.href, a);
+  });
   function offline(f) {
     pm.notice(f, { title: "You are offline.", text: "What you typed is still here. Check your internet, then press the button again." });
   }
@@ -243,7 +258,8 @@
     if (got) files(f).forEach(function (c) {
       var n = (got.files || {})[c.name], p;
       if (!n || c.files.length) return;
-      p = make("p", "pm-suggest", "Please add this file again: " + n); c.pmLost = got.lost = n; holder(c).appendChild(p);
+      p = make("p", "pm-suggest", "Please add this file again: " + n); c.pmLost = got.lost = n;
+      var at = c.closest("[data-pm-drop]") || c; at.before(p);
       c.addEventListener("change", function () { c.pmLost = ""; p.remove(); });
     });
     f.addEventListener("input", function () { save(f); });
@@ -254,7 +270,7 @@
   function sent(f, again) {
     var n = window.performance && performance.getEntriesByType("navigation")[0];
     if (!f.hasAttribute("data-pm-sent") || !(again || (n && n.type === "back_forward"))) return;
-    try { if (sessionStorage.getItem("pm-sent:" + f.getAttribute("data-pm-keep"))) location.replace(f.getAttribute("data-pm-sent")); } catch (x) { /* no storage */ }
+    try { if (sessionStorage.getItem("pm-sent:" + f.getAttribute("data-pm-keep"))) { location.replace(f.getAttribute("data-pm-sent")); return true; } } catch (x) { /* no storage */ }
   }
   window.addEventListener("pageshow", function (e) { all("form[data-pm-sent]").forEach(function (f) { sent(f, e.persisted); }); });
   store(function (s) {
@@ -297,22 +313,29 @@
   function steps(f) {
     var home = f.closest("main") || d, back = home.querySelector("[data-pm-back]"), where = home.querySelector("[data-pm-where]"),
       bar = where && where.parentNode.querySelector("progress"), btn = f.querySelector(".pm-actions [type=submit], [type=submit]"),
-      send = btn.textContent, word = f.getAttribute("data-pm-steps") || "Question", here = 0, toReview = false;
+      send = btn.textContent, word = f.getAttribute("data-pm-steps") || "Question", here = 0, toReview = false;   /* toReview: came from "Change", so Next and Back lead to the check page */
     var parts = all("[data-pm-step]", f);
     history.scrollRestoration = "manual";   /* else the browser scrolls down again after Back */
     function used() { return parts.filter(function (p) { return !p.hasAttribute("data-pm-skip"); }); }
     function review(p) { return p.hasAttribute("data-pm-review"); }
+    function check() { return used().findIndex(review); }
+    function flag() { return !!(history.state && history.state.pmReview); }
     function show(i, how) {
       var u = used(), n = u.filter(function (p) { return !review(p); }).length, p;
       here = Math.max(0, Math.min(i, u.length - 1)); p = u[here];
       parts.forEach(function (x) { x.hidden = x !== p; });
       pm.clearErrors(f); pm.notice(f);
       if (review(p)) fill(p, u);
-      if (where) { where.textContent = review(p) ? "Last step" : word + " " + (here + 1) + " of " + n; if (bar) { bar.max = u.length; bar.value = here + 1; } }
+      if (where) { where.textContent = review(p) ? "Last page" : toReview ? "Change your answer" : word + " " + (here + 1) + " of " + n; if (bar) { bar.max = u.length; bar.value = toReview ? u.length : here + 1; } }
       btn.textContent = here === u.length - 1 ? send : "Next";
-      if (how === "push") history.pushState({ pmStep: here, pmIn: true }, ""); else if (how) history.replaceState(Object.assign({}, history.state, { pmStep: here }), "");
-      if (f.hasAttribute("data-pm-keep") && how) save(f);
-      if (how !== "first") { var h = p.querySelector("h1, h2, legend, label") || p; h.tabIndex = -1; h.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+      if (how === "push") history.pushState({ pmStep: here, pmIn: true, pmReview: toReview }, ""); else if (how) history.replaceState(Object.assign({}, history.state, { pmStep: here }), "");
+      if (f.hasAttribute("data-pm-keep") && how && how !== "first") save(f);   /* only looking is not an answer */
+      if (how !== "first") {
+        [p.querySelector("h1, h2") || p.querySelector("legend, label"), p].some(function (h) {   /* Firefox puts no focus on a legend */
+          if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); return d.activeElement === h; }
+        });
+        window.scrollTo(0, 0);
+      }
       f.dispatchEvent(new CustomEvent("pm:step", { bubbles: true, detail: { index: here, count: u.length, name: p.getAttribute("data-pm-step") } }));
     }
     function fill(p, u) {
@@ -337,14 +360,14 @@
     }
     f.pmSteps = {
       at: function () { return here; }, now: function () { return used()[here]; }, last: function () { return here >= used().length - 1; },
-      next: function () { var u = used(), r = toReview && u.findIndex(review); toReview = false; show(r > 0 ? r : here + 1, "push"); },
+      next: function () { if (toReview) history.back(); else show(here + 1, "push"); },
       find: function (id) { var c = first(control(f, id)); used().some(function (p, i) { if (!p.contains(c)) return false; show(i, "push"); return true; }); },
       start: function (got) {
         var s = history.state && history.state.pmStep, old = got && got.step;
-        show(s != null ? s : old || 0, "first");
+        toReview = flag(); show(s != null ? s : old || 0, "first");
         if (s != null || !old) return;
         var p = make("p", "pm-muted", "Welcome back. We kept your answers. " + (got.lost ? "Please add your file again. " : "")), b = p.appendChild(make("button", "pm-link", "Start again")); b.type = "button";
-        b.setAttribute("data-pm-sure", "Yes, delete my answers");
+        p.setAttribute("data-pm-welcome", ""); b.setAttribute("data-pm-sure", "Yes, delete my answers"); b.setAttribute("data-pm-no", "No, keep them");
         b.addEventListener("click", function () {
           files(f).forEach(function (c) { c.pmLost = ""; }); all(".pm-suggest", f).forEach(function (x) { x.remove(); });
           pm.forget(f.getAttribute("data-pm-keep")); f.reset(); history.replaceState({}, ""); p.remove(); show(0, "replace"); });
@@ -352,20 +375,40 @@
       }
     };
     if (back) back.addEventListener("click", function (e) {
-      if (!here) return;
+      if (!here && !toReview) return;
       e.preventDefault();
       if (history.state && history.state.pmIn) history.back(); else show(here - 1, "replace");
     });
-    window.addEventListener("popstate", function (e) { toReview = false; if (e.state && e.state.pmStep != null) show(e.state.pmStep, "replace"); });
+    window.addEventListener("popstate", function (e) {
+      if (!e.state || e.state.pmStep == null) return;
+      var i = toReview ? check() : e.state.pmStep;   /* a changed answer can open a question, so the check page may have moved */
+      toReview = flag(); show(i, "replace");
+    });
   }
 
-  /* ---- data-pm-sure="Yes, start over": the first press only changes the words, the second one does it. ---- */
+  /* A double press is one press: the second one lands on the same spot, where the next question has an answer or the button that sends. */
+  var press = null;
+  window.addEventListener("click", function (e) {
+    if (!e.isTrusted || !e.target.closest) return;   /* a script may press again: "send" after the connection check */
+    var main = e.target.closest("form[data-pm-steps] :is([type=submit], .pm-answers button, [data-pm-welcome] button)");
+    var twice = press && e.timeStamp - press.timeStamp < 600 && Math.abs(e.clientX - press.clientX) < 40 && Math.abs(e.clientY - press.clientY) < 40;
+    if (twice && (e.detail || main)) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    if (main) press = e;
+  }, true);
+  window.addEventListener("input", function () { press = null; }, true);   /* answered in between: a fast typist, not a double press */
+
+  /* ---- data-pm-sure="Yes, start over": the first press only changes the words, the second one does it.
+     data-pm-no="No, keep them" adds a button beside it that takes the question back. ---- */
   d.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-pm-sure]");
-    if (!b || b.pmSure) return;
-    var old = b.textContent; b.pmSure = true; b.textContent = b.getAttribute("data-pm-sure");
+    if (!b || (b.pmSure && Date.now() - b.pmSure > 700)) return;   /* a double press is one press */
+    if (b.pmSure) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    var old = b.textContent, word = b.getAttribute("data-pm-no"), no = word && make("button", b.className, word), t;
+    b.pmSure = Date.now(); b.textContent = b.getAttribute("data-pm-sure");
     e.preventDefault(); e.stopImmediatePropagation();
-    setTimeout(function () { b.pmSure = false; b.textContent = old; }, 6000);
+    function calm() { clearTimeout(t); if (no) { if (no === d.activeElement) b.focus({ preventScroll: true }); no.remove(); } b.pmSure = 0; b.textContent = old; }
+    if (no) { no.type = "button"; no.addEventListener("click", calm); b.after(" ", no); }
+    t = setTimeout(calm, 12000);
   }, true);
 
   /* ---- Clicks: open and close a <dialog>, copy a text. ---- */
@@ -391,7 +434,7 @@
     function done(ok) {
       if (ok && btn.getAttribute("data-pm-done")) { var say = d.getElementById(btn.getAttribute("data-pm-done")); if (say) say.hidden = false; }
       if (btn.hasAttribute("data-pm-was")) return;
-      btn.setAttribute("data-pm-was", ""); btn.style.minWidth = btn.offsetWidth + "px"; btn.textContent = ok ? "Copied" : "Copy it by hand";
+      btn.setAttribute("data-pm-was", ""); if (btn.classList.contains("pm-btn")) btn.style.minWidth = btn.offsetWidth + "px"; btn.textContent = ok ? "Copied" : "Copy it by hand";
       setTimeout(function () { btn.textContent = old; btn.style.minWidth = ""; btn.removeAttribute("data-pm-was"); }, 2500);
     }
     /* A frame (Bullhorn tab) may refuse the clipboard: select the text next to the button instead. */
@@ -429,6 +472,7 @@
       f.noValidate = true;
       if (f.pmOn) return;
       f.pmOn = true;
+      if (sent(f)) return;   /* on the way to "already done": keep nothing */
       var got = f.hasAttribute("data-pm-keep") && restore(f);
       if (f.hasAttribute("data-pm-steps")) { steps(f); f.pmSteps.start(got); }
     });
@@ -461,20 +505,23 @@
       var list = make("ul", "pm-files"); list.setAttribute("aria-live", "polite"); box.after(list);
       ["dragenter", "dragover"].forEach(function (n) { box.addEventListener(n, function () { box.classList.add("is-over"); }); });
       ["dragleave", "drop"].forEach(function (n) { box.addEventListener(n, function () { box.classList.remove("is-over"); }); });
-      input.addEventListener("change", function () {
+      function fresh() {
         list.textContent = ""; var big = "", types = (input.accept || "").toLowerCase().split(/\s*,\s*/).filter(Boolean);
         Array.prototype.forEach.call(input.files, function (f) {
           var mb = f.size / 1048576;
           if (max && mb > max) big = f.name + " is " + mb.toFixed(1) + " MB. The limit is " + max + " MB.";
           var ext = types.filter(function (t) { return t[0] === "."; });
-          if (types.length && ext.length === types.length && !ext.some(function (t) { return f.name.toLowerCase().endsWith(t); })) big = f.name + " does not work here. Please choose one of these: " + ext.join(" ").replace(/\./g, "").toUpperCase().replace(/ /g, ", ") + ".";
+          if (types.length && ext.length === types.length && !ext.some(function (t) { return f.name.toLowerCase().endsWith(t); })) big = f.name + " does not work here. Please choose one of these: " + ext.join(" ").replace(/\./g, "").toUpperCase().replace(/DOCX?( DOCX?)?/, "Word").replace(/ /g, ", ") + ".";
+          if (max && mb > max || big) return;
           var li = list.appendChild(make("li", "", "Added: " + f.name + " (" + (mb < 0.1 ? Math.ceil(f.size / 1024) + " KB" : mb.toFixed(1) + " MB") + ") "));
           var no = li.appendChild(make("button", "pm-link", "Remove")); no.type = "button"; no.appendChild(make("span", "pm-sr-only", " " + f.name));
           no.addEventListener("click", function () { input.value = ""; input.dispatchEvent(new Event("change", { bubbles: true })); input.focus(); });
         });
-        input.setCustomValidity(big);
-        if (big) list.appendChild(make("li", "pm-error", big));
-      });
+        /* A file that does not work is not taken: say so now, not after Next. */
+        if (big) { input.value = ""; list.textContent = ""; list.appendChild(make("li", "pm-error", big)); list.scrollIntoView({ block: "center" }); }
+      }
+      input.addEventListener("change", fresh);
+      if (input.files.length) fresh();   /* Firefox keeps the file over a reload */
     });
   };
 

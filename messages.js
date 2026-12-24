@@ -8,10 +8,10 @@
   var STEPS = [
     { name: "Computer check", what: "a 2-minute computer check", where: "Open this on your Windows computer, not on your phone:", link: SITE + "check", how: ["Download the app and open it. " + EMAIL, "Press \"Send results\" and wait until you see \"Results sent\"."], have: "the result of your computer check" },
     { name: "Speed test", what: "a 2-minute internet speed test", where: "Open this on your computer at home, not on your phone:", link: "https://speedtest.hireparamount.com/", email: true, how: [EMAIL + " You do not need a password.", DONE], have: "the result of your speed test" },
-    { name: "Computer skills test", what: "a computer skills test with 25 questions", where: COMPUTER, link: OLD + "computerAssessment/", email: true, how: [EMAIL, DONE], have: "the result of your computer skills test" },
+    { name: "Computer skills test", what: "a computer skills test with 25 questions", where: COMPUTER, link: "https://assessment.hireparamount.com/computerAssessment/", email: true, how: [EMAIL, DONE], have: "the result of your computer skills test" },
     { name: "Typing test", what: "a typing test", where: COMPUTER, link: OLD + "typingAssessment/", email: true, how: [EMAIL, DONE], have: "the result of your typing test" },
-    { name: "Your profile", what: "a few questions about you and the work you want", where: "You can do it on your phone:", link: "https://survey.hireparamount.com/", email: true, how: [EMAIL, DONE], have: "your answers", many: true },
-    { name: "Video interview", what: "a video interview that you record when it suits you", where: "Find a quiet place. You need a camera and a microphone:", link: "", ask: "The interview link for this job, from the video interview tool.", email: true, how: [EMAIL, "Keep the page open until it says that you are done."], have: "your video interview" },
+    { name: "Candidate profile", what: "a few questions about you and the work you want", where: "You can do it on your phone:", link: "https://survey.hireparamount.com/", email: true, how: [EMAIL, DONE], have: "your answers", many: true },
+    { name: "Video interview", what: "a video interview that you record when it suits you", where: "Find a quiet place. You need a camera and a microphone:", link: "", ask: "Each interview has its own link. In the video interview tool, press View at the interview, then Copy at \"Candidate Link\".", bare: /^(https?:\/\/)?videointerview\.hireparamount\.com(\/(candidate_login|reviewer_login|candidate|instances)?)?\/?([?#].*)?$/i, email: true, how: [EMAIL, "Keep the page open until it says that you are done."], have: "your video interview" },
     { name: "Call with your recruiter", what: "a call with me", where: "Please pick a time:", link: "", ask: "Your own booking link from Calendly.", how: ["After you book, you get an email with the link to join.", "This page shows how to join: " + SITE + "call"], have: "" }
   ];
   var result = false;
@@ -27,10 +27,13 @@
   }
   function build() {
     var s = STEPS[+id("step").value], call = !s.have, typed = function (x, gap) { return id(x).value.trim() || gap; };
-    id("link-field").hidden = !s.ask || result; id("link-help").textContent = s.ask || "";
+    id("link-field").hidden = !s.ask || result; id("link-help").textContent = s.ask || ""; id("get-link").hidden = !s.bare;
+    /* The start page of the video interviews knows no interview: a candidate gets stuck there. */
+    var bare = !!s.bare && s.bare.test(id("link").value.trim());
+    id("link-error").hidden = !bare; id("link").setAttribute("aria-invalid", String(bare));
     d.querySelector('[value="result"]').textContent = call ? "Your call is booked" : "We have your result";
     var hi = "Hi " + typed("who", "[first name]") + ",", me = typed("me", "[your name]"), job = typed("job", "[job]").replace(/ job$/i, "");
-    var link = s.link || typed("link", "[link]"), it = s.many ? "them" : "it", end = "\n\nQuestions? Just answer this email.\n\n" + me + "\nParamount Staffing";
+    var link = s.link || (bare ? "[link]" : typed("link", "[link]")), it = s.many ? "them" : "it", end = "\n\nQuestions? Just answer this email.\n\n" + me + "\nParamount Staffing";
     var text, mail, subject;
     if (!result) {
       text = hi + " this is " + me + " from Paramount Staffing about the " + job + " job. Next step: " + s.what + ". " + s.where + " " + link + (s.email ? " " + EMAIL : "") + " Check that it is us: " + SITE + "real Questions? Just reply.";

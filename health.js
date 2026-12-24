@@ -23,11 +23,15 @@
     }
   }
 
-  /* Two tries: a sleeping tool can miss the first one. */
+  /* Three tries with a pause: a sleeping tool or a short break in the Wi-Fi is not "down". */
   async function check(row) {
     show(row, "Checking");
     var ok = await ask(row);
-    if (!ok) { show(row, "Trying again", "warning"); ok = await ask(row); }
+    for (var n = 0; n < 2 && !ok; n++) {
+      show(row, "Trying again", "warning");
+      await new Promise(function (go) { setTimeout(go, 4000); });
+      ok = await ask(row);
+    }
     show(row, ok ? "Answers" : "No answer", ok ? "success" : "danger");
     return ok;
   }
@@ -35,8 +39,9 @@
   async function checkAll() {
     window.pm.busy(button, true);
     summary.textContent = "Checking " + rows.length + " tools...";
-    var good = (await Promise.all(rows.map(check))).filter(Boolean).length;
-    summary.textContent = good === rows.length ? "All " + good + " tools answer." : good + " of " + rows.length + " tools answer. Look for \"No answer\" below.";
+    var good = await Promise.all(rows.map(check));
+    var bad = rows.filter(function (row, i) { return !good[i]; }).map(function (row) { return row.querySelector("h3").textContent; });
+    summary.textContent = !bad.length ? "All " + rows.length + " tools answer." : bad.length === rows.length ? "Nothing answers. Is your own internet on?" : "No answer from: " + bad.join(", ") + ". The others answer.";
     window.pm.busy(button, false);
   }
 

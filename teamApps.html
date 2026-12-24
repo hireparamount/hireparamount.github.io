@@ -9,10 +9,11 @@
   <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/pm/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
-  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.0">
-  <link rel="stylesheet" href="/app.css?v=3">
-  <script src="/pm/paramount.js?v=1.2.0" defer></script>
-  <script src="/usage.js" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="apps" async></script>
+  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.3">
+  <link rel="stylesheet" href="/app.css?v=4">
+  <script src="/pm/paramount.js?v=1.2.3" defer></script>
+  <script src="/find.js" defer></script>
+  <script src="/usage.js?v=1.0.1" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="apps" async></script>
 </head>
 <body class="pm-page">
   <a class="pm-skip" href="#main">Skip to content</a>
@@ -36,50 +37,43 @@
     </div>
   </header>
 
-  <main id="main" class="pm-container pm-section pm-stack pm-stack--lg">
+  <main id="main" class="pm-container pm-container--narrow pm-section pm-stack pm-stack--lg">
     <div class="pm-stack pm-stack--sm">
-      <h1>Team apps</h1>
-      <p class="pm-lead">These open in your browser, there is nothing to install. Sign in with your Paramount Microsoft account. If you can't get in, ask IT to add you.</p>
+      <h1>Tools for our team</h1>
+      <p class="pm-lead">Sign in with your Paramount account. Are you applying for a job? <a href="/stuck/" data-pm="go_stuck">Go to the help for candidates</a>.</p>
+    </div>
+    <div class="pm-field app-find" id="find">
+      <label class="pm-label" for="find-text">What do you need?</label>
+      <input class="pm-input" id="find-text" type="search" autocomplete="off" enterkeyhint="search" aria-describedby="found" data-pm="find">
+      <p class="pm-muted" id="found" role="status"></p>
     </div>
 
-    <section class="pm-card" aria-labelledby="g-all-apps">
-      <div class="pm-stack pm-stack--sm"><h2 class="pm-card__title" id="g-all-apps">All apps</h2><p class="pm-muted">An app that nobody used for a while can take up to a minute to start.</p></div>
-      <ul class="app-rows">
-      <li class="app-row">
-        <div class="app-row__text"><h3 class="app-row__title" id="contact-uploader">Contact Uploader</h3><p>Adds client contacts from a CSV or Excel sheet to Bullhorn, with a review step and a mail-merge list.</p></div>
-        <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://uploader.hireparamount.com/" data-pm="copy_contact-uploader" aria-describedby="contact-uploader">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://uploader.hireparamount.com/" target="_blank" rel="noopener" data-pm="open_contact-uploader" aria-describedby="contact-uploader">Open<span class="pm-sr-only"> in a new tab</span></a>
-        </div>
-      </li>
-      <li class="app-row">
-        <div class="app-row__text"><h3 class="app-row__title" id="attendance">Attendance</h3><p>Who joined your Teams meetings, when, and for how long. Compares sign-ups with who showed up.</p></div>
-        <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://attendance.hireparamount.com/" data-pm="copy_attendance" aria-describedby="attendance">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://attendance.hireparamount.com/" target="_blank" rel="noopener" data-pm="open_attendance" aria-describedby="attendance">Open<span class="pm-sr-only"> in a new tab</span></a>
-        </div>
-      </li>
-      <li class="app-row">
-        <div class="app-row__text"><h3 class="app-row__title" id="resume-formatter">Resume Formatter</h3><p>Puts a candidate's resume into the Paramount template.</p></div>
-        <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://paramount-resume-formatter-app.azurewebsites.net/" data-pm="copy_resume-formatter" aria-describedby="resume-formatter">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://paramount-resume-formatter-app.azurewebsites.net/" target="_blank" rel="noopener" data-pm="open_resume-formatter" aria-describedby="resume-formatter">Open<span class="pm-sr-only"> in a new tab</span></a>
-        </div>
-      </li>
-      <li class="app-row">
-        <div class="app-row__text"><h3 class="app-row__title" id="job-open-report">Job Open Report</h3><p>Open job orders from Bullhorn.</p></div>
-        <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://paramount-bullhorn-reporter-app.azurewebsites.net/" data-pm="copy_job-open-report" aria-describedby="job-open-report">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://paramount-bullhorn-reporter-app.azurewebsites.net/" target="_blank" rel="noopener" data-pm="open_job-open-report" aria-describedby="job-open-report">Open<span class="pm-sr-only"> in a new tab</span></a>
-        </div>
-      </li>
-      <li class="app-row">
-        <div class="app-row__text"><h3 class="app-row__title" id="pin-badges">PIN badges</h3><p>Conference badges with a contact profile.</p></div>
-        <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://pin.hireparamount.com/" data-pm="copy_pin-badges" aria-describedby="pin-badges">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://pin.hireparamount.com/" target="_blank" rel="noopener" data-pm="open_pin-badges" aria-describedby="pin-badges">Open<span class="pm-sr-only"> in a new tab</span></a>
-        </div>
-      </li>
+    <section class="app-group" aria-labelledby="g-about-a-candidate">
+      <h2 id="g-about-a-candidate">About a candidate</h2>
+      <ul class="app-items">
+        <li class="app-item" data-words="readiness portal diagnostic specs speed test"><a class="app-go" href="https://readiness.hireparamount.com/" target="_blank" rel="noopener" data-pm="open_readiness"><strong>Computer check results</strong><span class="pm-sr-only"> (opens in a new tab)</span><span>Who did it, and who is ready. Search by name, email or phone.</span></a></li>
+        <li class="app-item" data-words="assessment survey profile skills"><a class="app-go" href="/assessmentPortal.html" data-pm="go_links_for_candidates"><strong>Send a test or a link</strong><span>Computer check, speed test, typing test and more.</span></a></li>
+        <li class="app-item" data-words="template invite"><a class="app-go" href="/messages.html" data-pm="go_messages"><strong>Take a ready message</strong><span>Texts and emails for each step.</span></a></li>
+        <li class="app-item" data-words="recording review"><a class="app-go" href="https://videointerview.hireparamount.com/reviewer_login" target="_blank" rel="noopener" data-pm="open_video_review"><strong>Video interviews</strong><span class="pm-sr-only"> (opens in a new tab)</span><span>Watch the answers, or copy the link for an interview.</span></a></li>
+        <li class="app-item" data-words="cv template word"><a class="app-go" href="https://paramount-resume-formatter-app.azurewebsites.net/" target="_blank" rel="noopener" data-pm="open_resume-formatter"><strong>Resume Formatter</strong><span class="pm-sr-only"> (opens in a new tab)</span><span>Puts a resume into our layout. It is also a tab on the candidate in Bullhorn.</span></a></li>
+        <li class="app-item" data-words="driver license photo card"><div class="app-go"><strong>ID to PDF</strong><span>Puts both sides of an ID on one page. In Bullhorn, open the candidate and press the tab ID to PDF.</span></div></li>
+      </ul>
+    </section>
+    <section class="app-group" aria-labelledby="g-jobs-and-clients">
+      <h2 id="g-jobs-and-clients">Jobs and clients</h2>
+      <ul class="app-items">
+        <li class="app-item" data-words="job open report orders"><a class="app-go" href="https://paramount-bullhorn-reporter-app.azurewebsites.net/" target="_blank" rel="noopener" data-pm="open_job-open-report"><strong>Open jobs report</strong><span class="pm-sr-only"> (opens in a new tab)</span><span>Excel file: how many people each client needs, by week.</span></a></li>
+        <li class="app-item" data-words="sales importer csv excel mail merge"><a class="app-go" href="https://uploader.hireparamount.com/" target="_blank" rel="noopener" data-pm="open_contact-uploader"><strong>Contact Uploader</strong><span class="pm-sr-only"> (opens in a new tab)</span><span>Puts client contacts from a list into Bullhorn.</span></a></li>
+        <li class="app-item" data-words="indeed ziprecruiter glassdoor download leads"><a class="app-go" href="/executableProjects.html#scraper" data-pm="go_downloads"><strong>Job Scraper</strong><span>Finds companies that are hiring. A program for Windows.</span></a></li>
+        <li class="app-item" data-words="event"><a class="app-go" href="https://pin.hireparamount.com/" target="_blank" rel="noopener" data-pm="open_pin-badges"><strong>PIN badges</strong><span class="pm-sr-only"> (opens in a new tab)</span><span>Badges for a conference.</span></a></li>
+        <li class="app-item" data-words="open house training sign up"><a class="app-go" href="https://attendance.hireparamount.com/" target="_blank" rel="noopener" data-pm="open_attendance"><strong>Attendance</strong><span class="pm-sr-only"> (opens in a new tab)</span><span>Who joined a Teams meeting, and for how long.</span></a></li>
+      </ul>
+    </section>
+    <section class="app-group" aria-labelledby="g-something-does-not-work">
+      <h2 id="g-something-does-not-work">Something does not work</h2>
+      <ul class="app-items">
+        <li class="app-item" data-words="status bullhorn ringcentral textus outlook calendly slow error"><a class="app-go" href="/health.html" data-pm="go_status"><strong>Is it down, or is it me?</strong><span>See which tools answer. Also Bullhorn, phones and texting.</span></a></li>
+        <li class="app-item" data-words="access login password permission"><div class="app-go"><strong>A tool does not let me in</strong><span>Ask IT to add you. Say which tool, and send a picture of the message.</span></div></li>
       </ul>
     </section>
   </main>

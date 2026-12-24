@@ -9,11 +9,11 @@
   <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/pm/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
-  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.0">
-  <link rel="stylesheet" href="/app.css?v=3">
-  <script src="/pm/paramount.js?v=1.2.0" defer></script>
+  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.3">
+  <link rel="stylesheet" href="/app.css?v=4">
+  <script src="/pm/paramount.js?v=1.2.3" defer></script>
   <script src="/fit.js" defer></script>
-  <script src="/usage.js" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="fit" async></script>
+  <script src="/usage.js?v=1.0.1" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="fit" async></script>
 </head>
 <body class="pm-page">
   <a class="pm-skip" href="#main">Skip to content</a>
@@ -28,7 +28,7 @@
 
   <main id="main" class="pm-one">
     <button class="pm-back" type="button" id="back" data-pm="back" hidden>Back</button>
-    <div class="pm-where" id="where" hidden><p></p><progress class="pm-progress" value="1" max="6" aria-label="How far you are"></progress></div>
+    <div class="pm-where" id="where"><p>Question 1 of 6</p><progress class="pm-progress" value="1" max="6" aria-label="How far you are"></progress></div>
     <div class="pm-block" id="intro">
       <h1>Can I work from home with what I have?</h1>
       <p>Six quick questions. We do not save your answers.</p>
@@ -45,7 +45,7 @@
         <button class="pm-choice" type="button" data-need="a Windows 11 computer (I have no computer)" data-pm="answer" aria-pressed="false">No computer</button>
       </div>
     </section>
-    <section class="pm-block app-question" data-question="cable">
+    <section class="pm-block app-question" data-question="cable" hidden>
       <h2>At home, can you connect a computer to the internet with a cable?</h2>
       <p class="pm-muted">The cable goes from the computer to the router, the box from your internet company.</p>
       <div class="pm-choices pm-choices--list">
@@ -54,7 +54,7 @@
         <button class="pm-choice" type="button" data-need="?an internet cable from the router to the computer" data-pm="answer" aria-pressed="false">I do not know</button>
       </div>
     </section>
-    <section class="pm-block app-question" data-question="headset">
+    <section class="pm-block app-question" data-question="headset" hidden>
       <h2>Do you have a headset with a USB plug?</h2>
       <p class="pm-muted">Headphones with a microphone.</p>
       <div class="pm-choices pm-choices--list">
@@ -62,7 +62,7 @@
         <button class="pm-choice" type="button" data-need="a USB headset" data-pm="answer" aria-pressed="false">No, or another plug</button>
       </div>
     </section>
-    <section class="pm-block app-question" data-question="camera">
+    <section class="pm-block app-question" data-question="camera" hidden>
       <h2>Do you have a webcam?</h2>
       <p class="pm-muted">Most laptops have one above the screen.</p>
       <div class="pm-choices pm-choices--list">
@@ -70,7 +70,7 @@
         <button class="pm-choice" type="button" data-need="a webcam" data-pm="answer" aria-pressed="false">No</button>
       </div>
     </section>
-    <section class="pm-block app-question" data-question="room">
+    <section class="pm-block app-question" data-question="room" hidden>
       <h2>Do you have a quiet room for work?</h2>
       <p class="pm-muted">A door you can close. No TV, no other people talking.</p>
       <div class="pm-choices pm-choices--list">
@@ -78,7 +78,7 @@
         <button class="pm-choice" type="button" data-need="a quiet room" data-pm="answer" aria-pressed="false">No</button>
       </div>
     </section>
-    <section class="pm-block app-question" data-question="screens">
+    <section class="pm-block app-question" data-question="screens" hidden>
       <h2>Do you have a second screen?</h2>
       <p class="pm-muted">You have a laptop and one more screen? Press Yes.</p>
       <div class="pm-choices pm-choices--list">

@@ -1,7 +1,8 @@
-/*! Usage events 1.0.0: where people get stuck. Copied from hireparamount/monitoring, clients/usage. Do not edit the copy (clients/check_copies.py).
- * Sends fixed names only: data-pm, a field's name or id, page and step names from our code. Never what someone types or picks, a text on the page,
- * a title, an address, a query or an error message. No cookie. A random number per browser tab; the server list drops every other word.
- * <script src="/_pm/pm.js" data-page="form" data-step="opened" defer></script>      How to add it: clients/USAGE.md
+/*! Usage events 1.0.1: where people get stuck. Copied from hireparamount/monitoring, clients/usage. Do not edit the copy (clients/check_copies.py).
+ * Sends names from the page's code: data-pm, a field's or button's name or id, page and step names, the plain words of a failed request's path. Never what
+ * someone types or picks in the app's form ("Was anything hard?" is counted), a text on the page, a title, a query or an error message. No cookie. A random number per browser tab. The server throws away every
+ * word that is not on the app's list, so a name or id made from data leaves the browser but is not stored.
+ * <script src="/_pm/pm.js" data-page="form" data-step="opened" defer></script>      Switched off (no USAGE_DSN): the server sends a stub instead. How to add it: clients/USAGE.md
  * pm.page('done')  pm.step('sent')  pm.field('phone', 'too_short')  pm.code()  data-pm="name"  data-pm-step="name"  data-pm-error="field:rule"  data-pm-many */
 (function (w, d) {
   'use strict';
@@ -11,7 +12,7 @@
   var own = to.origin === location.origin, base = own ? to.pathname.replace(/\/_pm\/.*$/, '') : '', KEY = 'pm:' + to.pathname;
   var ua = navigator.userAgent, robot = navigator.webdriver === true || /bot|crawl|spider|headless|lighthouse/i.test(ua);
   var fetch0 = w.fetch, now = function () { return Date.now(); }, tick = function () { return performance.now(); };
-  var page = set.page || undefined, step, buf = [], timer = 0, last, touched, leaving = false, counts = {}, V, failedCode;
+  var page = (set.page || '').slice(0, 80) || undefined, step, buf = [], timer = 0, last, touched, leaving = false, counts = {}, V, failedCode;
   var safe = function (f) { return function (e) { try { return f(e); } catch (x) { /* never the app's problem */ } }; };
   var on = function (name, f, target, bubble) { (target || w).addEventListener(name, safe(f), { capture: !bubble, passive: true }); };
 
@@ -44,7 +45,7 @@
   }
   function flush() {
     clearTimeout(timer); timer = 0; if (!buf.length) return;
-    var body = JSON.stringify({ v: '1.0.0', i: V.i, z: now() - V.s, d: device, b: browser, rel: set.rel, w: robot || undefined, e: buf.splice(0, 50) });
+    var body = JSON.stringify({ v: '1.0.1', i: V.i, z: now() - V.s, d: device, b: browser, rel: set.rel, w: robot || undefined, e: buf.splice(0, 50) });
     try {
       if (leaving && !('keepalive' in Request.prototype)) { navigator.sendBeacon(to, body); return; }
       fetch0.call(w, to, { method: 'POST', body: body, headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, keepalive: true, credentials: own ? 'same-origin' : 'omit',
@@ -66,7 +67,7 @@
     V.h.push([what, now()]); V.h = V.h.slice(-8); save();
   }
   function view(rid) { counts = {}; touched = step = undefined; seenFor = 0; since = d.hidden ? 0 : tick(); acted = tick(); add('view', { r: rid }); if (page) turned('p:' + page); }
-  function goStep(n) { n = fix(n); if (!n) return; step = n; acted = tick(); add('step', { n: n }); turned('s:' + n); }
+  function goStep(n) { n = fix(n); if (!n) return; acted = tick(); if (n === step) return; step = n; add('step', { n: n }); turned('s:' + n); }
   function goPage(n) { if (!n || n === page) return; if (page) leave(); page = String(n).slice(0, 80); view(); }
   function fieldError(n, rule) {
     n = fix(n); var k = 'f:' + n, at = tick(); if (!n || (rule === 'marked' && at - (lastError[n] || -1e4) < 1500) || at - (lastError[n + ':' + rule] || -1e4) < 1500) return;
@@ -149,38 +150,48 @@
     if (name !== 'AbortError') broke(r, name, m ? spot(m[1], m[2], m[3]) : 'outside');
   });
 
-  // ---- requests: a request id that the server logs too; failed ones and those slower than 3 seconds are kept
+  // ---- requests: failed ones and those slower than 3 seconds. A GET goes out untouched (an added header breaks a redirect to another site) and the id comes from the answer
   function hex() { return Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(8)), function (x) { return (x + 256).toString(16).slice(1); }).join(''); }
-  function begin(url) { var u = new URL(url, d.baseURI); alive(); busy++; return { at: tick(), own: u.origin === location.origin, path: u.pathname, rid: hex() }; }
+  function mine(url) { return new URL(url, d.baseURI).origin === location.origin; }
+  function begin(url, method) { var u = new URL(url, d.baseURI); alive(); busy++; return { at: tick(), own: u.origin === location.origin, reads: /^(get|head)$/i.test(method || 'GET'), path: u.pathname, rid: hex() }; }
   function masked(path) { return (base && path.indexOf(base + '/') === 0 ? path.slice(base.length) : path).split('/').map(function (s) { return !s || /^(v\d|[a-z][a-z_-]{0,29}(\.[a-z]{2,4})?)$/.test(s) ? s : '{}'; }).join('/').slice(0, 80); }
-  function end(r, status, route, why) {
-    busy = Math.max(0, busy - 1); if (tick() - r.at > 2000) acted = tick(); alive(); if (why === 'abort' || leaving) return;
-    var ms = Math.round(tick() - r.at), bad = status >= 400 || !status, n = r.own ? route || masked(r.path) : 'outside';
+  function end(r, status, why, head) {   // head: reads a header of an answer that came from our own site. why 'skip': the browser hides the status, or the page took the request back
+    if (r.done) return; r.done = true; busy = Math.max(0, busy - 1); if (tick() - r.at > 2000) acted = tick(); alive(); if (why === 'skip' || leaving) return;
+    var id = head && head('X-PM-Request-Id'), ms = Math.round(tick() - r.at), bad = status >= 400 || !status, n = r.own ? head && head('X-PM-Route') || masked(r.path) : 'outside';
+    if (/^[0-9a-f]{16}$/.test(id || '')) r.rid = id;
     if (bad && r.own) failedCode = r.rid.slice(0, 8);
     if ((bad || ms > 3000) && often('r' + n + status, 10)) add('req', { n: n, c: bad ? (status ? String(status) : why || 'network') : 'slow', o: !bad, m: ms, r: r.own ? r.rid : undefined });
   }
-  function headers(r, put) { put('X-PM-Request-Id', r.rid); put('X-PM-Visit', V.i + '.' + (now() - V.s) + (robot ? '.t' : '')); }
+  function headers(r, put) { if (!r.own || r.reads) return; put('X-PM-Request-Id', r.rid); put('X-PM-Visit', V.i + '.' + (now() - V.s) + (robot ? '.t' : '')); }
   if (fetch0) w.fetch = function (input, init) {
-    var r, more = init;
+    var r, args = arguments;
     try {
-      r = begin(input && typeof input === 'object' && 'url' in input ? input.url : input);
-      if (r.own && (!init || Object.getPrototypeOf(init) === Object.prototype)) {
-        var h = new Headers(init && init.headers || (input && input.headers) || undefined); headers(r, function (k, v) { h.set(k, v); }); more = Object.assign({}, init, { headers: h });
+      if (args.length) {
+        var asked = input && typeof input === 'object' && 'url' in input ? input : null; r = begin(asked ? asked.url : input, init && init.method || asked && asked.method);
+        if (r.own && !r.reads && (!init || Object.getPrototypeOf(init) === Object.prototype)) {
+          var h = new Headers(init && init.headers || asked && asked.headers || undefined); headers(r, function (k, v) { h.set(k, v); }); args = [input, Object.assign({}, init, { headers: h })];
+        }
       }
-    } catch (x) { more = init; }
-    var p = fetch0.call(this || w, input, more);
-    if (r) p.then(function (a) { try { end(r, a.status, r.own && a.headers.get('X-PM-Route')); } catch (x) { /* */ } }, function (x) { end(r, 0, null, x && x.name === 'AbortError' ? 'abort' : x && x.name === 'TimeoutError' ? 'timeout' : 'network'); });
+    } catch (x) { args = arguments; }
+    var p = fetch0.apply(this || w, args);
+    if (r) p.then(safe(function (a) {
+      var hidden = a.type === 'opaque' || a.type === 'opaqueredirect'; end(r, a.status, hidden ? 'skip' : '', r.own && !hidden && mine(a.url || r.path) ? function (k) { return a.headers.get(k); } : null);
+    }), safe(function (x) { var n = x && x.name; end(r, 0, n === 'AbortError' ? 'skip' : n === 'TimeoutError' ? 'timeout' : 'network'); }));
     return p;
   };
-  var X = w.XMLHttpRequest && XMLHttpRequest.prototype, open0 = X && X.open, send0 = X && X.send, urls = new WeakMap();
+  var X = w.XMLHttpRequest && XMLHttpRequest.prototype, open0 = X && X.open, send0 = X && X.send, asks = new WeakMap();
   if (X) {
-    X.open = function (m, url) { urls.set(this, String(url)); return open0.apply(this, arguments); };
+    X.open = function (m, url) {   // an object that is used again: what was still running is given up without an event
+      try { var o = asks.get(this); if (o && o.r) end(o.r, 0, 'skip'); asks.set(this, { m: String(m), url: String(url) }); } catch (x) { /* */ }
+      return open0.apply(this, arguments);
+    };
     X.send = function () {
       var x = this;
       try {
-        var r = begin(urls.get(x)), why; if (r.own) headers(r, function (k, v) { x.setRequestHeader(k, v); });
-        ['abort', 'timeout', 'error'].forEach(function (k) { x.addEventListener(k, function () { why = k === 'error' ? 'network' : k; }); });
-        x.addEventListener('loadend', function () { try { end(r, x.status, r.own && x.status ? x.getResponseHeader('X-PM-Route') : null, why); } catch (e) { /* */ } }, { once: true });
+        var o = asks.get(x), r = o.r = begin(o.url, o.m); headers(r, function (k, v) { x.setRequestHeader(k, v); });
+        var when = function (k, f) { x.addEventListener(k, safe(f), { capture: true, once: true }); };   // capture: before the page's own onload, which may use the object again
+        when('load', function () { end(r, x.status, x.status ? '' : 'skip', r.own && mine(x.responseURL || r.path) ? function (k) { return x.getResponseHeader(k); } : null); });
+        when('abort', function () { end(r, 0, 'skip'); }); when('timeout', function () { end(r, 0, 'timeout'); }); when('error', function () { end(r, 0, 'network'); });
       } catch (e) { /* the app's request goes out as it was */ }
       return send0.apply(x, arguments);
     };
@@ -204,7 +215,7 @@
   on('pageshow', function (e) { if (e.persisted) { left = leaving = false; V = read(); view(); } });
 
   function code() { return failedCode || (set.rid || '').slice(0, 8); }
-  w.pm = Object.assign(w.pm || {}, { usage: '1.0.0', page: goPage, step: goStep, field: fieldError, send: flush, code: code });
+  w.pm = Object.assign(w.pm || {}, { usage: '1.0.1', page: goPage, step: goStep, field: fieldError, send: flush, code: code });
   function start() {
     V = read(); view(set.rid); if (set.step) goStep(set.step);
     var f = function () { scan(); d.querySelectorAll('[data-pm-code]').forEach(function (el) { if (!el.textContent.trim() && code()) el.textContent = code(); }); };

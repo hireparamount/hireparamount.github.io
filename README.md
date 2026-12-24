@@ -16,8 +16,8 @@ This repo is public: no internal system, person, client detail or secret goes in
 | File | What it is |
 |---|---|
 | `app.exe`, `executables/` | The signed Windows programs. `app.exe` is the same file as `Paramount Computer Diagnostics.exe` |
-| `pm/` | The shared look, version 1.2.0. A copy: never edit it here |
-| `app.css`, `site.js`, `help.js`, `fit.js`, `messages.js`, `health.js` | The little that only these pages need |
+| `pm/` | The shared look, version 1.2.3. A copy: never edit it here |
+| `app.css`, `site.js`, `help.js`, `fit.js`, `messages.js`, `health.js`, `find.js` | The little that only these pages need |
 | `THIRD-PARTY-NOTICES.txt`, `tools/notices*` | Licences of the free software inside the programs, and the script that writes the file |
 
 ## Look at it and check it
@@ -48,8 +48,8 @@ Back: `git revert -m 1 <merge commit>` and push. Browsers keep a page for 10 min
 
 ## Usage data
 
-Five pages tell our own server which buttons are pressed and where people get stuck, never who it was
-(`privacyPolicy.html#usage`). It is the `usage.js` line in the head, an unchanged copy of the usage server's `pm.js` 1.0.0. It
+The pages with the `usage.js` line in the head tell our own server which buttons are pressed and where people get stuck, never who it was
+(`privacyPolicy.html#usage`). That file is an unchanged copy of the usage server's `pm.js` 1.0.1. It
 lives here so that no other server can change these pages: copy a new version by hand. The names are in `data-pm` (buttons) and
 `data-pm-step` (steps), and the server keeps only names on its own list: a new name needs a line there too. The pages work the
 same when that server is away.
@@ -57,12 +57,14 @@ same when that server is away.
 ## Traps
 
 - **A new web address for candidates belongs on `real/`**, or people take it for a fake. `tools/check.py` fails when a page or a ready message here uses an address with our name that is missing. It cannot see what only our apps or mails use. Every address that ends in .hireparamount.com is covered.
-- `app.css` and `site.js` are loaded with a number (`?v=3`). Changed one? Raise the number in the pages that need the change, browsers keep the old file for 10 minutes.
+- `app.css` and `site.js` are loaded with a number (`?v=4`). Changed one? Raise the number in the pages that need the change, browsers keep the old file for 10 minutes.
 - See the page as another device: `site.js` reads the browser's name, so change the user agent in the browser's tools. `tools/check.py` does not look at this.
+- **No bare link to the video interviews** (`videointerview.hireparamount.com` alone): it knows no interview, and candidates get stuck there. Each interview has its own link with `/candidate/` in it.
+- An app is new or gone? Change `teamApps.html`, `assessmentPortal.html`, `health.html` and, for candidates, `messages.js`. `data-words` holds other names people type into the search box.
 - **Never move or rename a file.** Emails, the program itself and other websites link to the pages, to `app.exe`, `executables/`, `images/`,
   `favicon.*` and `twilio/`, and to the places `#privacy`, `#help` and `#usage`.
 - The words "Paramount Computer Diagnostics.exe" must stay on `computerDiagnostic.html`: the uptime check looks for them.
 - The pages forbid inline scripts and styles, and scripts from other sites (the `Content-Security-Policy` line). A new script goes into a file.
 - The program's Help button opens `computerDiagnostic.html#help`. The titles there are the program's own messages: keep them the same.
 - The label "Recruiter code" is in emails to candidates. Don't rename it.
-- The status page can only see that another site answers, not what it answers: the browser does not allow more.
+- The status page can only see that another site answers, not what it answers: the browser does not allow more. An app that is switched off in Azure still answers, so take its row out.
