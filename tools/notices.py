@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Write THIRD-PARTY-NOTICES.txt for one of the two Windows programs. Needs uv, runs nothing from the program.
 
-  python3 -I tools/notices.py diagnostics --version 1.11 --packages FOLDER [--packages FOLDER]
+  python3 -I tools/notices.py diagnostics --version 1.11 --packages FOLDER [--packages FOLDER] [--own NAME,NAME]
 
 It lists what is really inside the published .exe, finds each part's package in FOLDER (the site-packages
 of the build, or a folder of the same wheels), and copies the licence texts. Texts that no package brings along
 are in tools/notices/. The other program's part of the file stays as it is. A part without a licence stops it.
+--own names our own files in the program: it stops and lists them when they are missing.
 """
 import argparse
 import pathlib
@@ -16,7 +17,6 @@ import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PROGRAMS = {"diagnostics": "Paramount Computer Diagnostics", "job-scraper": "Paramount Job Scraper"}
-OUR_OWN = {"utils", "app", "assets", "assets_rc", "azureAPI", "collect", "credentials", "scraper_core", "export", "paramount_logo"}
 ALWAYS = {"pyinstaller", "pyinstaller-hooks-contrib"}  # their starter files are in every program they build
 LICENCE = re.compile(r"(^|/)(licen[cs]e|copying|notice|authors)[^/]*$|/licenses/.+", re.I)
 LINE = "=" * 80
@@ -57,11 +57,12 @@ def main():
     ask.add_argument("program", choices=PROGRAMS)
     ask.add_argument("--version", required=True)
     ask.add_argument("--packages", action="append", required=True, type=pathlib.Path)
+    ask.add_argument("--own", default="")
     a = ask.parse_args()
     title = PROGRAMS[a.program]
     top = names_inside(ROOT / "executables" / (title + ".exe"))
 
-    parts, known, missing = [], set(OUR_OWN), []
+    parts, known, missing = [], set(a.own.split(",")), []
     extra = {f.stem: f.read_text(encoding="utf-8").strip() for d in ("all", a.program) for f in sorted((ROOT / "tools/notices" / d).glob("*.txt"))}
     for folder in a.packages:
         for name, version, tops, texts in packages(folder):

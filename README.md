@@ -38,7 +38,8 @@ Back: `git revert -m 1 <merge commit>` and push. Browsers keep a page for 10 min
 2. In `computerDiagnostic.html`: version, date and size in the version card, a new block on top of the version history, and the
    privacy policy if the program reads something new. In `executableProjects.html`: version and date.
 3. Write the licences again. The folder is the `site-packages` of the build:
-   `python3 -I tools/notices.py diagnostics --version X.Y --packages FOLDER`. It stops when a part has no licence text.
+   `python3 -I tools/notices.py diagnostics --version X.Y --packages FOLDER`. It stops when a part has no licence text,
+   and lists our own files, which you then name with `--own`.
    Texts that no package brings along are in `tools/notices/`: raise their version there too.
 4. Run the check, publish, then download the file from the live page and compare its SHA-256.
 
