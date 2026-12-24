@@ -45,9 +45,11 @@ Back: `git revert -m 1 <merge commit>` and push. Browsers keep a page for 10 min
 
 ## Usage data
 
-Five pages tell our own server which buttons are pressed and where people get stuck, never who it was (`privacyPolicy.html#usage`). It is the
-`usage.js` line in the head, an unchanged copy of the usage server's `pm.js` 1.0.0. It lives here so that no other server can change these pages: copy a new version by hand. The names are in `data-pm` (buttons) and `data-pm-step` (steps), and the server keeps only names on its own
-list: a new name needs a line there too. The pages work the same when that server is away.
+Five pages tell our own server which buttons are pressed and where people get stuck, never who it was
+(`privacyPolicy.html#usage`). It is the `usage.js` line in the head, an unchanged copy of the usage server's `pm.js` 1.0.0. It
+lives here so that no other server can change these pages: copy a new version by hand. The names are in `data-pm` (buttons) and
+`data-pm-step` (steps), and the server keeps only names on its own list: a new name needs a line there too. The pages work the
+same when that server is away.
 
 ## Traps
 
