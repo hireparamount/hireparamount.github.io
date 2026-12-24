@@ -13,6 +13,7 @@
   }
   var is = device(), start = { mobile: "mobile", windows: "windows" }[is] || "computer";
   root.setAttribute("data-start", start);
+  root.setAttribute("data-device", is);
   /* The browser check needs what only Chrome, Edge and their relatives have. */
   root.setAttribute("data-browser-check", navigator.userAgentData && navigator.userAgentData.getHighEntropyValues ? "ok" : "other");
   root.setAttribute("data-browser", /Edg\//.test(ua) ? "edge" : /Chrome\//.test(ua) ? "chrome" : "other");
@@ -20,16 +21,22 @@
   d.addEventListener("DOMContentLoaded", function () {
     var one = function (s) { return d.querySelector(s); };
 
-    if (is === "mac" || is === "chromebook") one("#which-computer").textContent = "This is a " + (is === "mac" ? "Mac" : "Chromebook") + ".";
+    if (is === "mac" || is === "chromebook") one("#which-computer").textContent = is === "mac" ? "This is a Mac." : "This is a Chromebook.";
     if (is !== "windows") one('section[data-for="' + start + '"]').setAttribute("data-pm-step", "on_" + is);
 
-    /* A link to a place in a closed fold-out opens it. */
+    var names = { mac: "This is a Mac.", chromebook: "This is a Chromebook.", mobile: "This is a phone or tablet." };
+    if (names[is]) one("#not-here").textContent = names[is];
+    one("#back").href = "#start-" + start;
+
+    /* A link to a place in a closed fold-out opens it. A link to the Windows part shows it, the browser's Back button goes back. */
     function openPlace() {
       var place = location.hash.length > 1 && d.getElementById(location.hash.slice(1));
-      if (!place || place.tagName !== "DETAILS") return;
-      if (place.closest('[data-for="windows"]')) root.setAttribute("data-start", "windows");
-      place.open = true;
+      if (!place) return root.setAttribute("data-start", start);
+      var part = place.closest("[data-for]");
+      if (part) root.setAttribute("data-start", part.getAttribute("data-for"));
+      if (place.tagName === "DETAILS") place.open = true;
       place.scrollIntoView();
+      if (place.tagName === "H1") { place.tabIndex = -1; place.focus({ preventScroll: true }); scrollTo(0, 0); }
     }
     addEventListener("hashchange", openPlace);
     d.addEventListener("click", function (e) {
@@ -37,14 +44,6 @@
       if (a && a.getAttribute("href") === location.hash) openPlace();
     });
     openPlace();
-
-    d.querySelectorAll("[data-show]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        root.setAttribute("data-start", b.getAttribute("data-show"));
-        var h = one("#start-windows");
-        h.tabIndex = -1; h.focus(); scrollTo(0, 0);
-      });
-    });
 
     /* A phone can send the link with its own share window. Everything else copies it. */
     var send = one("#send-link");
@@ -63,7 +62,9 @@
     });
 
     one("#download-app").addEventListener("click", function () {
-      one("#download-started").innerHTML = '<p class="app-started"><strong>Your download has started.</strong> When it is ready, open the file. <a href="#blocked" data-pm="see_warning">Was it blocked?</a></p>';
+      one("#download-started").innerHTML = '<div class="app-note">' + (navigator.onLine === false
+        ? "<p><strong>You are offline.</strong> Connect to the internet, then press the button again.</p>"
+        : '<p><strong>Your download should start now.</strong> With slow internet it can take a few minutes. Then do step 1.</p><p>Nothing in your Downloads folder? Press the button again. <a href="#blocked" data-pm="see_blocked">The browser blocks it</a></p>') + "</div>";
       if (window.pm && window.pm.step) window.pm.step("download");
     });
   });

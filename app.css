@@ -23,10 +23,12 @@ html:not([data-start]) [data-for="windows"], [data-start="windows"] [data-for="w
 [data-start] span[data-if="browser-ok"], [data-start] span[data-if="browser-other"] { display: none; }
 [data-browser-check="ok"] span[data-if="browser-ok"], [data-browser-check="other"] span[data-if="browser-other"] { display: inline; }
 [role="status"]:empty { position: absolute; }
-.app-started { padding: var(--pm-space-3) var(--pm-space-4); border-left: 4px solid var(--pm-success); background: var(--pm-success-soft); }
+.app-note { padding: var(--pm-space-3) var(--pm-space-4); border-left: 4px solid var(--pm-info); background: var(--pm-info-soft); }
+.app-note p + p { margin-top: var(--pm-space-2); }
+[data-not-windows], html[data-device="mobile"] #get-app { display: none; }
+[data-device]:not([data-device="windows"]) [data-not-windows] { display: block; }
 .app-address { display: block; overflow-wrap: anywhere; font-size: var(--pm-text-md); }
 .app-steps { gap: var(--pm-space-4); }
-.app-link { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--pm-link); font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
 
 /* A quiet list of fold-outs: lines between them, no boxes. */
 .app-folds { margin-top: calc(-1 * var(--pm-space-4)); }
@@ -35,6 +37,7 @@ html:not([data-start]) [data-for="windows"], [data-start="windows"] [data-for="w
 .app-folds .pm-details > summary { min-height: 3.25rem; padding-inline: 0; }
 .app-folds .pm-details__body { padding-inline: 0; }
 .app-folds h4 { font-family: inherit; font-size: var(--pm-text-base); }
+.app-folds .pm-details__body > * + * { margin-top: var(--pm-space-3); }
 .app-messages { margin: 0; }
 .app-messages dt { font-weight: var(--pm-weight-semibold); }
 .app-messages dd { margin: 0 0 var(--pm-space-4); }
