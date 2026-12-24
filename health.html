@@ -1,242 +1,138 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Paramount System Status</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/favicon.png">
-  <link rel="stylesheet" href="styles.css">
-  <script src="portal.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Status · Paramount</title>
+  <meta name="description" content="See which Paramount tools answer right now.">
+  <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/pm/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
+  <link rel="stylesheet" href="/pm/paramount.css?v=1.1.0">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/pm/paramount.js?v=1.1.0" defer></script>
+  <script src="/health.js" defer></script>
 </head>
-<body data-page="status">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <nav class="nav-bar" aria-label="Primary navigation">
-      <a class="brand-link" href="index.html">
-        <img src="images/paramount_logo.png" alt="Paramount logo">
-        <span><span class="brand-title">Paramount Tech</span><span class="brand-subtitle">Team tools and status</span></span>
+<body class="pm-page">
+  <a class="pm-skip" href="#main">Skip to content</a>
+
+  <header class="pm-nav">
+    <div class="pm-container pm-nav__inner">
+      <a class="pm-nav__brand" href="/">
+        <img src="/pm/logo-navy.svg" alt="Paramount" width="88" height="56">
+        <span class="pm-nav__app">Tools</span>
       </a>
-      <ul class="nav-links">
-        <li><a href="index.html" data-nav="home">Overview</a></li>
-        <li><a href="assessmentPortal.html" data-nav="assessments">Assessments</a></li>
-        <li><a href="teamApps.html" data-nav="apps">Team Apps</a></li>
-        <li><a href="health.html" data-nav="status">Status</a></li>
-        <li><a href="executableProjects.html" data-nav="downloads">Downloads</a></li>
-        <li><button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme"></button></li>
-      </ul>
-    </nav>
+      <nav aria-label="Main">
+        <ul class="pm-nav__links">
+          <li><a href="/">Overview</a></li>
+          <li><a href="/assessmentPortal.html">Links</a></li>
+          <li><a href="/teamApps.html">Apps</a></li>
+          <li><a href="/executableProjects.html">Downloads</a></li>
+          <li><a href="/health.html" aria-current="page">Status</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main id="main" class="site-shell">
-    <section class="hero">
-      <div class="hero-content">
-        <p class="eyebrow">Live Operations</p>
-        <h1>System status without the false alarms.</h1>
-        <p>Checks the public URLs Paramount team members use every day. Services that block browser health reads are treated as reachable when the network request succeeds.</p>
-        <div class="hero-actions">
-          <button id="refreshButton" class="btn primary" type="button">Refresh all checks</button>
-          <a class="btn secondary" href="assessmentPortal.html">Open assessment links</a>
-        </div>
-        <div id="healthSummary" class="health-summary" aria-live="polite"></div>
-      </div>
-    </section>
+  <main id="main" class="pm-container pm-section pm-stack pm-stack--lg">
+    <div class="pm-stack pm-stack--sm">
+      <h1>Status</h1>
+      <p class="pm-lead">Which tools answer right now. This page only sees whether a tool answers, not whether every part of it works.</p>
+    </div>
 
-    <section class="section">
-      <div class="section-header">
-        <div>
-          <h2>Core Services</h2>
-          <p>Primary shared systems used by candidate tools.</p>
-        </div>
-      </div>
-      <div id="coreCards" class="status-grid"></div>
-    </section>
+    <div class="pm-cluster">
+      <button class="pm-btn" id="check-all" type="button">Check again</button>
+      <p id="summary" role="status">Checking needs JavaScript.</p>
+    </div>
+    <p class="pm-small pm-muted">A tool that nobody used for a while needs up to a minute to wake up.</p>
 
-    <section class="section">
-      <div class="section-header">
-        <div>
-          <h2>Candidate Tools</h2>
-          <p>Assessment, survey, interview, and diagnostic links candidates may receive.</p>
-        </div>
-      </div>
-      <div id="candidateCards" class="status-grid"></div>
-    </section>
-
-    <section class="section">
-      <div class="section-header">
-        <div>
-          <h2>Internal Tools</h2>
-          <p>Paramount team tools, including services without public health endpoints.</p>
-        </div>
-      </div>
-      <div id="internalCards" class="status-grid"></div>
-    </section>
+    <div class="pm-stack" id="services">
+      <section class="pm-card" aria-labelledby="s-candidate-tools">
+        <h2 class="pm-card__title" id="s-candidate-tools">Candidate tools</h2>
+        <ul class="app-rows">
+        <li class="app-row app-row--short" data-check="/executables/Paramount Computer Diagnostics.exe" data-method="HEAD">
+          <div class="app-row__text"><h3 class="app-row__title">Computer Diagnostic</h3><p>The Windows program on our download page.</p></div>
+          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="/computerDiagnostic.html" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Computer Diagnostic in a new tab</span></a></div>
+        </li>
+        <li class="app-row app-row--short" data-check="https://readiness.hireparamount.com/health">
+          <div class="app-row__text"><h3 class="app-row__title">Browser check</h3><p>Computer check for Mac and Chromebook.</p></div>
+          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://readiness.hireparamount.com/check" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Browser check in a new tab</span></a></div>
+        </li>
+        <li class="app-row app-row--short" data-check="https://speedtest.hireparamount.com/health">
+          <div class="app-row__text"><h3 class="app-row__title">Internet speed test</h3><p>Speed and quality of the internet connection.</p></div>
+          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://speedtest.hireparamount.com/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Internet speed test in a new tab</span></a></div>
+        </li>
+        <li class="app-row app-row--short" data-check="https://hireparamount.eastus.cloudapp.azure.com/typingAssessment/health">
+          <div class="app-row__text"><h3 class="app-row__title">Typing</h3><p>Skills test.</p></div>
+          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://hireparamount.eastus.cloudapp.azure.com/typingAssessment/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Typing in a new tab</span></a></div>
+        </li>
+        <li class="app-row app-row--short" data-check="https://hireparamount.eastus.cloudapp.azure.com/computerAssessment/health">
+          <div class="app-row__text"><h3 class="app-row__title">Computer skills</h3><p>Skills test.</p></div>
+          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://hireparamount.eastus.cloudapp.azure.com/computerAssessment/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Computer skills in a new tab</span></a></div>
+        </li>
+        <li class="app-row app-row--short" data-check="https://hireparamount.eastus.cloudapp.azure.com/comprehensionAssessment/health">
+          <div class="app-row__text"><h3 class="app-row__title">Comprehension</h3><p>Skills test.</p></div>
+          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://hireparamount.eastus.cloudapp.azure.com/comprehensionAssessment/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Comprehension in a new tab</span></a></div>
+        </li>
+        <li class="app-row app-row--short" data-check="https://hireparamount.eastus.cloudapp.azure.com/salesAssessment/health">
+          <div class="app-row__text"><h3 class="app-row__title">Sales and customer service</h3><p>Skills test.</p></div>
+          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://hireparamount.eastus.cloudapp.azure.com/salesAssessment/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Sales and customer service in a new tab</span></a></div>
+        </li>
+        <li class="app-row app-row--short" data-check="https://videointerview.hireparamount.com/health">
+          <div class="app-row__text"><h3 class="app-row__title">Video interview</h3><p>Recording and review.</p></div>
+          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://videointerview.hireparamount.com/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Video interview in a new tab</span></a></div>
+        </li>
+        <li class="app-row app-row--short" data-check="https://solix.hireparamount.com/health">
+          <div class="app-row__text"><h3 class="app-row__title">Solix hub</h3><p>Test bundle.</p></div>
+          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://solix.hireparamount.com/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Solix hub in a new tab</span></a></div>
+        </li>
+        <li class="app-row app-row--short" data-check="https://hireparamount.eastus.cloudapp.azure.com/hub_licenseAssessment/health">
+          <div class="app-row__text"><h3 class="app-row__title">License agent hub</h3><p>Test bundle.</p></div>
+          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://hireparamount.eastus.cloudapp.azure.com/hub_licenseAssessment/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> License agent hub in a new tab</span></a></div>
+        </li>
+        <li class="app-row app-row--short" data-check="https://survey.hireparamount.com/health">
+          <div class="app-row__text"><h3 class="app-row__title">Candidate profile survey</h3><p>Survey.</p></div>
+          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://survey.hireparamount.com/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Candidate profile survey in a new tab</span></a></div>
+        </li>
+        <li class="app-row app-row--short" data-check="https://apply.hireparamount.com/api/health">
+          <div class="app-row__text"><h3 class="app-row__title">AEP licensed agent survey</h3><p>Survey and booking.</p></div>
+          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://apply.hireparamount.com/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> AEP licensed agent survey in a new tab</span></a></div>
+        </li>
+        </ul>
+      </section>
+      <section class="pm-card" aria-labelledby="s-team-tools">
+        <h2 class="pm-card__title" id="s-team-tools">Team tools</h2>
+        <ul class="app-rows">
+        <li class="app-row app-row--short" data-check="https://api.hireparamount.com/health">
+          <div class="app-row__text"><h3 class="app-row__title">Results service</h3><p>Saves the test results. All tests need it.</p></div>
+          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://api.hireparamount.com/health" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Results service in a new tab</span></a></div>
+        </li>
+        <li class="app-row app-row--short" data-check="https://paramount-resume-formatter-app.azurewebsites.net/health">
+          <div class="app-row__text"><h3 class="app-row__title">Resume Formatter</h3><p>Resumes in the Paramount template.</p></div>
+          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://paramount-resume-formatter-app.azurewebsites.net/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Resume Formatter in a new tab</span></a></div>
+        </li>
+        <li class="app-row app-row--short" data-check="https://paramount-bullhorn-reporter-app.azurewebsites.net/health">
+          <div class="app-row__text"><h3 class="app-row__title">Job Open Report</h3><p>Open job orders.</p></div>
+          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://paramount-bullhorn-reporter-app.azurewebsites.net/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Job Open Report in a new tab</span></a></div>
+        </li>
+        <li class="app-row app-row--short" data-check="https://pin.hireparamount.com/api/health">
+          <div class="app-row__text"><h3 class="app-row__title">PIN badges</h3><p>Conference badges.</p></div>
+          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://pin.hireparamount.com/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> PIN badges in a new tab</span></a></div>
+        </li>
+        </ul>
+      </section>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p>&copy; 2026 Paramount Staffing. All rights reserved.</p>
-      <div class="footer-links">
-        <a href="https://www.hireparamount.com/">Main website</a>
-        <a href="mailto:support@hireparamount.com">Support</a>
-      </div>
+  <footer class="pm-footer">
+    <div class="pm-container pm-footer__inner">
+      <span>Paramount Staffing, LLC</span>
+      <ul class="pm-footer__links">
+        <li><a href="https://www.hireparamount.com/privacy-policy">Privacy policy</a></li>
+        <li><a href="mailto:support@hireparamount.com">support@hireparamount.com</a></li>
+      </ul>
     </div>
   </footer>
-
-  <script>
-    const categories = [
-      {
-        containerId: 'coreCards',
-        services: [
-          { name: 'Paramount Specs API', url: 'https://api.hireparamount.com', checkUrl: 'https://api.hireparamount.com/health', description: 'Stores assessment data and logs.', kind: 'API' }
-        ]
-      },
-      {
-        containerId: 'candidateCards',
-        services: [
-          { name: 'Video Interview', url: 'https://videointerview.hireparamount.com/', checkUrl: 'https://videointerview.hireparamount.com/health', description: 'Candidate video interview recording and review.', kind: 'Assessment' },
-          { name: 'Solix Assessment Hub', url: 'https://solix.hireparamount.com/', checkUrl: 'https://solix.hireparamount.com/health', description: 'Survey, both screening assessments, speed test and recorded video interview.', kind: 'Assessment' },
-          { name: 'Internet Speed Test', url: 'https://speedtest.hireparamount.com/', checkUrl: 'https://speedtest.hireparamount.com/health', description: 'Candidate internet speed verification.', kind: 'Assessment' },
-          { name: 'Typing Assessment', url: 'https://hireparamount.eastus.cloudapp.azure.com/typingAssessment/', checkUrl: 'https://hireparamount.eastus.cloudapp.azure.com/typingAssessment/health', description: 'Typing speed and accuracy test.', kind: 'VM App' },
-          { name: 'Computer Assessment', url: 'https://hireparamount.eastus.cloudapp.azure.com/computerAssessment/', checkUrl: 'https://hireparamount.eastus.cloudapp.azure.com/computerAssessment/health', description: 'Basic computer-literacy assessment.', kind: 'VM App' },
-          { name: 'Comprehension Assessment', url: 'https://hireparamount.eastus.cloudapp.azure.com/comprehensionAssessment/', checkUrl: 'https://hireparamount.eastus.cloudapp.azure.com/comprehensionAssessment/health', description: 'Insurance concept comprehension assessment.', kind: 'VM App' },
-          { name: 'Sales & Customer Service Assessment', url: 'https://hireparamount.eastus.cloudapp.azure.com/salesAssessment/', checkUrl: 'https://hireparamount.eastus.cloudapp.azure.com/salesAssessment/health', description: 'Sales and customer-service knowledge check.', kind: 'VM App' },
-          { name: 'License Agent Hub', url: 'https://hireparamount.eastus.cloudapp.azure.com/hub_licenseAssessment/', checkUrl: 'https://hireparamount.eastus.cloudapp.azure.com/hub_licenseAssessment/health', description: 'Bundled assessment hub for license-agent roles.', kind: 'VM App' },
-          { name: 'Candidate Survey', url: 'https://survey.hireparamount.com/', checkUrl: 'https://survey.hireparamount.com/health', description: 'Candidate profile and preference survey.', kind: 'Survey' },
-          { name: 'AEP Licensed Agent Survey', url: 'https://apply.hireparamount.com/', checkUrl: 'https://apply.hireparamount.com/api/health', description: 'AEP pre-screening and booking flow.', kind: 'Survey' },
-          { name: 'Computer Diagnostic', url: 'https://www.hireparamount.com/computer-diagnostic', checkUrl: 'https://www.hireparamount.com/computer-diagnostic', description: 'Download page for the computer diagnostic tool.', kind: 'Download' }
-        ]
-      },
-      {
-        containerId: 'internalCards',
-        services: [
-          { name: 'PIN Badge System', url: 'https://pin.hireparamount.com/', checkUrl: 'https://pin.hireparamount.com/api/health', description: 'NFC conference badge issuing and contact profiles.', kind: 'Badge' },
-          { name: 'Resume Formatter', url: 'https://paramount-resume-formatter-app.azurewebsites.net/', checkUrl: 'https://paramount-resume-formatter-app.azurewebsites.net/health', description: 'Reformats candidate resumes into the Paramount template.', kind: 'Internal' },
-          { name: 'Bullhorn Job Open Report', url: 'https://paramount-bullhorn-reporter-app.azurewebsites.net/', checkUrl: 'https://paramount-bullhorn-reporter-app.azurewebsites.net/health', description: 'Reporting on open Bullhorn job orders.', kind: 'Report' },
-          { name: 'Tearsheet Automation', url: '', description: 'Desktop/script automation. No public health endpoint.', kind: 'Script', manual: true }
-        ]
-      }
-    ];
-
-    const totals = { checking: 0, running: 0, manual: 0, down: 0 };
-
-    function idFor(name) {
-      return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    }
-
-    const kindClass = {
-      API: 'is-teal',
-      Assessment: 'is-blue',
-      'VM App': 'is-pink',
-      Survey: 'is-peach',
-      Download: 'is-green',
-      Verification: 'is-teal',
-      Badge: 'is-pink',
-      Report: 'is-peach',
-      Internal: '',
-      Script: ''
-    };
-
-    function createCard(service) {
-      const id = idFor(service.name);
-      const card = document.createElement('article');
-      card.className = 'card status-card';
-      card.innerHTML = `
-        <div class="card-body">
-          <div class="tag-row"><span class="tag ${kindClass[service.kind] || ''}">${service.kind}</span></div>
-          <h3>${service.name}</h3>
-          <p>${service.description}</p>
-          <div class="status-footer">
-            <div id="${id}-status" class="status-indicator status-warning"><span class="spinner"></span><span>Queued</span></div>
-            ${service.url ? `<a class="status-link" href="${service.url}" target="_blank" rel="noopener noreferrer">Open</a>` : ''}
-          </div>
-        </div>`;
-      return card;
-    }
-
-    function setStatus(service, state, label) {
-      const el = document.getElementById(`${idFor(service.name)}-status`);
-      el.className = `status-indicator status-${state}`;
-      el.innerHTML = `<span class="status-dot"></span><span>${label}</span>`;
-    }
-
-    function updateSummary() {
-      const summary = document.getElementById('healthSummary');
-      summary.innerHTML = `
-        <span class="summary-pill">${totals.running} reachable</span>
-        <span class="summary-pill">${totals.manual} manual</span>
-        <span class="summary-pill">${totals.down} errors</span>`;
-    }
-
-    function fetchWithTimeout(url, ms) {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), ms);
-      return fetch(url, { cache: 'no-store', mode: 'no-cors', signal: controller.signal })
-        .finally(() => clearTimeout(timeout));
-    }
-
-    async function checkService(service) {
-      if (service.manual) {
-        totals.manual += 1;
-        setStatus(service, 'manual', 'Manual check');
-        updateSummary();
-        return;
-      }
-
-      // Two attempts with a generous timeout: many services cold-start
-      // (App Service alwaysOn=false, Container Apps min-0) and a first hit
-      // can take 20s+. A single short timeout produced false "Offline" cards.
-      let response = null;
-      for (let attempt = 0; attempt < 2 && !response; attempt += 1) {
-        try {
-          response = await fetchWithTimeout(service.checkUrl, 25000);
-        } catch (error) {
-          if (attempt === 0) {
-            setStatus(service, 'warning', 'Retrying');
-            await new Promise((resolve) => setTimeout(resolve, 1500));
-          }
-        }
-      }
-
-      if (response) {
-        totals.running += 1;
-        setStatus(service, 'running', response.type === 'opaque' ? 'Reachable' : 'Running');
-      } else {
-        totals.down += 1;
-        setStatus(service, 'down', 'Offline/Error');
-      }
-      updateSummary();
-    }
-
-    function refreshAll() {
-      totals.running = 0;
-      totals.manual = 0;
-      totals.down = 0;
-      updateSummary();
-      categories.forEach((category) => {
-        category.services.forEach((service) => {
-          if (!service.manual) {
-            const el = document.getElementById(`${idFor(service.name)}-status`);
-            el.className = 'status-indicator status-warning';
-            el.innerHTML = '<span class="spinner"></span><span>Checking</span>';
-          }
-          checkService(service);
-        });
-      });
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      categories.forEach((category) => {
-        const container = document.getElementById(category.containerId);
-        category.services.forEach((service) => container.appendChild(createCard(service)));
-      });
-      document.getElementById('refreshButton').addEventListener('click', refreshAll);
-      refreshAll();
-    });
-  </script>
 </body>
 </html>

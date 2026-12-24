@@ -1,103 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Paramount Tech Portal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/favicon.png">
-  <link rel="stylesheet" href="styles.css">
-  <script src="portal.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Tools · Paramount</title>
+  <meta name="description" content="Checks for candidates and tools for the Paramount team.">
+  <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/pm/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
+  <link rel="stylesheet" href="/pm/paramount.css?v=1.1.0">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/pm/paramount.js?v=1.1.0" defer></script>
 </head>
-<body data-page="home">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <nav class="nav-bar" aria-label="Primary navigation">
-      <a class="brand-link" href="index.html">
-        <img src="images/paramount_logo.png" alt="Paramount logo">
-        <span><span class="brand-title">Paramount Tech</span><span class="brand-subtitle">Team tools and status</span></span>
+<body class="pm-page">
+  <a class="pm-skip" href="#main">Skip to content</a>
+
+  <header class="pm-nav">
+    <div class="pm-container pm-nav__inner">
+      <a class="pm-nav__brand" href="/">
+        <img src="/pm/logo-navy.svg" alt="Paramount" width="88" height="56">
+        <span class="pm-nav__app">Tools</span>
       </a>
-      <ul class="nav-links">
-        <li><a href="index.html" data-nav="home">Overview</a></li>
-        <li><a href="assessmentPortal.html" data-nav="assessments">Assessments</a></li>
-        <li><a href="teamApps.html" data-nav="apps">Team Apps</a></li>
-        <li><a href="health.html" data-nav="status">Status</a></li>
-        <li><a href="executableProjects.html" data-nav="downloads">Downloads</a></li>
-        <li><button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme"></button></li>
-      </ul>
-    </nav>
+      <nav aria-label="Main">
+        <ul class="pm-nav__links">
+          <li><a href="/" aria-current="page">Overview</a></li>
+          <li><a href="/assessmentPortal.html">Links</a></li>
+          <li><a href="/teamApps.html">Apps</a></li>
+          <li><a href="/executableProjects.html">Downloads</a></li>
+          <li><a href="/health.html">Status</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main id="main" class="site-shell">
-    <section class="hero">
-      <div class="hero-content">
-        <p class="eyebrow">Paramount Team Portal</p>
-        <h1>One place for Paramount tech tools.</h1>
-        <p>Open assessment links, copy candidate URLs, check production status, open the team web apps, and download desktop tools.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="assessmentPortal.html">Copy assessment URLs</a>
-          <a class="btn secondary" href="health.html">View system status</a>
-        </div>
+  <main id="main" class="pm-container pm-section pm-stack pm-stack--lg">
+    <div class="pm-stack pm-stack--sm">
+      <h1>Paramount tools</h1>
+      <p class="pm-lead">Checks for candidates and tools for the Paramount team.</p>
+    </div>
+
+    <section class="pm-stack" aria-labelledby="candidates">
+      <h2 id="candidates">For candidates</h2>
+      <div class="pm-grid">
+        <article class="pm-card"><h3 class="pm-card__title">Check your computer</h3><p>See if your computer and internet are ready for your work-from-home job. About 2 minutes.</p>
+          <div class="pm-card__footer"><a class="pm-btn" href="/computerDiagnostic.html">Check my computer</a></div></article>
+        <article class="pm-card"><h3 class="pm-card__title">Privacy</h3><p>What our tools collect and how we use it.</p>
+          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="/privacyPolicy.html">Read about privacy</a></div></article>
       </div>
     </section>
 
-    <section class="section">
-      <div class="section-header">
-        <div>
-          <h2>Jump in</h2>
-          <p>What the team reaches for most.</p>
-        </div>
-      </div>
-      <div class="grid two">
-        <article class="card">
-          <div class="card-body">
-            <div class="tag-row"><span class="tag is-blue">Links</span></div>
-            <h3>Assessment Portal</h3>
-            <p>Open and copy every active assessment, survey, and candidate-facing URL.</p>
-            <div class="link-actions"><a class="btn primary" href="assessmentPortal.html">Open assessments</a></div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-body">
-            <div class="tag-row"><span class="tag is-green">Status</span></div>
-            <h3>System Status</h3>
-            <p>See which services are reachable and which need a manual check.</p>
-            <div class="link-actions"><a class="btn primary" href="health.html">Check status</a></div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-body">
-            <div class="tag-row"><span class="tag is-blue">Web apps</span></div>
-            <h3>Team Apps</h3>
-            <p>Contact Uploader and Attendance. Sign in with your Paramount Microsoft account.</p>
-            <div class="link-actions"><a class="btn primary" href="teamApps.html">Open team apps</a></div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-body">
-            <div class="tag-row"><span class="tag is-peach">Downloads</span></div>
-            <h3>Desktop Tools</h3>
-            <p>Computer Diagnostics and the Job Scraper for Windows.</p>
-            <div class="link-actions"><a class="btn primary" href="executableProjects.html">View downloads</a></div>
-          </div>
-        </article>
+    <section class="pm-stack" aria-labelledby="team">
+      <h2 id="team">For the Paramount team</h2>
+      <div class="pm-grid">
+        <article class="pm-card"><h3 class="pm-card__title">Links for candidates</h3><p>Copy the link to a test, survey, interview or check.</p>
+          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="/assessmentPortal.html">Find a link</a></div></article>
+        <article class="pm-card"><h3 class="pm-card__title">Team apps</h3><p>Web apps you sign in to, such as Contact Uploader and Attendance.</p>
+          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="/teamApps.html">Open team apps</a></div></article>
+        <article class="pm-card"><h3 class="pm-card__title">Downloads</h3><p>The two programs for Windows.</p>
+          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="/executableProjects.html">See downloads</a></div></article>
+        <article class="pm-card"><h3 class="pm-card__title">Status</h3><p>See which tools answer right now.</p>
+          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="/health.html">Check status</a></div></article>
       </div>
     </section>
-
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p>&copy; 2026 Paramount Staffing. All rights reserved.</p>
-      <div class="footer-links">
-        <a href="https://www.hireparamount.com/">Main website</a>
-        <a href="privacyPolicy.html">Privacy</a>
-        <a href="mailto:support@hireparamount.com">Support</a>
-      </div>
+  <footer class="pm-footer">
+    <div class="pm-container pm-footer__inner">
+      <span>Paramount Staffing, LLC</span>
+      <ul class="pm-footer__links">
+        <li><a href="https://www.hireparamount.com/privacy-policy">Privacy policy</a></li>
+        <li><a href="mailto:support@hireparamount.com">support@hireparamount.com</a></li>
+      </ul>
     </div>
   </footer>
 </body>
