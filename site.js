@@ -8,6 +8,8 @@
     if (hints.mobile || /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "mobile";
     if (hints.platform === "Windows" || /Windows/.test(ua)) return "windows";
     if (/CrOS/.test(ua)) return "chromebook";
+    /* A phone that asks for the "desktop site" says Linux. */
+    if (/Linux/.test(ua) && matchMedia("(pointer: coarse)").matches) return "mobile";
     if (/Macintosh/.test(ua)) return "mac";
     return "other";
   }
@@ -20,21 +22,23 @@
 
   d.addEventListener("DOMContentLoaded", function () {
     var one = function (s) { return d.querySelector(s); };
+    if (!one("#start-windows")) return; /* an older copy of the page */
 
     if (is === "mac" || is === "chromebook") one("#which-computer").textContent = is === "mac" ? "This is a Mac." : "This is a Chromebook.";
     if (is !== "windows") one('section[data-for="' + start + '"]').setAttribute("data-pm-step", "on_" + is);
 
-    var names = { mac: "This is a Mac.", chromebook: "This is a Chromebook.", mobile: "This is a phone or tablet." };
+    var names = { mac: "This is a Mac. Open this page on the Windows computer and press Download for Windows.", chromebook: "This is a Chromebook. Open this page on the Windows computer and press Download for Windows." };
     if (names[is]) one("#not-here").textContent = names[is];
+    if (is !== "windows") one("#download-app").classList.add("pm-btn--secondary");
     one("#back").href = "#start-" + start;
 
     /* A link to a place in a closed fold-out opens it. A link to the Windows part shows it, the browser's Back button goes back. */
     function openPlace() {
       var place = location.hash.length > 1 && d.getElementById(location.hash.slice(1));
       if (!place) return root.setAttribute("data-start", start);
-      var part = place.closest("[data-for]");
-      if (part) root.setAttribute("data-start", part.getAttribute("data-for"));
-      if (place.tagName === "DETAILS") place.open = true;
+      root.setAttribute("data-start", place.closest('[data-for="windows"]') ? "windows" : start);
+      var fold = place.closest("details");
+      if (fold) { fold.open = true; place = fold; }
       place.scrollIntoView();
       if (place.tagName === "H1") { place.tabIndex = -1; place.focus({ preventScroll: true }); scrollTo(0, 0); }
     }
@@ -45,19 +49,18 @@
     });
     openPlace();
 
-    /* A phone can send the link with its own share window. Everything else copies it. */
-    var send = one("#send-link");
-    if (navigator.share) send.textContent = "Send the link to myself";
+    /* A phone sends the link with its own share window. Without one the button opens the mail app. */
+    one("#send-link").addEventListener("click", function (e) {
+      if (!navigator.share) return;
+      e.preventDefault();
+      navigator.share({ title: "Paramount computer check", text: "Open this on your computer", url: "https://hireparamount.github.io/check" }).catch(function () { /* closed it */ });
+    });
     d.querySelectorAll("[data-copy]").forEach(function (b) {
-      var url = b.getAttribute("data-copy"), says = b.nextElementSibling;
-      function copy() {
-        function failed() { says.textContent = "Copying did not work. Please type the address below."; }
-        if (!navigator.clipboard) return failed();
-        navigator.clipboard.writeText(url).then(function () { says.textContent = b.getAttribute("data-done"); }, failed);
-      }
+      var says = (b.closest("p") || b).nextElementSibling;
+      function failed() { says.textContent = "Copying did not work. Please type the address below."; }
       b.addEventListener("click", function () {
-        if (b !== send || !navigator.share) return copy();
-        navigator.share({ title: "Paramount computer check", text: "Open this on my computer", url: url }).catch(function (e) { if (e.name !== "AbortError") copy(); });
+        if (!navigator.clipboard) return failed();
+        navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function () { says.textContent = b.getAttribute("data-done"); }, failed);
       });
     });
 

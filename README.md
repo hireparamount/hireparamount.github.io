@@ -36,7 +36,7 @@ Back: `git revert -m 1 <merge commit>` and push. Browsers keep a page for 10 min
 ## A new version of the Windows program
 
 1. Copy the signed file over `app.exe` and `executables/Paramount Computer Diagnostics.exe`. Both, and the same file.
-2. In `computerDiagnostic.html`: version, date and size in the line under "About the app", a new block on top under "What is new", and
+2. In `computerDiagnostic.html`: version, date and size in the line under "About the Windows app", a new block on top under "What is new", and
    the privacy policy if the program reads something new. In `executableProjects.html`: version and date.
 3. Write the licences again. The folder is the `site-packages` of the build:
    `python3 -I tools/notices.py diagnostics --version X.Y --packages FOLDER`. It stops when a part has no licence text,

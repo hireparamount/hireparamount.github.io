@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://errors.hireparamount.com/_pm/; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Computer Diagnostic · Paramount</title>
-  <meta name="description" content="Check the computer you will work on. About 2 minutes, nothing stays installed.">
+  <meta name="description" content="Check the computer you will work on. About 2 minutes, installs nothing.">
   <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/pm/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
@@ -22,7 +22,7 @@
     <div class="pm-container pm-nav__inner">
       <a class="pm-nav__brand" href="https://www.hireparamount.com/">
         <img src="/pm/logo-navy.svg" alt="Paramount" width="88" height="56">
-        <span class="pm-nav__app">Computer Diagnostic</span>
+        <span class="pm-nav__app">Computer check</span>
       </a>
     </div>
   </header>
@@ -35,20 +35,20 @@
         <p class="pm-lead">This free app looks at the computer and internet you will use for work. It takes about 2 minutes.</p>
       </div>
       <div class="app-note" data-not-windows>
-        <p><strong>The app only opens on a Windows computer.</strong> <span id="not-here">You are on another device now.</span></p>
+        <p><strong>These steps are for a Windows computer.</strong> <span id="not-here">Open this page there and press Download for Windows.</span></p>
         <p><a href="#main" id="back" data-pm="back">Back</a></p>
       </div>
       <div class="pm-stack pm-stack--sm" id="get-app">
         <a class="pm-btn pm-btn--lg pm-btn--block" id="download-app" data-pm="download" href="/executables/Paramount Computer Diagnostics.exe" download="Paramount Computer Diagnostics.exe">Download for Windows</a>
-        <p class="pm-muted">For Windows 10 and 11. Nothing stays installed. <a href="#safe" data-pm="see_safe">Is it safe?</a></p>
+        <p class="pm-muted">For Windows 10 and 11. It installs nothing. <a href="#safe" data-pm="see_safe">Is it safe?</a></p>
         <div id="download-started" role="status"></div>
       </div>
       <div class="pm-stack">
         <h2>Then do this</h2>
         <ol class="pm-steps app-steps">
           <li><strong>Open the file.</strong> It is called Paramount Computer Diagnostics and is in your Downloads folder. Windows may warn you. <a href="#warning" data-pm="see_warning">What to press then</a></li>
-          <li><strong>Type your email two times</strong> and press Start. Use the email you applied with.</li>
-          <li><strong>Wait about 2 minutes.</strong> Keep the window open.</li>
+          <li><strong>Type your email two times.</strong> Use the email you applied with. If your recruiter gave you a code, type it too. Press Start.</li>
+          <li><strong>Wait about 2 minutes.</strong> If the app shows something you can fix, fix it and press Check again.</li>
           <li><strong>Press Send results.</strong> When you see "Results sent", you are done and do not need to do it again. Your recruiter can see your results.</li>
         </ol>
       </div>
@@ -74,22 +74,24 @@
 
     <section class="pm-stack pm-stack--lg" data-for="mobile" aria-labelledby="start-mobile">
       <div class="pm-stack pm-stack--sm">
-        <h1 id="start-mobile">Open this page on your computer</h1>
-        <p class="pm-lead">We need to check the computer you will work on. A phone or tablet cannot do it.</p>
+        <h1 id="start-mobile">Please open this page on your computer</h1>
+        <p class="pm-lead">You are on a phone or tablet. We need to check the computer you will work on.</p>
       </div>
       <div class="pm-stack">
-        <button class="pm-btn pm-btn--lg pm-btn--block" type="button" id="send-link" data-copy="https://hireparamount.github.io/check" data-done="Copied. Now paste it into an email or text to yourself." data-pm="copy_page">Copy the link</button>
+        <a class="pm-btn pm-btn--lg pm-btn--block" id="send-link" href="mailto:?subject=Computer%20check&amp;body=Open%20this%20on%20your%20computer%3A%20https%3A%2F%2Fhireparamount.github.io%2Fcheck" data-pm="send_page">Send the link to me</a>
+        <p><button class="app-link" type="button" data-copy="https://hireparamount.github.io/check" data-done="Copied. Now paste it into an email or text to yourself." data-pm="copy_page">Copy the link</button></p>
         <p role="status"></p>
         <p>Or type this on your computer: <strong class="app-address">hireparamount.github.io/check</strong></p>
       </div>
-      <p><a href="#start-windows" data-pm="show_windows">See the steps for the computer</a></p>
+      <p><a href="#start-windows" data-pm="show_windows">See the steps for a Windows computer</a></p>
     </section>
 
     <section class="pm-stack" aria-labelledby="need-help">
       <h2 id="need-help">Need help?</h2>
       <div class="app-folds" data-for="windows">
-        <details class="pm-details" id="blocked"><summary data-pm="warning_browser"><h3 class="app-summary">My browser blocks the download</h3></summary>
-          <div class="pm-details__body">
+        <details class="pm-details"><summary data-pm="warning_browser"><h3 class="app-summary">My browser blocks the download</h3></summary>
+          <div class="pm-details__body" id="blocked">
+            <p>Browsers hold back new programs. Ours is safe to keep.</p>
             <div data-browser="edge">
             <h4>Microsoft Edge</h4>
             <ol><li>Press the Ctrl key and J together. You see your downloads.</li><li>Point at the file. Press the three dots, then <strong>Keep</strong>.</li><li>Press <strong>Show more</strong>, then <strong>Keep anyway</strong>.</li></ol>
@@ -102,9 +104,10 @@
             <h4>Another browser</h4>
             <p>Press the Ctrl key and J together. Look for our file and choose to keep it.</p>
             </div>
+            <p>Still blocked? Tell your recruiter.</p>
           </div></details>
-        <details class="pm-details" id="warning"><summary data-pm="warning_windows"><h3 class="app-summary">Windows says it "protected your PC"</h3></summary>
-          <div class="pm-details__body">
+        <details class="pm-details"><summary data-pm="warning_windows"><h3 class="app-summary">Windows says it "protected your PC"</h3></summary>
+          <div class="pm-details__body" id="warning">
             <p>Windows warns about new programs. Ours is safe to open.</p>
             <ol><li>Press <strong>More info</strong>.</li><li>Look at the publisher. It must say <strong>Paramount Staffing, LLC</strong>. If it says something else, stop and tell your recruiter.</li><li>Press <strong>Run anyway</strong>.</li></ol>
           </div></details>
@@ -119,8 +122,8 @@
             <p>Download the file again. Then open it from your Downloads folder.</p>
             <p>Still nothing? Take a photo of your screen and send it to your recruiter.</p>
           </div></details>
-        <details class="pm-details" id="not-windows"><summary data-pm="see_not_windows"><h3 class="app-summary">This is not a Windows computer</h3></summary>
-          <div class="pm-details__body">
+        <details class="pm-details"><summary data-pm="see_not_windows"><h3 class="app-summary">This is not a Windows computer</h3></summary>
+          <div class="pm-details__body" id="not-windows">
             <p><strong>Mac or Chromebook:</strong> use the <a href="https://readiness.hireparamount.com/check" data-pm="browser_check">browser check</a> in Google Chrome or Microsoft Edge. Then tell your recruiter which computer you have. Some jobs need Windows.</p>
             <p><strong>Tablet or phone:</strong> open this page on the computer you will work on.</p>
           </div></details>
@@ -133,13 +136,14 @@
         <details class="pm-details"><summary data-pm="about_codes"><h3 class="app-summary">I have a code or a personal link</h3></summary>
           <div class="pm-details__body">
             <p>You have none? Skip this.</p>
-            <p><strong>Recruiter code:</strong> a short code from your recruiter's email. Type it in the Recruiter code box of the app.</p>
+            <p><strong>Recruiter code:</strong> a short code from your recruiter's email. Type it in the Recruiter code box of the app. Then our server first compares your computer with what the job needs. It does not save this.</p>
             <p><strong>Personal link:</strong> open that link on your computer and download the app there. Then you do not type your email.</p>
             <p><strong>Link code:</strong> 8 letters, like WDJB-MJHT. You see it on the page your personal link opens. If the app asks for it, type it in the Link code box. No box? Press "I have a link code" in the app.</p>
           </div></details>
         <!-- The app's Help link opens #help. -->
-        <details class="pm-details" id="help"><summary data-pm="help_messages"><h3 class="app-summary">The Windows app shows a message</h3></summary>
-          <div class="pm-details__body">
+        <details class="pm-details"><summary data-pm="help_messages"><h3 class="app-summary">The Windows app shows a message</h3></summary>
+          <div class="pm-details__body" id="help">
+            <p>Do what it says below your message. Still stuck? Send your recruiter a photo of the screen.</p>
             <dl class="app-messages">
             <dt>We could not send your results</dt><dd>Keep the window open. Check your internet and press Send results again. You do not need to run the check again.</dd>
             <dt>We could not reach the internet</dt><dd>Check your connection, plug in a network cable if you can, and press Start again.</dd>
@@ -150,7 +154,6 @@
             <dt>That link code has run out or has been used</dt><dd>A link code works once, for 20 minutes. On the page your recruiter&#39;s link opened, press Get a new code and type the new one in the app&#39;s Link code box. If that page says your link has timed out, open the link from your recruiter again.</dd>
             <dt>We do not recognize that link code</dt><dd>Check the 8 letters against the page your recruiter&#39;s link opened and type them again. Or choose &quot;Use my email instead&quot;.</dd>
             </dl>
-            <p>Still stuck? Send your recruiter a photo of the message.</p>
           </div></details>
       </div>
     </section>
@@ -162,17 +165,17 @@
         <p class="pm-muted">Version 1.11 &middot; Last updated: December 23, 2026 &middot; 23 MB</p>
       </div>
       <div class="app-folds">
-        <details class="pm-details" id="safe"><summary data-pm="about_safe"><h3 class="app-summary">Is it safe?</h3></summary>
-          <div class="pm-details__body">
+        <details class="pm-details"><summary data-pm="about_safe"><h3 class="app-summary">Is it safe?</h3></summary>
+          <div class="pm-details__body" id="safe">
             <p>Yes. The app is signed by Paramount Staffing, LLC. When you close it, nothing keeps running.</p>
             <p>It does not read your files, messages, passwords or the pages you visit. It needs no administrator rights.</p>
-            <p>When the check starts, we get a short note with your email, so we can see where people get stuck. We save your results only when you press Send results. If you type a recruiter code, our readiness service checks your readings first and does not save them.</p>
-            <p>The app keeps two small things on your computer: your recruiter code for 3 days and, if you came from a personal link, a pass for 4 hours. The pass saves you a new code.</p>
+            <p>When the check starts or stops early, we get a short note with your email or your personal link, so we can see where people get stuck. We save your results only when you press Send results. Your recruiter can see them.</p>
+            <p>One small settings file stays on your computer. It holds your recruiter code, if you typed one, and the app fills it in again for 3 days. If you came from a personal link, it also holds your first name, a part of your email and a pass that stops working after 4 hours.</p>
           </div></details>
         <details class="pm-details"><summary data-pm="about_check"><h3 class="app-summary">What does it check?</h3></summary>
           <div class="pm-details__body">
             <p>Your processor, memory, disk, screens, camera, microphone, antivirus, Windows Update and internet.</p>
-            <p>It also reads your internet address, which shows about where you are, and which programs for remote control you have. It makes a code for your computer that shows us when one computer is used for several people.</p>
+            <p>It also reads your internet address, which shows about where you are, and which programs for remote control you have. It makes a code for your computer that shows us when one computer is used for several people. Do you share your computer? Tell your recruiter.</p>
             <p>The full list is in the <a href="#privacy">privacy policy of the app</a>.</p>
           </div></details>
         <details class="pm-details"><summary data-pm="about_run"><h3 class="app-summary">Will it run on my computer?</h3></summary>
@@ -181,8 +184,8 @@
             <p>It opens on a laptop with an ARM processor, but many work programs do not. Ask your recruiter.</p>
           </div></details>
         <!-- Version history: put the newest version on top. -->
-        <details class="pm-details" id="history"><summary data-pm="older_versions"><h3 class="app-summary">What is new</h3></summary>
-          <div class="pm-details__body">
+        <details class="pm-details"><summary data-pm="older_versions"><h3 class="app-summary">What is new</h3></summary>
+          <div class="pm-details__body" id="history">
             <div class="app-history">
             <h4>Version 1.11 &middot; December 23, 2026</h4>
             <ul>
@@ -291,8 +294,8 @@
             </ul>
             </div>
           </div></details>
-        <details class="pm-details" id="privacy"><summary data-pm="app_privacy"><h3 class="app-summary">Privacy policy of the app</h3></summary>
-          <div class="pm-details__body">
+        <details class="pm-details"><summary data-pm="app_privacy"><h3 class="app-summary">Privacy policy of the app</h3></summary>
+          <div class="pm-details__body" id="privacy">
             <div class="app-history">
             <p>Our commitment to your privacy is paramount. This Privacy Policy explains how Paramount Computer Diagnostic collects, uses, and protects information.</p>
 
