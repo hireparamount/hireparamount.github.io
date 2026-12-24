@@ -60,7 +60,7 @@ same when that server is away.
 - `app.css` and `site.js` are loaded with a number (`?v=4`). Changed one? Raise the number in the pages that need the change, browsers keep the old file for 10 minutes.
 - See the page as another device: `site.js` reads the browser's name, so change the user agent in the browser's tools. `tools/check.py` does not look at this.
 - **No bare link to the video interviews** (`videointerview.hireparamount.com` alone): it knows no interview, and candidates get stuck there. Each interview has its own link with `/candidate/` in it.
-- An app is new or gone? Change `teamApps.html`, `assessmentPortal.html`, `health.html` and, for candidates, `messages.js`. `data-words` holds other names people type into the search box.
+- An app is new or gone? Change `teamApps.html`, `assessmentPortal.html`, `health.html` and, for candidates, `messages.js`. `data-words` holds other names people type into the search box. A link for candidates also gets a row in the hidden list of `teamApps.html`, which only the search shows.
 - **Never move or rename a file.** Emails, the program itself and other websites link to the pages, to `app.exe`, `executables/`, `images/`,
   `favicon.*` and `twilio/`, and to the places `#privacy`, `#help` and `#usage`.
 - The words "Paramount Computer Diagnostics.exe" must stay on `computerDiagnostic.html`: the uptime check looks for them.

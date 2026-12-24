@@ -54,7 +54,7 @@ for name, page in pages.items():
         url = urllib.parse.urlsplit(link.replace("https://hireparamount.github.io", ""))
         if url.scheme in ("http", "https"):
             outside.add(link)
-            if url.hostname == "videointerview.hireparamount.com" and url.path in ("", "/"):
+            if url.hostname == "videointerview.hireparamount.com" and url.path in ("", "/", "/candidate_login", "/candidate", "/candidate/"):
                 bad.append(f"{name}: the bare video interview address leads nowhere, link an interview or the team sign-in")
         elif url.scheme not in ("mailto", "tel"):
             path = urllib.parse.unquote(url.path).lstrip("/") or ("index.html" if url.path else name)

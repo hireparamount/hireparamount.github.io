@@ -34,7 +34,7 @@
   button.addEventListener("click", function () {
     var open = d.querySelector("#topics details[open] h2"), topic = open ? open.textContent : "Something else";
     var when = new Date().toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-    var text = "Hi, I am stuck and need your help.\nWhat happened: " + (topic === "Something else" ? "" : topic) + "\nWhich step or test: \nWhen: " + when + "\nI am writing from: " + device() + (/another email/.test(topic) ? "\nI used this email: \nI applied with this email: " : "\nMy email: ") + "\nMy name: ";
+    var text = "Hi, I am stuck and need your help.\nWhat happened: " + (topic === "Something else" ? "" : topic) + (/find my link/.test(topic) ? ". Please send it to me again." : "") + "\nWhich step or test: \nWhen: " + when + "\nI am writing from: " + device() + (/another email/.test(topic) ? "\nI used this email: \nI applied with this email: " : "\nMy email: ") + "\nMy name: ";
     var says = d.createElement("p"), shown = d.createElement("p");
     shown.className = "app-message pm-pre"; shown.textContent = text;
     function show(ok) {

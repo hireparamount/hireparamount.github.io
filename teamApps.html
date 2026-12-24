@@ -40,12 +40,13 @@
   <main id="main" class="pm-container pm-container--narrow pm-section pm-stack pm-stack--lg">
     <div class="pm-stack pm-stack--sm">
       <h1>Tools for our team</h1>
-      <p class="pm-lead">Sign in with your Paramount account. Are you applying for a job? <a href="/stuck/" data-pm="go_stuck">Go to the help for candidates</a>.</p>
+      <p class="pm-lead">Most tools open with your Paramount account. Are you applying for a job? <a href="/stuck/" data-pm="go_stuck">Go to the help for candidates</a>.</p>
     </div>
     <div class="pm-field app-find" id="find">
       <label class="pm-label" for="find-text">What do you need?</label>
       <input class="pm-input" id="find-text" type="search" autocomplete="off" enterkeyhint="search" aria-describedby="found" data-pm="find">
       <p class="pm-muted" id="found" role="status"></p>
+      <p id="none" hidden>Or look at <a href="/assessmentPortal.html" data-pm="go_links_for_candidates">all links for candidates</a> or at <a href="/health.html" data-pm="go_status">what is down</a>.</p>
     </div>
 
     <section class="app-group" aria-labelledby="g-about-a-candidate">
@@ -54,9 +55,26 @@
         <li class="app-item" data-words="readiness portal diagnostic specs speed test"><a class="app-go" href="https://readiness.hireparamount.com/" target="_blank" rel="noopener" data-pm="open_readiness"><strong>Computer check results</strong><span class="pm-sr-only"> (opens in a new tab)</span><span>Who did it, and who is ready. Search by name, email or phone.</span></a></li>
         <li class="app-item" data-words="assessment survey profile skills"><a class="app-go" href="/assessmentPortal.html" data-pm="go_links_for_candidates"><strong>Send a test or a link</strong><span>Computer check, speed test, typing test and more.</span></a></li>
         <li class="app-item" data-words="template invite"><a class="app-go" href="/messages.html" data-pm="go_messages"><strong>Take a ready message</strong><span>Texts and emails for each step.</span></a></li>
-        <li class="app-item" data-words="recording review"><a class="app-go" href="https://videointerview.hireparamount.com/reviewer_login" target="_blank" rel="noopener" data-pm="open_video_review"><strong>Video interviews</strong><span class="pm-sr-only"> (opens in a new tab)</span><span>Watch the answers, or copy the link for an interview.</span></a></li>
+        <li class="app-item" data-words="recording review"><a class="app-go" href="https://videointerview.hireparamount.com/reviewer_login" target="_blank" rel="noopener" data-pm="open_video_review"><strong>Video interviews</strong><span class="pm-sr-only"> (opens in a new tab)</span><span>Watch the answers, or copy the link for an interview. It has its own username and password.</span></a></li>
         <li class="app-item" data-words="cv template word"><a class="app-go" href="https://paramount-resume-formatter-app.azurewebsites.net/" target="_blank" rel="noopener" data-pm="open_resume-formatter"><strong>Resume Formatter</strong><span class="pm-sr-only"> (opens in a new tab)</span><span>Puts a resume into our layout. It is also a tab on the candidate in Bullhorn.</span></a></li>
         <li class="app-item" data-words="driver license photo card"><div class="app-go"><strong>ID to PDF</strong><span>Puts both sides of an ID on one page. In Bullhorn, open the candidate and press the tab ID to PDF.</span></div></li>
+      </ul>
+    </section>
+    <!-- Only the search box shows these: each one leads to its row on the links page. -->
+    <section class="app-group" aria-labelledby="g-links" data-extra hidden>
+      <h2 id="g-links">Links for candidates</h2>
+      <ul class="app-items">
+        <li class="app-item" data-words="diagnostic app"><a class="app-go" href="/assessmentPortal.html#computer-check" data-pm="go_links_for_candidates"><strong>Computer check</strong><span>The link to send. For Windows, Mac and Chromebook.</span></a></li>
+        <li class="app-item" data-words="wifi wi fi speedtest connection"><a class="app-go" href="/assessmentPortal.html#speed-test" data-pm="go_links_for_candidates"><strong>Speed test</strong><span>Measures the internet at home.</span></a></li>
+        <li class="app-item" data-words="assessment wpm"><a class="app-go" href="/assessmentPortal.html#typing-test" data-pm="go_links_for_candidates"><strong>Typing test</strong><span>Words per minute and mistakes.</span></a></li>
+        <li class="app-item" data-words="assessment"><a class="app-go" href="/assessmentPortal.html#computer-skills-test" data-pm="go_links_for_candidates"><strong>Computer skills test</strong><span>25 questions about using a computer.</span></a></li>
+        <li class="app-item" data-words="test assessment health"><a class="app-go" href="/assessmentPortal.html#insurance-quiz" data-pm="go_links_for_candidates"><strong>Insurance quiz</strong><span>Also called comprehension.</span></a></li>
+        <li class="app-item" data-words="test assessment"><a class="app-go" href="/assessmentPortal.html#sales-quiz" data-pm="go_links_for_candidates"><strong>Sales quiz</strong><span>Questions about sales and customer service.</span></a></li>
+        <li class="app-item" data-words="recording"><a class="app-go" href="/assessmentPortal.html#video-interview" data-pm="go_links_for_candidates"><strong>Video interview</strong><span>How to get the link for one candidate.</span></a></li>
+        <li class="app-item" data-words="bundle"><a class="app-go" href="/assessmentPortal.html#solix-hub" data-pm="go_links_for_candidates"><strong>Solix hub</strong><span>Several steps with one link.</span></a></li>
+        <li class="app-item" data-words="bundle licensed insurance"><a class="app-go" href="/assessmentPortal.html#license-agent-hub" data-pm="go_links_for_candidates"><strong>License agent hub</strong><span>Several steps with one link.</span></a></li>
+        <li class="app-item" data-words="questions availability"><a class="app-go" href="/assessmentPortal.html#candidate-profile" data-pm="go_links_for_candidates"><strong>Candidate profile</strong><span>Also called the survey.</span></a></li>
+        <li class="app-item" data-words="survey apply insurance"><a class="app-go" href="/assessmentPortal.html#licensed-agent-questions" data-pm="go_links_for_candidates"><strong>Licensed agent questions</strong><span>Also called AEP.</span></a></li>
       </ul>
     </section>
     <section class="app-group" aria-labelledby="g-jobs-and-clients">
@@ -72,8 +90,8 @@
     <section class="app-group" aria-labelledby="g-something-does-not-work">
       <h2 id="g-something-does-not-work">Something does not work</h2>
       <ul class="app-items">
-        <li class="app-item" data-words="status bullhorn ringcentral textus outlook calendly slow error"><a class="app-go" href="/health.html" data-pm="go_status"><strong>Is it down, or is it me?</strong><span>See which tools answer. Also Bullhorn, phones and texting.</span></a></li>
-        <li class="app-item" data-words="access login password permission"><div class="app-go"><strong>A tool does not let me in</strong><span>Ask IT to add you. Say which tool, and send a picture of the message.</span></div></li>
+        <li class="app-item" data-words="status bullhorn ringcentral textus outlook teams calendly slow error frozen stuck broken not working internet wifi wi fi"><a class="app-go" href="/health.html" data-pm="go_status"><strong>Is it down, or is it me?</strong><span>See which tools answer. Also Bullhorn, phones and texting.</span></a></li>
+        <li class="app-item" data-words="access login password permission"><div class="app-go"><strong>A tool does not let me in</strong><span>Write to IT in Teams. Say which tool, and send a picture of the message.</span></div></li>
       </ul>
     </section>
   </main>
