@@ -9,11 +9,11 @@
   <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/pm/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
-  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.0">
-  <link rel="stylesheet" href="/app.css?v=3">
-  <script src="/pm/paramount.js?v=1.2.0" defer></script>
+  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.3">
+  <link rel="stylesheet" href="/app.css?v=4">
+  <script src="/pm/paramount.js?v=1.2.3" defer></script>
   <script src="/messages.js" defer></script>
-  <script src="/usage.js" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="messages" async></script>
+  <script src="/usage.js?v=1.0.1" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="messages" async></script>
 </head>
 <body class="pm-page">
   <a class="pm-skip" href="#main">Skip to content</a>
@@ -39,6 +39,8 @@
   <main id="main" class="pm-one">
     <h1>Messages to candidates</h1>
     <p>For our recruiters. Pick the step, copy the text or the email, paste it where you write. Your messages stay on this page. You send them.</p>
+    <p>Are you applying for a job? <a href="/stuck/" data-pm="go_stuck">Go to the help for candidates</a>.</p>
+    <noscript><p class="pm-error">This page needs JavaScript. Turn it on in your browser, or copy the plain links from the page Links.</p></noscript>
     <div class="pm-field">
       <label class="pm-label" for="step">What is it about?</label>
       <select class="pm-select" id="step" data-pm="pick_step"></select>
@@ -52,15 +54,17 @@
     </div>
     <div class="pm-grid pm-grid--narrow">
       <div class="pm-field"><label class="pm-label" for="who">Their first name</label><input class="pm-input" id="who" autocomplete="off" data-pm="type_name"></div>
-      <div class="pm-field"><label class="pm-label" for="job">The job</label><input class="pm-input" id="job" autocomplete="off" placeholder="customer service" data-pm="type_job"></div>
+      <div class="pm-field"><label class="pm-label" for="job">The job</label><input class="pm-input" id="job" autocomplete="off" placeholder="Example: sales" data-pm="type_job"></div>
       <div class="pm-field"><label class="pm-label" for="me">Your name</label><input class="pm-input" id="me" autocomplete="off" data-pm="type_me"></div>
     </div>
     <div class="pm-field" id="link-field" hidden>
       <label class="pm-label" for="link">The link they need</label>
       <p class="pm-help" id="link-help"></p>
-      <input class="pm-input" id="link" autocomplete="off" aria-describedby="link-help" data-pm="type_link">
+      <p id="get-link" hidden><a href="https://videointerview.hireparamount.com/reviewer_login" target="_blank" rel="noopener" data-pm="get_video_link">Open the video interview tool<span class="pm-sr-only"> in a new tab</span></a></p>
+      <p class="pm-error" id="link-error" role="alert" hidden>This link opens no interview. Copy the one that has /candidate/ in it.</p>
+      <input class="pm-input" id="link" autocomplete="off" aria-describedby="link-help link-error" data-pm="type_link">
     </div>
-    <p class="pm-muted">Many people at once? Type the code that your texting tool uses for the first name. We keep only your own name, in this browser.</p>
+    <p class="pm-muted">We keep only your own name, in this browser.</p>
     <section class="pm-block" aria-labelledby="text-title">
       <h2 id="text-title">Text message</h2>
       <p class="app-message pm-pre" id="text"></p>

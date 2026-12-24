@@ -9,9 +9,9 @@
   <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/pm/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
-  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.0">
-  <link rel="stylesheet" href="/app.css?v=3">
-  <script src="/pm/paramount.js?v=1.2.0" defer></script>
+  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.3">
+  <link rel="stylesheet" href="/app.css?v=4">
+  <script src="/pm/paramount.js?v=1.2.3" defer></script>
   <script src="/health.js" defer></script>
 </head>
 <body class="pm-page">
@@ -38,8 +38,8 @@
 
   <main id="main" class="pm-container pm-section pm-stack pm-stack--lg">
     <div class="pm-stack pm-stack--sm">
-      <h1>Status</h1>
-      <p class="pm-lead">Which tools answer right now. This page only sees whether a tool answers, not whether every part of it works.</p>
+      <h1>Is it down, or is it me?</h1>
+      <p class="pm-lead">This page asks the tools in this list for an answer. It cannot see if a tool works well: open it to be sure.</p>
     </div>
 
     <div class="pm-cluster">
@@ -48,78 +48,108 @@
     </div>
     <p class="pm-small pm-muted">A tool that nobody used for a while needs up to a minute to wake up.</p>
 
+    <section class="pm-stack pm-stack--sm" aria-labelledby="s-others">
+      <h2 class="pm-card__title" id="s-others">Bullhorn, phones, texting and mail</h2>
+      <p>Other companies run these, so we cannot check them. Press one to see what the company says.</p>
+      <ul class="app-others">
+        <li><a class="pm-btn pm-btn--secondary" href="https://status.bullhorn.com/" target="_blank" rel="noopener">Bullhorn<span class="pm-sr-only"> status in a new tab</span></a></li>
+        <li><a class="pm-btn pm-btn--secondary" href="https://status.ringcentral.com/" target="_blank" rel="noopener">RingCentral<span class="pm-sr-only"> status in a new tab</span></a></li>
+        <li><a class="pm-btn pm-btn--secondary" href="https://status.next.textus.com/" target="_blank" rel="noopener">TextUs<span class="pm-sr-only"> status in a new tab</span></a></li>
+        <li><a class="pm-btn pm-btn--secondary" href="https://calendlystatus.com/" target="_blank" rel="noopener">Calendly<span class="pm-sr-only"> status in a new tab</span></a></li>
+        <li><a class="pm-btn pm-btn--secondary" href="https://status.cloud.microsoft/" target="_blank" rel="noopener">Outlook and Teams<span class="pm-sr-only"> status in a new tab</span></a></li>
+      </ul>
+      <p>The company says it is down? Then wait. All fine there, but not for you? Load the page again, then sign out and in. Still stuck? Write to IT in Teams.</p>
+    </section>
+
+    <p id="new-tab" hidden>Opens in a new tab</p>
     <div class="pm-stack" id="services">
-      <section class="pm-card" aria-labelledby="s-candidate-tools">
-        <h2 class="pm-card__title" id="s-candidate-tools">Candidate tools</h2>
+      <section class="pm-card" aria-labelledby="s-for-candidates">
+        <h2 class="pm-card__title" id="s-for-candidates">For candidates</h2>
         <ul class="app-rows">
         <li class="app-row app-row--short" data-check="/executables/Paramount Computer Diagnostics.exe" data-method="HEAD">
-          <div class="app-row__text"><h3 class="app-row__title">Computer Diagnostic</h3><p>The Windows program on our download page.</p></div>
-          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="/computerDiagnostic.html" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Computer Diagnostic in a new tab</span></a></div>
+          <div class="app-row__text"><h3 class="app-row__title"><a href="/computerDiagnostic.html" target="_blank" rel="noopener" aria-describedby="new-tab">Computer check app</a></h3><p>The Windows program on our page.</p></div>
+          <span class="pm-badge" data-state>Not checked</span>
         </li>
         <li class="app-row app-row--short" data-check="https://readiness.hireparamount.com/health">
-          <div class="app-row__text"><h3 class="app-row__title">Browser check</h3><p>Computer check for Mac and Chromebook.</p></div>
-          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://readiness.hireparamount.com/check" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Browser check in a new tab</span></a></div>
+          <div class="app-row__text"><h3 class="app-row__title"><a href="https://readiness.hireparamount.com/check" target="_blank" rel="noopener" aria-describedby="new-tab">Computer check in the browser</a></h3><p>For a Mac or Chromebook.</p></div>
+          <span class="pm-badge" data-state>Not checked</span>
         </li>
         <li class="app-row app-row--short" data-check="https://speedtest.hireparamount.com/health">
-          <div class="app-row__text"><h3 class="app-row__title">Internet speed test</h3><p>Speed and quality of the internet connection.</p></div>
-          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://speedtest.hireparamount.com/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Internet speed test in a new tab</span></a></div>
+          <div class="app-row__text"><h3 class="app-row__title"><a href="https://speedtest.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="new-tab">Speed test</a></h3></div>
+          <span class="pm-badge" data-state>Not checked</span>
         </li>
         <li class="app-row app-row--short" data-check="https://hireparamount.eastus.cloudapp.azure.com/typingAssessment/health">
-          <div class="app-row__text"><h3 class="app-row__title">Typing</h3><p>Skills test.</p></div>
-          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://hireparamount.eastus.cloudapp.azure.com/typingAssessment/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Typing in a new tab</span></a></div>
+          <div class="app-row__text"><h3 class="app-row__title"><a href="https://hireparamount.eastus.cloudapp.azure.com/typingAssessment/" target="_blank" rel="noopener" aria-describedby="new-tab">Typing test</a></h3></div>
+          <span class="pm-badge" data-state>Not checked</span>
         </li>
-        <li class="app-row app-row--short" data-check="https://hireparamount.eastus.cloudapp.azure.com/computerAssessment/health">
-          <div class="app-row__text"><h3 class="app-row__title">Computer skills</h3><p>Skills test.</p></div>
-          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://hireparamount.eastus.cloudapp.azure.com/computerAssessment/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Computer skills in a new tab</span></a></div>
+        <li class="app-row app-row--short" data-check="https://assessment.hireparamount.com/computerAssessment/health">
+          <div class="app-row__text"><h3 class="app-row__title"><a href="https://assessment.hireparamount.com/computerAssessment/" target="_blank" rel="noopener" aria-describedby="new-tab">Computer skills test</a></h3></div>
+          <span class="pm-badge" data-state>Not checked</span>
         </li>
         <li class="app-row app-row--short" data-check="https://hireparamount.eastus.cloudapp.azure.com/comprehensionAssessment/health">
-          <div class="app-row__text"><h3 class="app-row__title">Comprehension</h3><p>Skills test.</p></div>
-          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://hireparamount.eastus.cloudapp.azure.com/comprehensionAssessment/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Comprehension in a new tab</span></a></div>
+          <div class="app-row__text"><h3 class="app-row__title"><a href="https://hireparamount.eastus.cloudapp.azure.com/comprehensionAssessment/" target="_blank" rel="noopener" aria-describedby="new-tab">Insurance quiz</a></h3><p>Also called comprehension.</p></div>
+          <span class="pm-badge" data-state>Not checked</span>
         </li>
         <li class="app-row app-row--short" data-check="https://hireparamount.eastus.cloudapp.azure.com/salesAssessment/health">
-          <div class="app-row__text"><h3 class="app-row__title">Sales and customer service</h3><p>Skills test.</p></div>
-          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://hireparamount.eastus.cloudapp.azure.com/salesAssessment/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Sales and customer service in a new tab</span></a></div>
+          <div class="app-row__text"><h3 class="app-row__title"><a href="https://hireparamount.eastus.cloudapp.azure.com/salesAssessment/" target="_blank" rel="noopener" aria-describedby="new-tab">Sales quiz</a></h3></div>
+          <span class="pm-badge" data-state>Not checked</span>
         </li>
         <li class="app-row app-row--short" data-check="https://videointerview.hireparamount.com/health">
-          <div class="app-row__text"><h3 class="app-row__title">Video interview</h3><p>Recording and review.</p></div>
-          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://videointerview.hireparamount.com/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Video interview in a new tab</span></a></div>
-        </li>
-        <li class="app-row app-row--short" data-check="https://solix.hireparamount.com/health">
-          <div class="app-row__text"><h3 class="app-row__title">Solix hub</h3><p>Test bundle.</p></div>
-          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://solix.hireparamount.com/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Solix hub in a new tab</span></a></div>
-        </li>
-        <li class="app-row app-row--short" data-check="https://hireparamount.eastus.cloudapp.azure.com/hub_licenseAssessment/health">
-          <div class="app-row__text"><h3 class="app-row__title">License agent hub</h3><p>Test bundle.</p></div>
-          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://hireparamount.eastus.cloudapp.azure.com/hub_licenseAssessment/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> License agent hub in a new tab</span></a></div>
+          <div class="app-row__text"><h3 class="app-row__title"><a href="https://videointerview.hireparamount.com/reviewer_login" target="_blank" rel="noopener" aria-describedby="new-tab">Video interview</a></h3></div>
+          <span class="pm-badge" data-state>Not checked</span>
         </li>
         <li class="app-row app-row--short" data-check="https://survey.hireparamount.com/health">
-          <div class="app-row__text"><h3 class="app-row__title">Candidate profile survey</h3><p>Survey.</p></div>
-          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://survey.hireparamount.com/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Candidate profile survey in a new tab</span></a></div>
+          <div class="app-row__text"><h3 class="app-row__title"><a href="https://survey.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="new-tab">Candidate profile</a></h3><p>Also called the survey.</p></div>
+          <span class="pm-badge" data-state>Not checked</span>
         </li>
         <li class="app-row app-row--short" data-check="https://apply.hireparamount.com/api/health">
-          <div class="app-row__text"><h3 class="app-row__title">AEP licensed agent survey</h3><p>Survey and booking.</p></div>
-          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://apply.hireparamount.com/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> AEP licensed agent survey in a new tab</span></a></div>
+          <div class="app-row__text"><h3 class="app-row__title"><a href="https://apply.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="new-tab">Licensed agent questions</a></h3><p>Also called AEP.</p></div>
+          <span class="pm-badge" data-state>Not checked</span>
+        </li>
+        <li class="app-row app-row--short" data-check="https://solix.hireparamount.com/health">
+          <div class="app-row__text"><h3 class="app-row__title"><a href="https://solix.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="new-tab">Solix hub</a></h3><p>Several steps with one link.</p></div>
+          <span class="pm-badge" data-state>Not checked</span>
+        </li>
+        <li class="app-row app-row--short" data-check="https://hireparamount.eastus.cloudapp.azure.com/hub_licenseAssessment/health">
+          <div class="app-row__text"><h3 class="app-row__title"><a href="https://hireparamount.eastus.cloudapp.azure.com/hub_licenseAssessment/" target="_blank" rel="noopener" aria-describedby="new-tab">License agent hub</a></h3><p>Several steps with one link.</p></div>
+          <span class="pm-badge" data-state>Not checked</span>
+        </li>
+        <li class="app-row app-row--short" data-check="https://taxjobs.hireparamount.com/health">
+          <div class="app-row__text"><h3 class="app-row__title"><a href="https://taxjobs.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="new-tab">taxjobs<wbr>.hireparamount.com</a></h3><p>Several steps with one link.</p></div>
+          <span class="pm-badge" data-state>Not checked</span>
         </li>
         </ul>
       </section>
-      <section class="pm-card" aria-labelledby="s-team-tools">
-        <h2 class="pm-card__title" id="s-team-tools">Team tools</h2>
+      <section class="pm-card" aria-labelledby="s-for-our-team">
+        <h2 class="pm-card__title" id="s-for-our-team">For our team</h2>
         <ul class="app-rows">
-        <li class="app-row app-row--short" data-check="https://api.hireparamount.com/health">
-          <div class="app-row__text"><h3 class="app-row__title">Results service</h3><p>Saves the test results. All tests need it.</p></div>
-          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://api.hireparamount.com/health" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Results service in a new tab</span></a></div>
+        <li class="app-row app-row--short" data-check="https://readiness.hireparamount.com/health">
+          <div class="app-row__text"><h3 class="app-row__title"><a href="https://readiness.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="new-tab">Computer check results</a></h3><p>The readiness portal.</p></div>
+          <span class="pm-badge" data-state>Not checked</span>
         </li>
         <li class="app-row app-row--short" data-check="https://paramount-resume-formatter-app.azurewebsites.net/health">
-          <div class="app-row__text"><h3 class="app-row__title">Resume Formatter</h3><p>Resumes in the Paramount template.</p></div>
-          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://paramount-resume-formatter-app.azurewebsites.net/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Resume Formatter in a new tab</span></a></div>
+          <div class="app-row__text"><h3 class="app-row__title"><a href="https://paramount-resume-formatter-app.azurewebsites.net/" target="_blank" rel="noopener" aria-describedby="new-tab">Resume Formatter</a></h3></div>
+          <span class="pm-badge" data-state>Not checked</span>
         </li>
         <li class="app-row app-row--short" data-check="https://paramount-bullhorn-reporter-app.azurewebsites.net/health">
-          <div class="app-row__text"><h3 class="app-row__title">Job Open Report</h3><p>Open job orders.</p></div>
-          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://paramount-bullhorn-reporter-app.azurewebsites.net/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> Job Open Report in a new tab</span></a></div>
+          <div class="app-row__text"><h3 class="app-row__title"><a href="https://paramount-bullhorn-reporter-app.azurewebsites.net/" target="_blank" rel="noopener" aria-describedby="new-tab">Open jobs report</a></h3></div>
+          <span class="pm-badge" data-state>Not checked</span>
+        </li>
+        <li class="app-row app-row--short" data-check="https://uploader.hireparamount.com/favicon.ico">
+          <div class="app-row__text"><h3 class="app-row__title"><a href="https://uploader.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="new-tab">Contact Uploader</a></h3></div>
+          <span class="pm-badge" data-state>Not checked</span>
+        </li>
+        <li class="app-row app-row--short" data-check="https://attendance.hireparamount.com/api/health">
+          <div class="app-row__text"><h3 class="app-row__title"><a href="https://attendance.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="new-tab">Attendance</a></h3></div>
+          <span class="pm-badge" data-state>Not checked</span>
         </li>
         <li class="app-row app-row--short" data-check="https://pin.hireparamount.com/api/health">
-          <div class="app-row__text"><h3 class="app-row__title">PIN badges</h3><p>Conference badges.</p></div>
-          <div class="pm-cluster"><span class="pm-badge" data-state>Not checked</span><a class="pm-btn pm-btn--ghost" href="https://pin.hireparamount.com/" target="_blank" rel="noopener">Open<span class="pm-sr-only"> PIN badges in a new tab</span></a></div>
+          <div class="app-row__text"><h3 class="app-row__title"><a href="https://pin.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="new-tab">PIN badges</a></h3></div>
+          <span class="pm-badge" data-state>Not checked</span>
+        </li>
+        <li class="app-row app-row--short" data-check="https://api.hireparamount.com/health">
+          <div class="app-row__text"><h3 class="app-row__title">Results service</h3><p>Saves the test results. All tests need it.</p></div>
+          <span class="pm-badge" data-state>Not checked</span>
         </li>
         </ul>
       </section>

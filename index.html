@@ -9,10 +9,10 @@
   <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/pm/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
-  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.0">
-  <link rel="stylesheet" href="/app.css?v=3">
-  <script src="/pm/paramount.js?v=1.2.0" defer></script>
-  <script src="/usage.js" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="overview" async></script>
+  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.3">
+  <link rel="stylesheet" href="/app.css?v=4">
+  <script src="/pm/paramount.js?v=1.2.3" defer></script>
+  <script src="/usage.js?v=1.0.1" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="overview" async></script>
 </head>
 <body class="pm-page">
   <a class="pm-skip" href="#main">Skip to content</a>
@@ -36,36 +36,28 @@
     </div>
   </header>
 
-  <main id="main" class="pm-container pm-section pm-stack pm-stack--lg">
-    <div class="pm-stack pm-stack--sm">
-      <h1>Paramount tools</h1>
-      <p class="pm-lead">Checks for candidates and tools for the Paramount team.</p>
-    </div>
-
-    <section class="pm-stack" aria-labelledby="candidates">
-      <h2 id="candidates">For candidates</h2>
-      <div class="pm-grid">
-        <article class="pm-card"><h3 class="pm-card__title">Check your computer</h3><p>See if your computer and internet are ready for your work-from-home job. About 2 minutes.</p>
-          <div class="pm-card__footer"><a class="pm-btn" href="/computerDiagnostic.html" data-pm="go_check_your_computer">Check my computer</a></div></article>
-        <article class="pm-card"><h3 class="pm-card__title">Privacy</h3><p>What our tools collect and how we use it.</p>
-          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="/privacyPolicy.html" data-pm="go_privacy">Read about privacy</a></div></article>
-      </div>
+  <main id="main" class="pm-container pm-container--narrow pm-section pm-stack pm-stack--lg">
+    <h1>Paramount tools</h1>
+    <section class="app-group" aria-labelledby="candidates">
+      <h2 id="candidates">Are you applying for a job?</h2>
+      <ul class="app-items">
+        <li class="app-item"><a class="app-go" href="/computerDiagnostic.html" data-pm="go_check_your_computer"><strong>Check your computer</strong><span>See if it is ready for a job from home. About 2 minutes.</span></a></li>
+        <li class="app-item"><a class="app-go" href="/stuck/#no-link" data-pm="no_link"><strong>I cannot find my link</strong><span>For a video interview or a test.</span></a></li>
+        <li class="app-item"><a class="app-go" href="/stuck/" data-pm="go_stuck"><strong>Something does not work</strong><span>Short steps for each problem.</span></a></li>
+        <li class="app-item"><a class="app-go" href="/real/" data-pm="go_real"><strong>Is this really Paramount?</strong><span>How to check a message or a page.</span></a></li>
+        <li class="app-item"><a class="app-go" href="/call/" data-pm="go_call"><strong>Join your call</strong><span>The call you booked with your recruiter.</span></a></li>
+        <li class="app-item"><a class="app-go" href="/privacyPolicy.html" data-pm="go_privacy"><strong>Privacy</strong><span>What our tools collect and how we use it.</span></a></li>
+      </ul>
     </section>
-
-    <section class="pm-stack" aria-labelledby="team">
-      <h2 id="team">For the Paramount team</h2>
-      <div class="pm-grid">
-        <article class="pm-card"><h3 class="pm-card__title">Links for candidates</h3><p>Copy the link to a test, survey, interview or check.</p>
-          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="/assessmentPortal.html" data-pm="go_links_for_candidates">Find a link</a></div></article>
-        <article class="pm-card"><h3 class="pm-card__title">Messages to candidates</h3><p>Ready texts and emails for each step, to copy.</p>
-          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="/messages.html" data-pm="go_messages">Find a message</a></div></article>
-        <article class="pm-card"><h3 class="pm-card__title">Team apps</h3><p>Web apps you sign in to, such as Contact Uploader and Attendance.</p>
-          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="/teamApps.html" data-pm="go_team_apps">Open team apps</a></div></article>
-        <article class="pm-card"><h3 class="pm-card__title">Downloads</h3><p>The two programs for Windows.</p>
-          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="/executableProjects.html" data-pm="go_downloads">See downloads</a></div></article>
-        <article class="pm-card"><h3 class="pm-card__title">Status</h3><p>See which tools answer right now.</p>
-          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="/health.html" data-pm="go_status">Check status</a></div></article>
-      </div>
+    <section class="app-group" aria-labelledby="team">
+      <h2 id="team">Do you work at Paramount?</h2>
+      <ul class="app-items">
+        <li class="app-item"><a class="app-go" href="/teamApps.html" data-pm="go_team_apps"><strong>Find a tool</strong><span>Computer check results, resumes, reports and more.</span></a></li>
+        <li class="app-item"><a class="app-go" href="/assessmentPortal.html" data-pm="go_links_for_candidates"><strong>Send a link to a candidate</strong><span>Tests, surveys and checks.</span></a></li>
+        <li class="app-item"><a class="app-go" href="/messages.html" data-pm="go_messages"><strong>Take a ready message</strong><span>Texts and emails for each step.</span></a></li>
+        <li class="app-item"><a class="app-go" href="/health.html" data-pm="go_status"><strong>Is it down, or is it me?</strong><span>See which tools answer right now.</span></a></li>
+        <li class="app-item"><a class="app-go" href="/executableProjects.html" data-pm="go_downloads"><strong>Downloads</strong><span>The two programs for Windows.</span></a></li>
+      </ul>
     </section>
   </main>
 

@@ -1,4 +1,4 @@
-/* Paramount design system v1.2.0 (2026-12-24)
+/* Paramount design system v1.2.3 (2026-12-24)
  * A copy from repos/apps/paramount-design-system/pm. Do not edit it in an app: tools/check_copies.py compares it.
  * One file: tokens, then components. Element defaults have zero specificity (:where), so an app's own CSS wins.
  * Classes are pm-<part>, pm-<part>--<kind>, pm-<part>__<piece>. States are ARIA attributes or is-*.
@@ -165,7 +165,7 @@
   --pm-font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
 
   --pm-text-xs: 0.875rem;    /* 14: badges, tables on a computer, legal line. Nothing a person must read to go on */
-  --pm-text-sm: 1rem;        /* 16 since 1.2.0: hints, errors and labels are as big as the text */
+  --pm-text-sm: 1rem;        /* 16 since 1.2.2: hints, errors and labels are as big as the text */
   --pm-text-base: 1rem;      /* 16, never smaller for form inputs (iOS zoom) */
   --pm-text-md: 1.125rem;    /* 18 */
   --pm-text-lg: 1.25rem;     /* 20 */
@@ -377,11 +377,12 @@
   font-family: var(--pm-font-sans);
   font-size: var(--pm-text-base);
   line-height: var(--pm-leading-normal);
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 :where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ul, ol) { margin: 0; }
 :where(img, svg, video, canvas) { display: block; max-width: 100%; height: auto; }
-:where(input, button, textarea, select) { font: inherit; color: inherit; }
+:where(input, button, textarea, select) { margin: 0; font: inherit; color: inherit; }
 :where(button) { cursor: pointer; }
 :where(table) { border-collapse: collapse; }
 :where([hidden]) { display: none !important; }
@@ -431,6 +432,8 @@
   outline-offset: 2px;
 }
 :where(:focus:not(:focus-visible)) { outline: none; }
+/* The script puts the reading place on the new heading. It is no button, so it gets no frame. */
+[data-pm-step][tabindex="-1"], [data-pm-step] :is(h1, h2, legend, label)[tabindex="-1"] { outline: none; }
 .pm-skip {
   position: absolute; left: var(--pm-space-4); top: -100px; z-index: var(--pm-z-toast);
   background: var(--pm-surface); color: var(--pm-link); padding: var(--pm-space-2) var(--pm-space-4);
@@ -530,6 +533,7 @@
 }
 .pm-input::placeholder, .pm-textarea::placeholder { color: var(--pm-text-muted); opacity: 1; }
 .pm-input:hover, .pm-select:hover, .pm-textarea:hover { border-color: var(--pm-text-muted); }
+.pm-input::-webkit-date-and-time-value { text-align: left; }   /* an iPhone centres the date */
 .pm-input:focus-visible, .pm-select:focus-visible, .pm-textarea:focus-visible {
   outline: none; border-color: var(--pm-focus); box-shadow: 0 0 0 var(--pm-focus-width) var(--pm-focus-halo), 0 0 0 1px var(--pm-focus) inset;
 }
@@ -701,7 +705,7 @@ a.pm-card:hover { border-color: var(--pm-primary); box-shadow: var(--pm-shadow-s
 .pm-nav::before { content: ""; display: block; height: 3px; background: var(--pm-brand-gradient); }
 .pm-nav__inner { display: flex; align-items: center; gap: var(--pm-space-4); min-height: 4.5rem; flex-wrap: wrap; padding-block: var(--pm-space-2); }
 .pm-nav__brand { display: inline-flex; align-items: center; gap: var(--pm-space-3); text-decoration: none; color: var(--pm-heading); margin-right: auto; }
-.pm-nav__brand img, .pm-nav__brand svg { height: var(--pm-logo-h); width: auto; }
+.pm-nav__brand img, .pm-nav__brand svg { height: min(var(--pm-logo-h), 17.5vw); width: auto; flex: none; }   /* 56 px at 320, no wider when somebody enlarges the text */
 .pm-nav__app { font-family: var(--pm-font-display); font-weight: var(--pm-weight-semibold); font-size: var(--pm-text-sm); padding-left: var(--pm-space-3); border-left: var(--pm-border-width) solid var(--pm-border); color: var(--pm-text); }
 .pm-nav__user { font-size: var(--pm-text-sm); color: var(--pm-text-muted); overflow-wrap: anywhere; }
 .pm-nav__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pm-space-1); list-style: none; margin: 0; padding: 0; }
@@ -852,7 +856,7 @@ button.pm-choice[aria-pressed="true"]::before, button.pm-choice[aria-checked="tr
 .pm-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: var(--pm-space-3); }
 .pm-toolbar > .pm-field { flex: 1 1 14rem; }
 .pm-chips { display: flex; flex-wrap: wrap; gap: var(--pm-space-2); }
-.pm-chip { display: inline-flex; align-items: center; min-height: 2rem; padding: 0 var(--pm-space-3); border: var(--pm-border-width) solid var(--pm-border-strong); border-radius: var(--pm-radius-pill); background: var(--pm-surface); color: var(--pm-text); font-size: var(--pm-text-sm); font-weight: var(--pm-weight-medium); text-decoration: none; }
+.pm-chip { display: inline-flex; align-items: center; min-height: 2rem; max-width: 100%; padding: 0 var(--pm-space-3); border: var(--pm-border-width) solid var(--pm-border-strong); border-radius: var(--pm-radius-pill); background: var(--pm-surface); color: var(--pm-text); font-size: var(--pm-text-sm); font-weight: var(--pm-weight-medium); text-decoration: none; }
 .pm-chip:hover { border-color: var(--pm-primary); }
 .pm-chip[aria-pressed="true"], .pm-chip[aria-current] { background: var(--pm-primary); border-color: var(--pm-primary); color: var(--pm-on-primary); }
 .pm-details { border: var(--pm-border-width) solid var(--pm-border); border-radius: var(--pm-radius-md); background: var(--pm-surface); }
@@ -939,8 +943,8 @@ th[aria-sort="descending"] .pm-sort::after { content: "\2193"; }
   .pm-one:has(> .pm-actions), .pm-one:has(> .pm-form > .pm-actions) { min-height: calc(100vh - 4.25rem); min-height: calc(100dvh - 4.25rem); }
   .pm-in-frame .pm-one:has(.pm-actions) { min-height: 0; }
   .pm-one > .pm-form { flex: 1 0 auto; }
-  .pm-actions { margin-top: auto !important; padding-block: var(--pm-space-3); background: var(--pm-surface); }
-  .pm-one .pm-actions { padding-bottom: max(var(--pm-space-3), env(safe-area-inset-bottom, 0px)); margin-inline: -16px; padding-inline: 16px; border-top: var(--pm-border-width) solid var(--pm-border); }
+  .pm-actions { margin-top: auto !important; padding-block: var(--pm-space-3); }
+  .pm-one .pm-actions { background: var(--pm-surface); padding-bottom: max(var(--pm-space-3), env(safe-area-inset-bottom, 0px)); margin-inline: -16px; padding-inline: 16px; border-top: var(--pm-border-width) solid var(--pm-border); }
   .pm-actions > .pm-btn { flex: 1 0 100%; }
   .pm-actions > .pm-btn--ghost, .pm-actions > .pm-btn--secondary { order: -1; }   /* the main button stays at the bottom edge */
 }
@@ -948,6 +952,12 @@ th[aria-sort="descending"] .pm-sort::after { content: "\2193"; }
 @media (max-width: 40em) and (min-height: 30em) {
   .pm-one .pm-actions { position: sticky; bottom: 0; z-index: var(--pm-z-raised); }
   :root:has(.pm-one .pm-actions) { scroll-padding-bottom: 9rem; }
+}
+/* A low computer screen, like 1366 x 768 with the browser's bars: the button stays in sight there too, under a line as on a phone. */
+@media (min-width: 40.01em) and (min-height: 30em) and (max-height: 48em) {
+  .pm-one { padding-block: var(--pm-space-5); }
+  .pm-one .pm-actions { position: sticky; bottom: 0; z-index: var(--pm-z-raised); padding-bottom: var(--pm-space-3); background: var(--pm-surface); border-top: var(--pm-border-width) solid var(--pm-border); padding-top: var(--pm-space-3); }
+  :root:has(.pm-one .pm-actions) { scroll-padding-bottom: 7rem; }
 }
 /* Start page: takes how long, you need what. A plain list, no box. */
 .pm-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--pm-space-3) var(--pm-space-4); }
@@ -959,11 +969,15 @@ th[aria-sort="descending"] .pm-sort::after { content: "\2193"; }
 .pm-mark--stop { --_c: var(--pm-warning-text); }
 .pm-mark--stop::before { content: "!"; }
 /* A second line that shows by itself when something takes long. No script. */
+.is-offline .pm-progress:not([value]), .is-offline .pm-late { display: none; }
 .pm-late { visibility: hidden; animation: pm-late 1ms linear 10s forwards; }
 @keyframes pm-late { to { visibility: visible; } }
 .pm-ask { display: flex; flex-direction: column; gap: var(--pm-space-2); padding-top: var(--pm-space-4); border-top: var(--pm-border-width) solid var(--pm-border); color: var(--pm-text-muted); }
 .pm-ask:focus { outline: none; }
 .pm-quote { padding: var(--pm-space-3) var(--pm-space-4); border-left: 3px solid var(--pm-border-strong); background: var(--pm-surface); white-space: pre-line; overflow-wrap: anywhere; }
+/* "No" keeps its distance from "Yes, delete": a thumb must not hit the wrong one. */
+[data-pm-no] { margin-right: var(--pm-space-5); }
+[data-pm-no]:has(+ button), [data-pm-no] + button { min-height: 2.75rem; }
 .pm-suggest { padding: var(--pm-space-3); border-radius: var(--pm-radius-md); background: var(--pm-warning-soft); }
 .pm-suggest button, .pm-link { padding: 0; border: 0; background: none; color: var(--pm-link); font-weight: var(--pm-weight-semibold); text-decoration: underline; text-underline-offset: 0.18em; overflow-wrap: anywhere; min-height: 1.5rem; }
 /* Your steps, in one row: step 2 of 4, done ones ticked, this one named. Only for apps that know the way. */
