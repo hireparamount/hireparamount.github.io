@@ -9,9 +9,9 @@
   <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/pm/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
-  <link rel="stylesheet" href="/pm/paramount.css?v=1.1.0">
-  <link rel="stylesheet" href="/app.css?v=2">
-  <script src="/pm/paramount.js?v=1.1.0" defer></script>
+  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.0">
+  <link rel="stylesheet" href="/app.css?v=3">
+  <script src="/pm/paramount.js?v=1.2.0" defer></script>
   <script src="/site.js?v=2"></script>
   <script src="/usage.js" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="diagnostic" data-step="opened" async></script>
 </head>
@@ -109,7 +109,7 @@
         <details class="pm-details"><summary data-pm="warning_windows"><h3 class="app-summary">Windows says it "protected your PC"</h3></summary>
           <div class="pm-details__body" id="warning">
             <p>Windows warns about new programs. Ours is safe to open.</p>
-            <ol><li>Press <strong>More info</strong>.</li><li>Look at the publisher. It must say <strong>Paramount Staffing, LLC</strong>. If it says something else, stop and tell your recruiter.</li><li>Press <strong>Run anyway</strong>.</li></ol>
+            <ol><li>Press <strong>More info</strong>.</li><li>Look at the publisher. It must say <strong>Paramount Staffing, LLC</strong>. Capital letters are fine. If it says something else, stop and tell your recruiter.</li><li>Press <strong>Run anyway</strong>.</li></ol>
           </div></details>
         <details class="pm-details"><summary data-pm="warning_no_run"><h3 class="app-summary">I do not see "Run anyway"</h3></summary>
           <div class="pm-details__body">
@@ -156,6 +156,8 @@
             </dl>
           </div></details>
       </div>
+      <p><a href="/real/" data-pm="go_real">Is this really Paramount?</a></p>
+      <p><a href="/stuck/" data-pm="go_stuck">Something else is wrong</a></p>
     </section>
 
     <section class="pm-stack" aria-labelledby="about">
@@ -170,7 +172,7 @@
             <p>Yes. The app is signed by Paramount Staffing, LLC. When you close it, nothing keeps running.</p>
             <p>It does not read your files, messages, passwords or the pages you visit. It needs no administrator rights.</p>
             <p>When the check starts or stops early, we get a short note with your email or your personal link, so we can see where people get stuck. We save your results only when you press Send results. Your recruiter can see them.</p>
-            <p>One small settings file stays on your computer. It holds your recruiter code, if you typed one, and the app fills it in again for 3 days. If you came from a personal link, it also holds your first name, a part of your email and a pass that stops working after 4 hours.</p>
+            <p>One small settings file stays on your computer. It holds your recruiter code, if you typed one, and the app fills it in again for 3 days. If you came from a personal link, it also holds your first name, a part of your email and a pass that stops working after 4 hours. <a href="/real/#remove" data-pm="how_to_remove">How to delete it</a></p>
           </div></details>
         <details class="pm-details"><summary data-pm="about_check"><h3 class="app-summary">What does it check?</h3></summary>
           <div class="pm-details__body">
@@ -325,8 +327,8 @@
             <p>While we employ security measures to protect your information, avoid transmitting sensitive data through email to mitigate potential risks.</p>
 
             <h4>Links to Other Sites</h4>
-            <p>Paramount Computer Diagnostic contains one link to an external site: the Help section of this page, maintained by Paramount.</p>
-            <p>If you enter a code from your recruiter, the code is saved with your results, and your readings are sent to Paramount's readiness service (readiness.hireparamount.com) to check them against the job's requirements. The code is also remembered on your computer so you do not have to type it again. A link's pass is kept on your computer for its 4 hours, so opening the same download again does not need a new link code.</p>
+            <p>Paramount Computer Diagnostic contains one link: its Help button opens this page, which Paramount maintains.</p>
+            <p>If you enter a code from your recruiter, the code is saved with your results, and your readings are sent to Paramount's readiness service (readiness.hireparamount.com) to check them against the job's requirements. The code is also remembered on your computer so you do not have to type it again. A link's pass stops working after 4 hours. Until then, opening the same download again does not need a new link code. The pass, your first name and a part of your email stay in the app's settings file on your computer until you delete it (<a href="/real/#remove">how to delete it</a>).</p>
             <p>To measure your connection the app exchanges test data with Cloudflare (speed.cloudflare.com and 1.1.1.1), pings Google (8.8.8.8), and looks up your network provider with ipinfo.io. Those services see your public IP address, as any website you visit does.</p>
             </div>
           </div></details>

@@ -11,9 +11,6 @@
 .app-row--short .app-row__text { flex-basis: 7rem; }
 .app-row__text p { color: var(--pm-text-muted); font-size: var(--pm-text-sm); }
 
-/* Menu words stay on one line on a phone. */
-.pm-nav__links li { text-wrap: nowrap; }
-
 /* Computer Diagnostic: site.js names the device, only the start for it is shown. */
 [data-for], [data-if] { display: none; }
 html:not([data-start]) [data-for="windows"], [data-start="windows"] [data-for="windows"], [data-start="computer"] [data-for="computer"], [data-start="mobile"] [data-for="mobile"],
@@ -37,6 +34,7 @@ html:not([data-start]) [data-for="windows"], [data-start="windows"] [data-for="w
 .app-folds .pm-details { border: 0; border-bottom: var(--pm-border-width) solid var(--pm-border); border-radius: 0; background: none; }
 .app-folds .pm-details > summary { min-height: 3.25rem; padding-inline: 0; }
 .app-folds .pm-details__body { padding-inline: 0; scroll-margin-top: 9rem; }
+.app-folds strong { overflow-wrap: anywhere; }
 .app-folds h4 { font-family: inherit; font-size: var(--pm-text-base); }
 .app-folds .pm-details__body > * + * { margin-top: var(--pm-space-3); }
 .app-messages { margin: 0; }
@@ -49,3 +47,11 @@ html:not([data-start]) [data-for="windows"], [data-start="windows"] [data-for="w
 .app-history p, .app-history ul { margin-top: var(--pm-space-2); }
 .app-history li + li { margin-top: var(--pm-space-1); }
 @media (max-width: 40em) { .pm-card ul:not([class]), .pm-details__body ul, .pm-details__body ol { padding-left: var(--pm-space-5); } }
+
+/* Help pages: real/, stuck/, fit/, call/, and messages.html. */
+.pm-one .app-folds { margin-top: 0; border-top: var(--pm-border-width) solid var(--pm-border); }
+.pm-one .app-folds .pm-details > summary { min-height: 3.75rem; font-size: var(--pm-text-md); }
+.pm-one .app-folds .app-summary { font-size: inherit; }
+.app-message { padding: var(--pm-space-3) var(--pm-space-4); border-left: 4px solid var(--pm-info); background: var(--pm-info-soft); overflow-wrap: anywhere; }
+.app-question { gap: var(--pm-space-3); }
+[tabindex="-1"]:focus { outline: none; } /* a heading that gets the focus by script */

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://errors.hireparamount.com/_pm/; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Messages to candidates · Paramount</title>
+  <meta name="description" content="Ready texts and emails for candidates, to copy.">
+  <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/pm/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
+  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.0">
+  <link rel="stylesheet" href="/app.css?v=3">
+  <script src="/pm/paramount.js?v=1.2.0" defer></script>
+  <script src="/messages.js" defer></script>
+  <script src="/usage.js" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="messages" async></script>
+</head>
+<body class="pm-page">
+  <a class="pm-skip" href="#main">Skip to content</a>
+  <header class="pm-nav">
+    <div class="pm-container pm-nav__inner">
+      <a class="pm-nav__brand" href="/index.html">
+        <img src="/pm/logo-navy.svg" alt="Paramount" width="88" height="56">
+        <span class="pm-nav__app">Tools</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="pm-nav__links">
+          <li><a href="/index.html">Overview</a></li>
+          <li><a href="/assessmentPortal.html">Links</a></li>
+          <li><a href="/messages.html" aria-current="page">Messages</a></li>
+          <li><a href="/teamApps.html">Apps</a></li>
+          <li><a href="/executableProjects.html">Downloads</a></li>
+          <li><a href="/health.html">Status</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="pm-one">
+    <h1>Messages to candidates</h1>
+    <p>For our recruiters. Pick the step, copy the text or the email, paste it where you write. Your messages stay on this page. You send them.</p>
+    <div class="pm-field">
+      <label class="pm-label" for="step">What is it about?</label>
+      <select class="pm-select" id="step" data-pm="pick_step"></select>
+    </div>
+    <div class="pm-field">
+      <span class="pm-label" id="kind-label">Which message?</span>
+      <div class="pm-chips" role="group" aria-labelledby="kind-label">
+        <button class="pm-chip" type="button" value="invite" aria-pressed="true" data-pm="kind_invite">Please do this step</button>
+        <button class="pm-chip" type="button" value="result" aria-pressed="false" data-pm="kind_result">We have your result</button>
+      </div>
+    </div>
+    <div class="pm-grid pm-grid--narrow">
+      <div class="pm-field"><label class="pm-label" for="who">Their first name</label><input class="pm-input" id="who" autocomplete="off" data-pm="type_name"></div>
+      <div class="pm-field"><label class="pm-label" for="job">The job</label><input class="pm-input" id="job" autocomplete="off" placeholder="customer service" data-pm="type_job"></div>
+      <div class="pm-field"><label class="pm-label" for="me">Your name</label><input class="pm-input" id="me" autocomplete="off" data-pm="type_me"></div>
+    </div>
+    <div class="pm-field" id="link-field" hidden>
+      <label class="pm-label" for="link">The link they need</label>
+      <p class="pm-help" id="link-help"></p>
+      <input class="pm-input" id="link" autocomplete="off" aria-describedby="link-help" data-pm="type_link">
+    </div>
+    <p class="pm-muted">Many people at once? Type the code that your texting tool uses for the first name. We keep only your own name, in this browser.</p>
+    <section class="pm-block" aria-labelledby="text-title">
+      <h2 id="text-title">Text message</h2>
+      <p class="app-message pm-pre" id="text"></p>
+      <p class="pm-muted" id="parts"></p>
+      <p><button class="pm-btn" type="button" data-from="text" data-pm="copy_text">Copy the text</button></p>
+    </section>
+    <section class="pm-block" aria-labelledby="mail-title">
+      <h2 id="mail-title">Email</h2>
+      <p class="app-message pm-pre" id="subject"></p>
+      <p><button class="pm-link" type="button" data-from="subject" data-pm="copy_subject">Copy the subject</button></p>
+      <p class="app-message pm-pre" id="mail"></p>
+      <p><button class="pm-btn pm-btn--secondary" type="button" data-from="mail" data-pm="copy_mail">Copy the email</button></p>
+    </section>
+    <p id="said" role="status" class="pm-sr-only"></p>
+  </main>
+
+  <footer class="pm-footer pm-footer--quiet">
+    <div class="pm-container pm-footer__inner">
+      <span>Paramount Staffing, LLC</span>
+    </div>
+  </footer>
+</body>
+</html>
