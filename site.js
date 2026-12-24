@@ -36,7 +36,7 @@
     function openPlace() {
       var place = location.hash.length > 1 && d.getElementById(location.hash.slice(1));
       if (!place) return root.setAttribute("data-start", start);
-      root.setAttribute("data-start", place.closest('[data-for="windows"]') ? "windows" : start);
+      if (place.closest("[data-for]")) root.setAttribute("data-start", place.closest('[data-for="windows"]') ? "windows" : start);
       var fold = place.closest("details");
       if (fold) { fold.open = true; place = fold; }
       place.scrollIntoView();
@@ -53,7 +53,7 @@
     one("#send-link").addEventListener("click", function (e) {
       if (!navigator.share) return;
       e.preventDefault();
-      navigator.share({ title: "Paramount computer check", text: "Open this on your computer", url: "https://hireparamount.github.io/check" }).catch(function () { /* closed it */ });
+      navigator.share({ title: "Paramount computer check", text: "Open this on your computer", url: "https://hireparamount.github.io/check" }).catch(function (x) { if (x.name !== "AbortError") location.href = one("#send-link").href; });
     });
     d.querySelectorAll("[data-copy]").forEach(function (b) {
       var says = (b.closest("p") || b).nextElementSibling;
