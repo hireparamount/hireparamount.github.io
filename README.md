@@ -43,12 +43,18 @@ Back: `git revert -m 1 <merge commit>` and push. Browsers keep a page for 10 min
    Texts that no package brings along are in `tools/notices/`: raise their version there too.
 4. Run the check, publish, then download the file from the live page and compare its SHA-256.
 
+## Usage data
+
+Five pages tell our own server which buttons are pressed and where people get stuck, never who it was (`privacyPolicy.html#usage`). It is the
+`pm.js` line in the head. The names are in `data-pm` (buttons) and `data-pm-step` (steps), and the server keeps only names on its own
+list: a new name needs a line there too. The pages work the same when that server is away.
+
 ## Traps
 
 - **Never move or rename a file.** Emails, the program itself and other websites link to the pages, to `app.exe`, `executables/`, `images/`,
   `favicon.*` and `twilio/`, and to the places `#privacy`, `#help` and `#usage`.
 - The words "Paramount Computer Diagnostics.exe" must stay on `computerDiagnostic.html`: the uptime check looks for them.
-- The pages forbid inline scripts and styles, and files from other sites (the `Content-Security-Policy` line). A new script goes into a file.
+- The pages forbid inline scripts and styles, and files from other sites except the usage script (the `Content-Security-Policy` line). A new script goes into a file.
 - The program's Help button opens `computerDiagnostic.html#help`. The titles there are the program's own messages: keep them the same.
 - The label "Recruiter code" is in emails to candidates. Don't rename it.
 - The status page can only see that another site answers, not what it answers: the browser does not allow more.

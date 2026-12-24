@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://errors.hireparamount.com; connect-src 'self' https://errors.hireparamount.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Downloads · Paramount</title>
   <meta name="description" content="Paramount's two programs for Windows.">
   <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/pm/paramount.css?v=1.1.0">
   <link rel="stylesheet" href="/app.css">
   <script src="/pm/paramount.js?v=1.1.0" defer></script>
+  <script src="https://errors.hireparamount.com/_pm/pm.js" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="downloads" data-step="opened" async></script>
 </head>
 <body class="pm-page">
   <a class="pm-skip" href="#main">Skip to content</a>
@@ -48,8 +49,8 @@
         <p class="pm-small pm-muted">Version 1.11 &middot; Last updated: December 23, 2026</p>
         <p>Send candidates to the <a href="/computerDiagnostic.html">Computer Diagnostic page</a>, not to the file: it explains the warnings and what to do on a Mac.</p>
         <div class="pm-card__footer">
-          <a class="pm-btn pm-btn--secondary" href="/executables/Paramount Computer Diagnostics.exe" download="Paramount Computer Diagnostics.exe" aria-describedby="diag">Download</a>
-          <button class="pm-btn pm-btn--ghost" type="button" data-pm-copy="https://hireparamount.github.io/computerDiagnostic.html" aria-describedby="diag">Copy the page link</button>
+          <a class="pm-btn pm-btn--secondary" href="/executables/Paramount Computer Diagnostics.exe" download="Paramount Computer Diagnostics.exe" data-pm="download_diagnostic" aria-describedby="diag">Download</a>
+          <button class="pm-btn pm-btn--ghost" type="button" data-pm-copy="https://hireparamount.github.io/computerDiagnostic.html" data-pm="copy_diagnostic" aria-describedby="diag">Copy the page link</button>
         </div>
       </article>
       <article class="pm-card">
@@ -57,8 +58,8 @@
         <p>Finds companies that are hiring. Search several job titles and places at once on Indeed, ZipRecruiter and Glassdoor, see results grouped by company, and save them to Excel.</p>
         <p class="pm-small pm-muted">Version 2.0 &middot; Last updated: October 30, 2026</p>
         <div class="pm-card__footer">
-          <a class="pm-btn pm-btn--secondary" href="/executables/Paramount Job Scraper.exe" download="Paramount Job Scraper.exe" aria-describedby="scraper">Download</a>
-          <button class="pm-btn pm-btn--ghost" type="button" data-pm-copy="https://hireparamount.github.io/executables/Paramount%20Job%20Scraper.exe" aria-describedby="scraper">Copy the file link</button>
+          <a class="pm-btn pm-btn--secondary" href="/executables/Paramount Job Scraper.exe" download="Paramount Job Scraper.exe" data-pm="download_job_scraper" aria-describedby="scraper">Download</a>
+          <button class="pm-btn pm-btn--ghost" type="button" data-pm-copy="https://hireparamount.github.io/executables/Paramount%20Job%20Scraper.exe" data-pm="copy_job_scraper" aria-describedby="scraper">Copy the file link</button>
         </div>
       </article>
     </div>
@@ -70,6 +71,7 @@
       <span>Paramount Staffing, LLC</span>
       <ul class="pm-footer__links">
         <li><a href="https://www.hireparamount.com/privacy-policy">Privacy policy</a></li>
+        <li><a href="/privacyPolicy.html#usage">Usage data</a></li>
         <li><a href="/THIRD-PARTY-NOTICES.txt">Open source notices</a></li>
         <li><a href="mailto:support@hireparamount.com">support@hireparamount.com</a></li>
       </ul>

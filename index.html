@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://errors.hireparamount.com; connect-src 'self' https://errors.hireparamount.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Tools · Paramount</title>
   <meta name="description" content="Checks for candidates and tools for the Paramount team.">
   <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/pm/paramount.css?v=1.1.0">
   <link rel="stylesheet" href="/app.css">
   <script src="/pm/paramount.js?v=1.1.0" defer></script>
+  <script src="https://errors.hireparamount.com/_pm/pm.js" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="overview" data-step="opened" async></script>
 </head>
 <body class="pm-page">
   <a class="pm-skip" href="#main">Skip to content</a>
@@ -44,9 +45,9 @@
       <h2 id="candidates">For candidates</h2>
       <div class="pm-grid">
         <article class="pm-card"><h3 class="pm-card__title">Check your computer</h3><p>See if your computer and internet are ready for your work-from-home job. About 2 minutes.</p>
-          <div class="pm-card__footer"><a class="pm-btn" href="/computerDiagnostic.html">Check my computer</a></div></article>
+          <div class="pm-card__footer"><a class="pm-btn" href="/computerDiagnostic.html" data-pm="go_check_your_computer">Check my computer</a></div></article>
         <article class="pm-card"><h3 class="pm-card__title">Privacy</h3><p>What our tools collect and how we use it.</p>
-          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="/privacyPolicy.html">Read about privacy</a></div></article>
+          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="/privacyPolicy.html" data-pm="go_privacy">Read about privacy</a></div></article>
       </div>
     </section>
 
@@ -54,13 +55,13 @@
       <h2 id="team">For the Paramount team</h2>
       <div class="pm-grid">
         <article class="pm-card"><h3 class="pm-card__title">Links for candidates</h3><p>Copy the link to a test, survey, interview or check.</p>
-          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="/assessmentPortal.html">Find a link</a></div></article>
+          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="/assessmentPortal.html" data-pm="go_links_for_candidates">Find a link</a></div></article>
         <article class="pm-card"><h3 class="pm-card__title">Team apps</h3><p>Web apps you sign in to, such as Contact Uploader and Attendance.</p>
-          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="/teamApps.html">Open team apps</a></div></article>
+          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="/teamApps.html" data-pm="go_team_apps">Open team apps</a></div></article>
         <article class="pm-card"><h3 class="pm-card__title">Downloads</h3><p>The two programs for Windows.</p>
-          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="/executableProjects.html">See downloads</a></div></article>
+          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="/executableProjects.html" data-pm="go_downloads">See downloads</a></div></article>
         <article class="pm-card"><h3 class="pm-card__title">Status</h3><p>See which tools answer right now.</p>
-          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="/health.html">Check status</a></div></article>
+          <div class="pm-card__footer"><a class="pm-btn pm-btn--secondary" href="/health.html" data-pm="go_status">Check status</a></div></article>
       </div>
     </section>
   </main>
@@ -70,6 +71,7 @@
       <span>Paramount Staffing, LLC</span>
       <ul class="pm-footer__links">
         <li><a href="https://www.hireparamount.com/privacy-policy">Privacy policy</a></li>
+        <li><a href="/privacyPolicy.html#usage">Usage data</a></li>
         <li><a href="mailto:support@hireparamount.com">support@hireparamount.com</a></li>
       </ul>
     </div>

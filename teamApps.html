@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://errors.hireparamount.com; connect-src 'self' https://errors.hireparamount.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Team apps · Paramount</title>
   <meta name="description" content="Web apps for the Paramount team.">
   <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/pm/paramount.css?v=1.1.0">
   <link rel="stylesheet" href="/app.css">
   <script src="/pm/paramount.js?v=1.1.0" defer></script>
+  <script src="https://errors.hireparamount.com/_pm/pm.js" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="apps" data-step="opened" async></script>
 </head>
 <body class="pm-page">
   <a class="pm-skip" href="#main">Skip to content</a>
@@ -46,36 +47,36 @@
       <li class="app-row">
         <div class="app-row__text"><h3 class="app-row__title" id="contact-uploader">Contact Uploader</h3><p>Adds client contacts from a CSV or Excel sheet to Bullhorn, with a review step and a mail-merge list.</p></div>
         <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://uploader.hireparamount.com/" aria-describedby="contact-uploader">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://uploader.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="contact-uploader">Open<span class="pm-sr-only"> in a new tab</span></a>
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://uploader.hireparamount.com/" data-pm="copy_contact-uploader" aria-describedby="contact-uploader">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://uploader.hireparamount.com/" target="_blank" rel="noopener" data-pm="open_contact-uploader" aria-describedby="contact-uploader">Open<span class="pm-sr-only"> in a new tab</span></a>
         </div>
       </li>
       <li class="app-row">
         <div class="app-row__text"><h3 class="app-row__title" id="attendance">Attendance</h3><p>Who joined your Teams meetings, when, and for how long. Compares sign-ups with who showed up.</p></div>
         <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://attendance.hireparamount.com/" aria-describedby="attendance">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://attendance.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="attendance">Open<span class="pm-sr-only"> in a new tab</span></a>
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://attendance.hireparamount.com/" data-pm="copy_attendance" aria-describedby="attendance">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://attendance.hireparamount.com/" target="_blank" rel="noopener" data-pm="open_attendance" aria-describedby="attendance">Open<span class="pm-sr-only"> in a new tab</span></a>
         </div>
       </li>
       <li class="app-row">
         <div class="app-row__text"><h3 class="app-row__title" id="resume-formatter">Resume Formatter</h3><p>Puts a candidate's resume into the Paramount template.</p></div>
         <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://paramount-resume-formatter-app.azurewebsites.net/" aria-describedby="resume-formatter">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://paramount-resume-formatter-app.azurewebsites.net/" target="_blank" rel="noopener" aria-describedby="resume-formatter">Open<span class="pm-sr-only"> in a new tab</span></a>
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://paramount-resume-formatter-app.azurewebsites.net/" data-pm="copy_resume-formatter" aria-describedby="resume-formatter">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://paramount-resume-formatter-app.azurewebsites.net/" target="_blank" rel="noopener" data-pm="open_resume-formatter" aria-describedby="resume-formatter">Open<span class="pm-sr-only"> in a new tab</span></a>
         </div>
       </li>
       <li class="app-row">
         <div class="app-row__text"><h3 class="app-row__title" id="job-open-report">Job Open Report</h3><p>Open job orders from Bullhorn.</p></div>
         <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://paramount-bullhorn-reporter-app.azurewebsites.net/" aria-describedby="job-open-report">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://paramount-bullhorn-reporter-app.azurewebsites.net/" target="_blank" rel="noopener" aria-describedby="job-open-report">Open<span class="pm-sr-only"> in a new tab</span></a>
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://paramount-bullhorn-reporter-app.azurewebsites.net/" data-pm="copy_job-open-report" aria-describedby="job-open-report">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://paramount-bullhorn-reporter-app.azurewebsites.net/" target="_blank" rel="noopener" data-pm="open_job-open-report" aria-describedby="job-open-report">Open<span class="pm-sr-only"> in a new tab</span></a>
         </div>
       </li>
       <li class="app-row">
         <div class="app-row__text"><h3 class="app-row__title" id="pin-badges">PIN badges</h3><p>Conference badges with a contact profile.</p></div>
         <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://pin.hireparamount.com/" aria-describedby="pin-badges">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://pin.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="pin-badges">Open<span class="pm-sr-only"> in a new tab</span></a>
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://pin.hireparamount.com/" data-pm="copy_pin-badges" aria-describedby="pin-badges">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://pin.hireparamount.com/" target="_blank" rel="noopener" data-pm="open_pin-badges" aria-describedby="pin-badges">Open<span class="pm-sr-only"> in a new tab</span></a>
         </div>
       </li>
       </ul>
@@ -87,6 +88,7 @@
       <span>Paramount Staffing, LLC</span>
       <ul class="pm-footer__links">
         <li><a href="https://www.hireparamount.com/privacy-policy">Privacy policy</a></li>
+        <li><a href="/privacyPolicy.html#usage">Usage data</a></li>
         <li><a href="mailto:support@hireparamount.com">support@hireparamount.com</a></li>
       </ul>
     </div>
