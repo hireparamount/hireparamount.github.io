@@ -4,7 +4,7 @@
   var d = document, field = d.getElementById("find-text"), found = d.getElementById("found"), none = d.getElementById("none");
   var rows = Array.prototype.slice.call(d.querySelectorAll(".app-row, .app-item"));
   var groups = Array.prototype.slice.call(d.querySelectorAll("main section"));
-  var SMALL = " a an and the i is it my me to for of in on do does how where what can link ";
+  var SMALL = " a an and the i is it my me to for of in on do does how where what can link send ";
   /* Lower case, no accents, no plural: "resumés" finds "resume". */
   function plain(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
   function stem(w) { return w.length > 3 ? w.replace(/s$/, "") : w; }

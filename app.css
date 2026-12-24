@@ -71,3 +71,5 @@ a.app-go:hover { background: var(--pm-surface-sunken); }
 
 /* Status page: the other companies. */
 .app-others { display: flex; flex-wrap: wrap; gap: var(--pm-space-2); list-style: none; margin: 0; padding: 0; }
+#summary { min-height: 1.5em; }
+@media (max-width: 40rem) { #summary { flex: 1 0 100%; min-height: 3em; } } /* the buttons below must not jump */

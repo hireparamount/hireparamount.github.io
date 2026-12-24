@@ -41,7 +41,7 @@
     summary.textContent = "Checking " + rows.length + " tools...";
     var good = await Promise.all(rows.map(check));
     var bad = rows.filter(function (row, i) { return !good[i]; }).map(function (row) { return row.querySelector("h3").textContent; });
-    summary.textContent = !bad.length ? "All " + rows.length + " of our tools answer." : bad.length === rows.length ? "Nothing answers. Is your own internet on?" : "No answer from: " + bad.join(", ") + ". The others answer.";
+    summary.textContent = !bad.length ? "All " + rows.length + " tools in this list answer." : bad.length === rows.length ? "Nothing answers. Is your own internet on?" : "No answer from: " + bad.join(", ") + ". The others answer.";
     window.pm.busy(button, false);
   }
 

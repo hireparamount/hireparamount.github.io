@@ -29,10 +29,11 @@
     var app = /Edg/.test(ua) ? "Edge" : /Firefox/.test(ua) ? "Firefox" : /Chrome|CriOS/.test(ua) ? "Chrome" : /Safari/.test(ua) ? "Safari" : "";
     return what + (app ? ", " + app : "");
   }
-  /* Another topic: the old message is not true any more. */
-  d.querySelectorAll("#topics summary").forEach(function (s) { s.addEventListener("click", function () { box.replaceChildren(); }); });
+  /* Another topic: the old message is not true any more. A topic that was read and closed again still counts. */
+  var last = null;
+  d.querySelectorAll("#topics summary").forEach(function (s) { s.addEventListener("click", function () { last = s.querySelector("h2"); box.replaceChildren(); }); });
   button.addEventListener("click", function () {
-    var open = d.querySelector("#topics details[open] h2"), topic = open ? open.textContent : "Something else";
+    var open = d.querySelector("#topics details[open] h2") || last, topic = open ? open.textContent : "Something else";
     var when = new Date().toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
     var text = "Hi, I am stuck and need your help.\nWhat happened: " + (topic === "Something else" ? "" : topic) + (/find my link/.test(topic) ? ". Please send it to me again." : "") + "\nWhich step or test: \nWhen: " + when + "\nI am writing from: " + device() + (/another email/.test(topic) ? "\nI used this email: \nI applied with this email: " : "\nMy email: ") + "\nMy name: ";
     var says = d.createElement("p"), shown = d.createElement("p");
