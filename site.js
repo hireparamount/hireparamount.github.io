@@ -1,4 +1,4 @@
-/* Computer Diagnostic page: shows the right advice when the visitor is not on Windows. Sends and stores nothing. */
+/* Computer Diagnostic page: shows the right advice when the visitor is not on Windows.. */
 (function () {
   "use strict";
   var ua = navigator.userAgent || "", hints = navigator.userAgentData || {};
