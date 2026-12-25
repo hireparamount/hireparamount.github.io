@@ -15,7 +15,7 @@
   function starts(w, word) { return word.indexOf(w) === 0; }
   /* One letter wrong, missing, too many, or two letters swapped. */
   function typo(w, word) {
-    if (w.length < 4 || word.length < 4) return false;
+    if (w.length < 4 || word.length < 4 || (w[0] !== word[0] && w[0] !== word[1])) return false; /* "scan" is not "candidate" */
     var i = 0; while (i < w.length && w[i] === word[i]) i++;
     var a = w.slice(i), b = word.slice(i);
     return starts(a.slice(1), b.slice(1)) || starts(a, b.slice(1)) || starts(a.slice(1), b) || (a[0] === b[1] && a[1] === b[0] && starts(a.slice(2), b.slice(2)));

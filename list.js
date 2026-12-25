@@ -46,10 +46,10 @@
     team: function (a) { return item(a, a.link, a["for"] === "programs" ? "go_downloads" : a.pm); },
     /* Apps page, only for the search box: leads to the row on the links page. */
     find: function (a) { return item(a, "/assessmentPortal.html#" + a.id, "go_links_for_candidates"); },
-    /* Status page: health.js asks the address and fills the badge. */
+    /* Status page: health.js asks the address and fills the badge. A tool that needs an explanation (how) leads to its row on Links. */
     status: function (a) {
       var title = make("h3", { "class": "app-row__title" });
-      if (a.link) title.append(name(a, make("a", { href: a.link, target: "_blank", rel: "noopener", "aria-describedby": "new-tab" }))); else name(a, title);
+      if (a.link) title.append(name(a, make("a", { href: a.how ? "/assessmentPortal.html#" + a.id : a.link, target: "_blank", rel: "noopener", "aria-describedby": "new-tab" }))); else name(a, title);
       var text = make("div", { "class": "app-row__text" }, title, make("p", {}, a.what));
       if (a.file) text.append(version(a));
       if (a.old) text.append(make("p", {}, "If it does not open: ", make("a", { href: a.old, target: "_blank", rel: "noopener", "aria-describedby": "new-tab" }, "the old address"), "."));
