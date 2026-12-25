@@ -3,14 +3,14 @@
   "use strict";
   var d = document, field = d.getElementById("find-text"), found = d.getElementById("found"), none = d.getElementById("none");
   var rows = Array.prototype.slice.call(d.querySelectorAll(".app-row, .app-item"));
-  var groups = Array.prototype.slice.call(d.querySelectorAll("main section"));
+  var groups = Array.prototype.slice.call(d.querySelectorAll("main section")).filter(function (g) { return g.querySelector(".app-row, .app-item"); });
   var SMALL = " a an and the i is it my me to for of in on do does how where what can link send ";
   /* Lower case, no accents, no plural: "resumés" finds "resume". */
   function plain(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
   function stem(w) { return w.length > 3 ? w.replace(/s$/, "") : w; }
   var texts = rows.map(function (r) {
     var name = r.querySelector("h3, strong"), text = r.querySelector("p, .app-go > span:last-child");
-    return plain(name.textContent + " " + (text ? text.textContent : "") + " " + (r.getAttribute("data-words") || "") + " " + r.closest("section").querySelector("h2").textContent).split(" ");
+    return plain(name.textContent + " " + (text ? text.textContent : "") + " " + (r.getAttribute("data-words") || "") + " " + r.closest("section").querySelector("h2").textContent).split(" ").filter(function (w) { return w !== "called"; }); /* or "calls" finds "also called" */
   });
   function starts(w, word) { return word.indexOf(w) === 0; }
   /* One letter wrong, missing, too many, or two letters swapped. */

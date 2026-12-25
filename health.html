@@ -11,7 +11,9 @@
   <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
   <link rel="stylesheet" href="/pm/paramount.css?v=1.2.4">
   <link rel="stylesheet" href="/app.css?v=5">
+  <script src="/apps.js"></script>
   <script src="/pm/paramount.js?v=1.2.4" defer></script>
+  <script src="/find.js" defer></script>
   <script src="/health.js" defer></script>
 </head>
 <body class="pm-page">
@@ -39,7 +41,7 @@
   <main id="main" class="pm-container pm-section pm-stack pm-stack--lg">
     <div class="pm-stack pm-stack--sm">
       <h1>Is it down, or is it me?</h1>
-      <p class="pm-lead">This page asks the tools in this list for an answer. It cannot see if a tool works well: open it to be sure.</p>
+      <p class="pm-lead">Our tools, and which of them answer right now. This page cannot see if a tool works well: open it to be sure.</p>
     </div>
 
     <div class="pm-cluster">
@@ -61,99 +63,29 @@
       <p>The company says it is down? Then wait. All fine there, but not for you? Load the page again, then sign out and in. Still stuck? Write to IT in Teams.</p>
     </section>
 
+    <div class="pm-field app-find" id="find">
+      <label class="pm-label" for="find-text">Find a tool</label>
+      <input class="pm-input" id="find-text" type="search" autocomplete="off" enterkeyhint="search" aria-describedby="found">
+      <p class="pm-muted" id="found" role="status"></p>
+      <p id="none" hidden>Bullhorn, phones, texting, Calendly, Outlook and Teams have their own buttons above.</p>
+    </div>
+
     <p id="new-tab" hidden>Opens in a new tab</p>
     <div class="pm-stack" id="services">
       <section class="pm-card" aria-labelledby="s-for-candidates">
         <h2 class="pm-card__title" id="s-for-candidates">For candidates</h2>
-        <ul class="app-rows">
-        <li class="app-row app-row--short" data-check="/executables/Paramount Computer Diagnostics.exe" data-method="HEAD">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="/computerDiagnostic.html" target="_blank" rel="noopener" aria-describedby="new-tab">Computer check app</a></h3><p>The Windows program on our page.</p></div>
-          <span class="pm-badge" data-state>Not checked</span>
-        </li>
-        <li class="app-row app-row--short" data-check="https://readiness.hireparamount.com/health">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="https://readiness.hireparamount.com/check" target="_blank" rel="noopener" aria-describedby="new-tab">Computer check in the browser</a></h3><p>For a Mac or Chromebook.</p></div>
-          <span class="pm-badge" data-state>Not checked</span>
-        </li>
-        <li class="app-row app-row--short" data-check="https://speedtest.hireparamount.com/health">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="https://speedtest.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="new-tab">Speed test</a></h3></div>
-          <span class="pm-badge" data-state>Not checked</span>
-        </li>
-        <li class="app-row app-row--short" data-check="https://assessment.hireparamount.com/typingAssessment/health">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="https://assessment.hireparamount.com/typingAssessment/" target="_blank" rel="noopener" aria-describedby="new-tab">Typing test</a></h3></div>
-          <span class="pm-badge" data-state>Not checked</span>
-        </li>
-        <li class="app-row app-row--short" data-check="https://assessment.hireparamount.com/computerAssessment/health">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="https://assessment.hireparamount.com/computerAssessment/" target="_blank" rel="noopener" aria-describedby="new-tab">Computer skills test</a></h3></div>
-          <span class="pm-badge" data-state>Not checked</span>
-        </li>
-        <li class="app-row app-row--short" data-check="https://assessment.hireparamount.com/comprehensionAssessment/health">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="https://assessment.hireparamount.com/comprehensionAssessment/" target="_blank" rel="noopener" aria-describedby="new-tab">Insurance quiz</a></h3><p>Also called comprehension.</p></div>
-          <span class="pm-badge" data-state>Not checked</span>
-        </li>
-        <li class="app-row app-row--short" data-check="https://assessment.hireparamount.com/salesAssessment/health">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="https://assessment.hireparamount.com/salesAssessment/" target="_blank" rel="noopener" aria-describedby="new-tab">Sales quiz</a></h3></div>
-          <span class="pm-badge" data-state>Not checked</span>
-        </li>
-        <li class="app-row app-row--short" data-check="https://videointerview.hireparamount.com/health">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="https://videointerview.hireparamount.com/reviewer_login" target="_blank" rel="noopener" aria-describedby="new-tab">Video interview</a></h3></div>
-          <span class="pm-badge" data-state>Not checked</span>
-        </li>
-        <li class="app-row app-row--short" data-check="https://survey.hireparamount.com/health">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="https://survey.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="new-tab">Candidate profile</a></h3><p>Also called the survey.</p></div>
-          <span class="pm-badge" data-state>Not checked</span>
-        </li>
-        <li class="app-row app-row--short" data-check="https://apply.hireparamount.com/api/health">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="https://apply.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="new-tab">Licensed agent questions</a></h3><p>Also called AEP.</p></div>
-          <span class="pm-badge" data-state>Not checked</span>
-        </li>
-        <li class="app-row app-row--short" data-check="https://solix.hireparamount.com/health">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="https://solix.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="new-tab">Solix hub</a></h3><p>Several steps with one link.</p></div>
-          <span class="pm-badge" data-state>Not checked</span>
-        </li>
-        <li class="app-row app-row--short" data-check="https://assessment.hireparamount.com/hub_licenseAssessment/health">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="https://assessment.hireparamount.com/hub_licenseAssessment/" target="_blank" rel="noopener" aria-describedby="new-tab">License hub</a></h3><p>Several steps with one link.</p></div>
-          <span class="pm-badge" data-state>Not checked</span>
-        </li>
-        <li class="app-row app-row--short" data-check="https://taxjobs.hireparamount.com/health">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="https://taxjobs.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="new-tab">taxjobs<wbr>.hireparamount.com</a></h3><p>Several steps with one link.</p></div>
-          <span class="pm-badge" data-state>Not checked</span>
-        </li>
-        </ul>
+        <div data-list="status" data-group="candidates"><noscript><ul><li><a href="https://hireparamount.github.io/computerDiagnostic.html">Computer check</a>: Is the computer good enough? Shows the right way for Windows, Mac and Chromebook. About 2 minutes.</li><li><a href="https://readiness.hireparamount.com/check">Computer check in the browser</a>: Only for a Mac or Chromebook. It sees less than the Windows app.</li><li><a href="https://speedtest.hireparamount.com/">Speed test</a>: Measures the internet at home. About 1 minute.</li><li><a href="https://assessment.hireparamount.com/typingAssessment/">Typing test</a>: Words per minute and mistakes.</li><li><a href="https://assessment.hireparamount.com/computerAssessment/">Computer skills test</a>: 25 questions about using a computer.</li><li><a href="https://assessment.hireparamount.com/comprehensionAssessment/">Insurance quiz</a>: Health insurance words. Also called comprehension.</li><li><a href="https://assessment.hireparamount.com/salesAssessment/">Sales quiz</a>: Questions about sales and customer service.</li><li><a href="https://videointerview.hireparamount.com/reviewer_login">Video interview</a>: Each interview has its own link.</li><li><a href="https://solix.hireparamount.com/">Solix hub</a>: Profile, two tests, speed test and video interview with one link.</li><li><a href="https://assessment.hireparamount.com/hub_licenseAssessment/">License hub</a>: Computer skills test, speed test and insurance quiz with one link.</li><li><a href="https://survey.hireparamount.com/">Candidate profile</a>: What work they want and when. Also called the survey.</li><li><a href="https://apply.hireparamount.com/">Licensed agent questions</a>: First questions, licenses and booking a call. Also called AEP.</li><li><a href="https://taxjobs.hireparamount.com/">taxjobs.hireparamount.com</a>: Several steps with one link.</li></ul></noscript></div>
       </section>
       <section class="pm-card" aria-labelledby="s-for-our-team">
         <h2 class="pm-card__title" id="s-for-our-team">For our team</h2>
-        <ul class="app-rows">
-        <li class="app-row app-row--short" data-check="https://readiness.hireparamount.com/health">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="https://readiness.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="new-tab">Computer check results</a></h3><p>The readiness portal.</p></div>
-          <span class="pm-badge" data-state>Not checked</span>
-        </li>
-        <li class="app-row app-row--short" data-check="https://resume.hireparamount.com/health">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="https://resume.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="new-tab">Resume Formatter</a></h3><p>If it does not open: <a href="https://paramount-resume-formatter-app.azurewebsites.net/" target="_blank" rel="noopener" aria-describedby="new-tab">the old address</a>.</p></div>
-          <span class="pm-badge" data-state>Not checked</span>
-        </li>
-        <li class="app-row app-row--short" data-check="https://paramount-bullhorn-reporter-app.azurewebsites.net/health">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="https://paramount-bullhorn-reporter-app.azurewebsites.net/" target="_blank" rel="noopener" aria-describedby="new-tab">Open jobs report</a></h3></div>
-          <span class="pm-badge" data-state>Not checked</span>
-        </li>
-        <li class="app-row app-row--short" data-check="https://uploader.hireparamount.com/favicon.ico">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="https://uploader.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="new-tab">Contact Uploader</a></h3></div>
-          <span class="pm-badge" data-state>Not checked</span>
-        </li>
-        <li class="app-row app-row--short" data-check="https://attendance.hireparamount.com/api/health">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="https://attendance.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="new-tab">Attendance</a></h3></div>
-          <span class="pm-badge" data-state>Not checked</span>
-        </li>
-        <li class="app-row app-row--short" data-check="https://pin.hireparamount.com/api/health">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="https://pin.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="new-tab">PIN badges</a></h3></div>
-          <span class="pm-badge" data-state>Not checked</span>
-        </li>
-        <li class="app-row app-row--short" data-check="https://api.hireparamount.com/health">
-          <div class="app-row__text"><h3 class="app-row__title">Results service</h3><p>Saves the test results. All tests need it.</p></div>
-          <span class="pm-badge" data-state>Not checked</span>
-        </li>
-        </ul>
+        <div data-list="status" data-group="team"><noscript><ul><li><a href="https://readiness.hireparamount.com/">Computer check results</a>: Who did it, and who is ready. Search by name, email or phone.</li><li><a href="https://resume.hireparamount.com/">Resume Formatter</a>: Puts a resume into our layout. It is also a tab on the candidate in Bullhorn.</li><li>ID to PDF: Puts both sides of an ID on one page. In Bullhorn, open the candidate and press the tab ID to PDF.</li><li><a href="https://paramount-bullhorn-reporter-app.azurewebsites.net/">Open jobs report</a>: Excel file: how many people each client needs, by week.</li><li><a href="https://uploader.hireparamount.com/">Contact Uploader</a>: Puts client contacts from a list into Bullhorn.</li><li><a href="https://pin.hireparamount.com/">PIN badges</a>: Badges for a conference.</li><li><a href="https://attendance.hireparamount.com/">Attendance</a>: Who joined a Teams meeting, and for how long.</li><li><a href="https://calls.hireparamount.com/">Calls made</a>: How many calls each recruiter made, and which of them are in Bullhorn. Only a few people can open it: ask IT.</li><li>Results service: Saves the test results. All tests need it.</li></ul></noscript></div>
+      </section>
+      <section class="pm-card" aria-labelledby="s-programs">
+        <h2 class="pm-card__title" id="s-programs">Programs for Windows</h2>
+        <div data-list="status" data-group="programs"><noscript><ul><li><a href="/executableProjects.html#diag">Computer check app</a>: The file is called Paramount Computer Diagnostics.</li><li><a href="/executableProjects.html#scraper">Job Scraper</a>: Finds companies that are hiring. A program for Windows.</li></ul></noscript></div>
       </section>
     </div>
+    <script src="/list.js"></script>
   </main>
 
   <footer class="pm-footer">
