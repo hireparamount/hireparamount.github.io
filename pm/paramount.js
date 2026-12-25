@@ -1,18 +1,18 @@
-/* Paramount design system v1.2.4 (2026-12-24)
+/* Paramount design system v1.2.5 (2026-12-25)
  * Optional helpers for paramount.css. A copy: do not edit it in an app.
  *   <script src="paramount.js" defer></script>     no inline script needed, sends nothing
  * In the HTML:  form[data-pm-form]  form[data-pm-steps]  form[data-pm-keep=KEY]  [data-pm-forget=KEY]  input[data-pm-email]
  *               form[data-pm-sent=URL]  fieldset[data-pm-any=TEXT]  [data-pm-kept=KEY]  button[data-pm-sure=TEXT]  a[data-pm-go]
  *               a[data-pm-help]  [data-pm-page=NAME]  .pm-consent  a[data-pm-share=URL]  [data-pm-ask]  [data-pm-open=ID]  [data-pm-close]  [data-pm-copy=TEXT]
  *               [data-pm-drop]  html[data-pm-frame]
- * From a script: pm.toast  pm.notice  pm.errors  pm.clearErrors  pm.busy  pm.timer  pm.online  pm.go  pm.forget  pm.scan
+ * From a script: pm.toast  pm.notice  pm.errors  pm.clearErrors  pm.busy  pm.timer  pm.online  pm.go  pm.forget  pm.scan  pm.moved
  * Stores nothing, except what was typed into a form[data-pm-keep]: on this device only, for one day, or until data-pm-forget.
  * data-pm-forget leaves one mark "sent" in this tab, for the back button.
  */
 (function () {
   "use strict";
   var d = document, pm = (window.pm = window.pm || {});
-  pm.version = "1.2.4";
+  pm.version = "1.2.5";
 
   function make(tag, cls, text) {
     var e = d.createElement(tag);
@@ -34,7 +34,9 @@
   /* ---- Busy button: pm.busy(button, true) blocks a second click and shows a spinner. ---- */
   pm.busy = function (btn, on) {
     if (!btn) return;
-    if (on) btn.setAttribute("aria-busy", "true"); else btn.removeAttribute("aria-busy");
+    var was = btn.getAttribute("aria-busy") === "true";
+    if (on) { btn.setAttribute("aria-busy", "true"); if (!was) btn.pmBusy = Date.now(); }
+    else { btn.removeAttribute("aria-busy"); if (was) pm.moved = Date.now(); }
   };
 
   /* ---- Notice above the main button: pm.notice(form, {title, text, code, kind, id}), pm.notice(form) takes it away. ---- */
@@ -52,7 +54,7 @@
     }
     var at = where.querySelector(".pm-actions");
     if (at) at.before(box); else where.appendChild(box);
-    box.scrollIntoView({ block: "center" });
+    box.scrollIntoView({ block: "center" }); pm.moved = Date.now();
     return box;
   };
 
@@ -70,7 +72,15 @@
     a.href = "mailto:" + DESK + "?subject=" + encodeURIComponent("[" + app + "] Problem" + (code ? ", code " + code : "")) + "&body=" + encodeURIComponent(lines.join("\r\n"));
     if (!a.hasAttribute("data-pm")) a.setAttribute("data-pm", "help_mail");
   }
-  d.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[data-pm-help]"); if (a) desk(a); }, true);
+  /* Not opened by a second press of the button after the page moved: quiet for mouse and finger while a button is busy (20 s at most) and 1 s after pm.moved, which an app may set too. */
+  function quiet() {
+    var t = Date.now();
+    return t - (pm.moved || 0) < 1000 || all('[aria-busy="true"]').some(function (b) { return t - (b.pmBusy || 0) < 20000; });
+  }
+  window.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-pm-help]"), hand = e.detail && (e.clientX || e.clientY);   /* keyboard in Firefox: detail 1 at 0, 0 */
+    if (a && hand && quiet()) { e.preventDefault(); e.stopImmediatePropagation(); } else if (a) desk(a);
+  }, true);
 
   /* ---- .pm-consent in .pm-actions: the sentence above the button that says what a press means. Read out with the button; in steps only on the page that sends. ---- */
   function consent(root, off) {

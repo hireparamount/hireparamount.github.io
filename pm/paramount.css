@@ -1,4 +1,4 @@
-/* Paramount design system v1.2.4 (2026-12-24)
+/* Paramount design system v1.2.5 (2026-12-25)
  * A copy: do not edit it in an app. The design system compares every copy (tools/check_copies.py).
  * One file: tokens, then components. Element defaults have zero specificity (:where), so an app's own CSS wins.
  * Classes are pm-<part>, pm-<part>--<kind>, pm-<part>__<piece>. States are ARIA attributes or is-*.
