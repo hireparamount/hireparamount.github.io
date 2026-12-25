@@ -9,29 +9,29 @@
   <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/pm/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
-  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.3">
-  <link rel="stylesheet" href="/app.css?v=4">
-  <script src="/pm/paramount.js?v=1.2.3" defer></script>
+  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.4">
+  <link rel="stylesheet" href="/app.css?v=5">
+  <script src="/pm/paramount.js?v=1.2.4" defer></script>
   <script src="/find.js" defer></script>
-  <script src="/usage.js?v=1.0.1" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="apps" async></script>
+  <script src="/usage.js?v=1.1.0" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="apps" async></script>
 </head>
 <body class="pm-page">
-  <a class="pm-skip" href="#main">Skip to content</a>
+  <a class="pm-skip" data-pm="skip" href="#main">Skip to content</a>
 
   <header class="pm-nav">
     <div class="pm-container pm-nav__inner">
-      <a class="pm-nav__brand" href="/">
+      <a class="pm-nav__brand" data-pm="logo" href="/">
         <img src="/pm/logo-navy.svg" alt="Paramount" width="88" height="56">
         <span class="pm-nav__app">Tools</span>
       </a>
       <nav aria-label="Main">
         <ul class="pm-nav__links">
-          <li><a href="/">Overview</a></li>
-          <li><a href="/assessmentPortal.html">Links</a></li>
-          <li><a href="/messages.html">Messages</a></li>
-          <li><a href="/teamApps.html" aria-current="page">Apps</a></li>
-          <li><a href="/executableProjects.html">Downloads</a></li>
-          <li><a href="/health.html">Status</a></li>
+          <li><a data-pm="menu_overview" href="/">Overview</a></li>
+          <li><a data-pm="menu_links" href="/assessmentPortal.html">Links</a></li>
+          <li><a data-pm="menu_messages" href="/messages.html">Messages</a></li>
+          <li><a data-pm="menu_apps" href="/teamApps.html" aria-current="page">Apps</a></li>
+          <li><a data-pm="menu_downloads" href="/executableProjects.html">Downloads</a></li>
+          <li><a data-pm="menu_status" href="/health.html">Status</a></li>
         </ul>
       </nav>
     </div>
@@ -72,7 +72,7 @@
         <li class="app-item" data-words="test assessment"><a class="app-go" href="/assessmentPortal.html#sales-quiz" data-pm="go_links_for_candidates"><strong>Sales quiz</strong><span>Questions about sales and customer service.</span></a></li>
         <li class="app-item" data-words="recording"><a class="app-go" href="/assessmentPortal.html#video-interview" data-pm="go_links_for_candidates"><strong>Video interview</strong><span>How to get the link for one candidate.</span></a></li>
         <li class="app-item" data-words="bundle"><a class="app-go" href="/assessmentPortal.html#solix-hub" data-pm="go_links_for_candidates"><strong>Solix hub</strong><span>Several steps with one link.</span></a></li>
-        <li class="app-item" data-words="bundle licensed insurance"><a class="app-go" href="/assessmentPortal.html#license-agent-hub" data-pm="go_links_for_candidates"><strong>License agent hub</strong><span>Several steps with one link.</span></a></li>
+        <li class="app-item" data-words="bundle licensed insurance"><a class="app-go" href="/assessmentPortal.html#license-agent-hub" data-pm="go_links_for_candidates"><strong>License hub</strong><span>Several steps with one link.</span></a></li>
         <li class="app-item" data-words="questions availability"><a class="app-go" href="/assessmentPortal.html#candidate-profile" data-pm="go_links_for_candidates"><strong>Candidate profile</strong><span>Also called the survey.</span></a></li>
         <li class="app-item" data-words="survey apply insurance"><a class="app-go" href="/assessmentPortal.html#licensed-agent-questions" data-pm="go_links_for_candidates"><strong>Licensed agent questions</strong><span>Also called AEP.</span></a></li>
       </ul>
@@ -100,9 +100,9 @@
     <div class="pm-container pm-footer__inner">
       <span>Paramount Staffing, LLC</span>
       <ul class="pm-footer__links">
-        <li><a href="https://www.hireparamount.com/privacy-policy">Privacy policy</a></li>
-        <li><a href="/privacyPolicy.html#usage">Usage data</a></li>
-        <li><a href="mailto:support@hireparamount.com">support@hireparamount.com</a></li>
+        <li><a data-pm="privacy" href="https://www.hireparamount.com/privacy-policy">Privacy policy</a></li>
+        <li><a data-pm="usage_data" href="/privacyPolicy.html#usage">Usage data</a></li>
+        <li><a data-pm="mail_support" href="mailto:support@hireparamount.com">support@hireparamount.com</a></li>
       </ul>
     </div>
   </footer>

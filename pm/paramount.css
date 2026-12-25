@@ -1,5 +1,5 @@
-/* Paramount design system v1.2.3 (2026-12-24)
- * A copy from repos/apps/paramount-design-system/pm. Do not edit it in an app: tools/check_copies.py compares it.
+/* Paramount design system v1.2.4 (2026-12-24)
+ * A copy: do not edit it in an app. The design system compares every copy (tools/check_copies.py).
  * One file: tokens, then components. Element defaults have zero specificity (:where), so an app's own CSS wins.
  * Classes are pm-<part>, pm-<part>--<kind>, pm-<part>__<piece>. States are ARIA attributes or is-*.
  * Apps use role tokens (--pm-text-muted), never the raw colour steps (--pm-grey-600).
@@ -433,7 +433,7 @@
 }
 :where(:focus:not(:focus-visible)) { outline: none; }
 /* The script puts the reading place on the new heading. It is no button, so it gets no frame. */
-[data-pm-step][tabindex="-1"], [data-pm-step] :is(h1, h2, legend, label)[tabindex="-1"] { outline: none; }
+[data-pm-step][tabindex="-1"], :is(h1, h2, h3, legend, label, main)[tabindex="-1"] { outline: none; }
 .pm-skip {
   position: absolute; left: var(--pm-space-4); top: -100px; z-index: var(--pm-z-toast);
   background: var(--pm-surface); color: var(--pm-link); padding: var(--pm-space-2) var(--pm-space-4);
@@ -723,11 +723,19 @@ a.pm-card:hover { border-color: var(--pm-primary); box-shadow: var(--pm-shadow-s
   .pm-nav__inner > nav { flex: 1 0 100%; min-width: 0; order: 1; }
   .pm-nav__links { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; margin-inline: calc(-1 * var(--pm-space-2)); padding: 4px 0; }
   .pm-nav__links a { padding-inline: var(--pm-space-2); }
+  /* More links at a side (the script sets these): the row fades there, and an arrow stands in the gap. */
+  .pm-nav__inner > nav:has(> .is-more-before, > .is-more-after) { position: relative; }
+  .pm-nav__links.is-more-before { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 4rem), transparent calc(100% - 1rem)); mask-image: linear-gradient(to left, #000 calc(100% - 4rem), transparent calc(100% - 1rem)); }
+  .pm-nav__links.is-more-after { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 4rem), transparent calc(100% - 1rem)); mask-image: linear-gradient(to right, #000 calc(100% - 4rem), transparent calc(100% - 1rem)); }
+  .pm-nav__links.is-more-before.is-more-after { -webkit-mask-image: linear-gradient(to right, transparent 1rem, #000 4rem calc(100% - 4rem), transparent calc(100% - 1rem)); mask-image: linear-gradient(to right, transparent 1rem, #000 4rem calc(100% - 4rem), transparent calc(100% - 1rem)); }
+  nav:has(> .is-more-before)::before, nav:has(> .is-more-after)::after { content: ""; position: absolute; top: calc(50% - 0.3rem); width: 0.6rem; height: 0.6rem; border: solid currentColor; border-width: 2px 2px 0 0; pointer-events: none; }
+  nav:has(> .is-more-before)::before { left: 0.1rem; transform: rotate(-135deg); }
+  nav:has(> .is-more-after)::after { right: 0.1rem; transform: rotate(45deg); }
 }
 
 /* ============ 16. Footer ============ */
 .pm-footer { margin-top: var(--pm-space-8); padding-block: var(--pm-space-6) calc(var(--pm-space-6) + env(safe-area-inset-bottom, 0px)); background: var(--pm-surface); border-top: var(--pm-border-width) solid var(--pm-border); color: var(--pm-text-muted); font-size: var(--pm-text-sm); }
-.pm-footer__inner { display: flex; flex-wrap: wrap; gap: var(--pm-space-4) var(--pm-space-6); justify-content: space-between; align-items: flex-start; }
+.pm-footer__inner { display: flex; flex-wrap: wrap; gap: var(--pm-space-4) var(--pm-space-6); justify-content: space-between; align-items: flex-start; overflow-wrap: anywhere; }   /* the mail address at 200 % text on a phone */
 .pm-footer a { color: var(--pm-text-muted); display: inline-block; min-height: 1.5rem; }
 .pm-footer a:hover { color: var(--pm-link); }
 .pm-footer__links { display: flex; flex-wrap: wrap; gap: var(--pm-space-2) var(--pm-space-4); list-style: none; margin: 0; padding: 0; }
@@ -934,6 +942,9 @@ th[aria-sort="descending"] .pm-sort::after { content: "\2193"; }
 .pm-where { display: flex; flex-direction: column; gap: var(--pm-space-2); color: var(--pm-text-muted); }
 .pm-block { display: flex; flex-direction: column; gap: var(--pm-space-2); }
 .pm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pm-space-3); padding-top: var(--pm-space-2); }
+/* What a press means, right above the button: <p class="pm-consent">By pressing <b>Send</b>, you agree to our <a>Terms</a>.</p> as the first child. 20 words at most, no tick. */
+.pm-actions > .pm-consent { flex: 1 0 100%; order: -1; margin: 0; font-size: var(--pm-text-base); line-height: var(--pm-leading-snug); color: var(--pm-text); }
+.pm-consent a { text-decoration: underline; }
 .pm-actions > .pm-btn { min-height: 3.25rem; padding-inline: var(--pm-space-6); font-size: var(--pm-text-md); }
 .pm-actions > .pm-btn--ghost, .pm-actions > .pm-btn--secondary { padding-inline: var(--pm-space-4); }
 @media (max-width: 40em) {
@@ -948,10 +959,23 @@ th[aria-sort="descending"] .pm-sort::after { content: "\2193"; }
   .pm-actions > .pm-btn { flex: 1 0 100%; }
   .pm-actions > .pm-btn--ghost, .pm-actions > .pm-btn--secondary { order: -1; }   /* the main button stays at the bottom edge */
 }
+/* Start page on a phone: the email box comes right after the first sentence, facts and boxes marked .pm-later below it. The form's parts join the page, so the button bar stays at the bottom. */
+@media (max-width: 40em) {
+  .pm-one:has(> .pm-facts, > .pm-later):has(> .pm-form > .pm-field [data-pm-email]) > .pm-form { display: contents; }
+  .pm-one:has(> .pm-facts, > .pm-later):has(> .pm-form > .pm-field [data-pm-email]) > .pm-form > * { order: 1; }
+  .pm-one:has(> .pm-form > .pm-field [data-pm-email]) > :is(.pm-facts, .pm-later) { order: 2; }
+  .pm-one:has(> .pm-facts, > .pm-later):has(> .pm-form > .pm-field [data-pm-email]) > .pm-form > :is(.pm-muted, .pm-later, [data-pm-notice]) { order: 3; }
+  .pm-one:has(> .pm-facts, > .pm-later):has(> .pm-form > .pm-field [data-pm-email]) > .pm-form > .pm-actions { order: 4; }
+}
 /* Sticky only where the screen is tall enough, so it never hides the question or the field in use. */
 @media (max-width: 40em) and (min-height: 30em) {
   .pm-one .pm-actions { position: sticky; bottom: 0; z-index: var(--pm-z-raised); }
   :root:has(.pm-one .pm-actions) { scroll-padding-bottom: 9rem; }
+  :root:has(.pm-one .pm-actions > .pm-consent:not([hidden])) { scroll-padding-bottom: 14rem; }
+}
+/* With a consent sentence the bar is high: on a low phone it stays in the page. */
+@media (max-width: 40em) and (max-height: 38em) {
+  .pm-one .pm-actions:has(> .pm-consent:not([hidden])) { position: static; }
 }
 /* A low computer screen, like 1366 x 768 with the browser's bars: the button stays in sight there too, under a line as on a phone. */
 @media (min-width: 40.01em) and (min-height: 30em) and (max-height: 48em) {

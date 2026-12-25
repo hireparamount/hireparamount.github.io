@@ -4,40 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://errors.hireparamount.com/_pm/; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Tools · Paramount</title>
-  <meta name="description" content="Checks for candidates and tools for the Paramount team.">
+  <title>Help and tools · Paramount</title>
+  <meta name="description" content="Help for candidates and tools for the Paramount team.">
   <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/pm/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
-  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.3">
-  <link rel="stylesheet" href="/app.css?v=4">
-  <script src="/pm/paramount.js?v=1.2.3" defer></script>
-  <script src="/usage.js?v=1.0.1" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="overview" async></script>
+  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.4">
+  <link rel="stylesheet" href="/app.css?v=5">
+  <script src="/pm/paramount.js?v=1.2.4" defer></script>
+  <script src="/usage.js?v=1.1.0" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="overview" async></script>
 </head>
 <body class="pm-page">
-  <a class="pm-skip" href="#main">Skip to content</a>
+  <a class="pm-skip" data-pm="skip" href="#main">Skip to content</a>
 
   <header class="pm-nav">
     <div class="pm-container pm-nav__inner">
-      <a class="pm-nav__brand" href="/">
+      <a class="pm-nav__brand" data-pm="logo" href="/">
         <img src="/pm/logo-navy.svg" alt="Paramount" width="88" height="56">
         <span class="pm-nav__app">Tools</span>
       </a>
       <nav aria-label="Main">
         <ul class="pm-nav__links">
-          <li><a href="/" aria-current="page">Overview</a></li>
-          <li><a href="/assessmentPortal.html">Links</a></li>
-          <li><a href="/messages.html">Messages</a></li>
-          <li><a href="/teamApps.html">Apps</a></li>
-          <li><a href="/executableProjects.html">Downloads</a></li>
-          <li><a href="/health.html">Status</a></li>
+          <li><a data-pm="menu_overview" href="/" aria-current="page">Overview</a></li>
+          <li><a data-pm="menu_links" href="/assessmentPortal.html">Links</a></li>
+          <li><a data-pm="menu_messages" href="/messages.html">Messages</a></li>
+          <li><a data-pm="menu_apps" href="/teamApps.html">Apps</a></li>
+          <li><a data-pm="menu_downloads" href="/executableProjects.html">Downloads</a></li>
+          <li><a data-pm="menu_status" href="/health.html">Status</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="main" class="pm-container pm-container--narrow pm-section pm-stack pm-stack--lg">
-    <h1>Paramount tools</h1>
+    <h1>Paramount help and tools</h1>
     <section class="app-group" aria-labelledby="candidates">
       <h2 id="candidates">Are you applying for a job?</h2>
       <ul class="app-items">
@@ -45,6 +45,7 @@
         <li class="app-item"><a class="app-go" href="/stuck/#no-link" data-pm="no_link"><strong>I cannot find my link</strong><span>For a video interview or a test.</span></a></li>
         <li class="app-item"><a class="app-go" href="/stuck/" data-pm="go_stuck"><strong>Something does not work</strong><span>Short steps for each problem.</span></a></li>
         <li class="app-item"><a class="app-go" href="/real/" data-pm="go_real"><strong>Is this really Paramount?</strong><span>How to check a message or a page.</span></a></li>
+        <li class="app-item"><a class="app-go" href="/fit/" data-pm="go_fit"><strong>Can I work from home with what I have?</strong><span>Six quick questions.</span></a></li>
         <li class="app-item"><a class="app-go" href="/call/" data-pm="go_call"><strong>Join your call</strong><span>The call you booked with your recruiter.</span></a></li>
         <li class="app-item"><a class="app-go" href="/privacyPolicy.html" data-pm="go_privacy"><strong>Privacy</strong><span>What our tools collect and how we use it.</span></a></li>
       </ul>
@@ -65,9 +66,9 @@
     <div class="pm-container pm-footer__inner">
       <span>Paramount Staffing, LLC</span>
       <ul class="pm-footer__links">
-        <li><a href="https://www.hireparamount.com/privacy-policy">Privacy policy</a></li>
-        <li><a href="/privacyPolicy.html#usage">Usage data</a></li>
-        <li><a href="mailto:support@hireparamount.com">support@hireparamount.com</a></li>
+        <li><a data-pm="privacy" href="https://www.hireparamount.com/privacy-policy">Privacy policy</a></li>
+        <li><a data-pm="usage_data" href="/privacyPolicy.html#usage">Usage data</a></li>
+        <li><a data-pm="mail_support" href="mailto:support@hireparamount.com">support@hireparamount.com</a></li>
       </ul>
     </div>
   </footer>

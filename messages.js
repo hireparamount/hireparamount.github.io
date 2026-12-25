@@ -3,15 +3,15 @@
 (function () {
   "use strict";
   var d = document, id = function (x) { return d.getElementById(x); };
-  var SITE = "https://hireparamount.github.io/", OLD = "https://hireparamount.eastus.cloudapp.azure.com/";
+  var SITE = "https://hireparamount.github.io/", TESTS = "https://assessment.hireparamount.com/";
   var EMAIL = "Use the email you applied with.", COMPUTER = "Open this on a computer, not on your phone:", DONE = "Keep going until the page says that you are done.";
   var STEPS = [
     { name: "Computer check", what: "a 2-minute computer check", where: "Open this on your Windows computer, not on your phone:", link: SITE + "check", how: ["Download the app and open it. " + EMAIL, "Press \"Send results\" and wait until you see \"Results sent\"."], have: "the result of your computer check" },
     { name: "Speed test", what: "a 1-minute internet speed test", where: "Open this on your computer at home, not on your phone:", link: "https://speedtest.hireparamount.com/", email: true, how: [EMAIL + " You do not need a password.", DONE], have: "the result of your speed test" },
-    { name: "Computer skills test", what: "a computer skills test with 25 questions", where: COMPUTER, link: "https://assessment.hireparamount.com/computerAssessment/", email: true, how: [EMAIL, DONE], have: "the result of your computer skills test" },
-    { name: "Typing test", what: "a typing test", where: COMPUTER, link: OLD + "typingAssessment/", email: true, how: [EMAIL, DONE], have: "the result of your typing test" },
-    { name: "Insurance quiz", what: "a quiz about health insurance words", where: COMPUTER, link: OLD + "comprehensionAssessment/", email: true, how: [EMAIL, DONE], have: "the result of your insurance quiz" },
-    { name: "Sales quiz", what: "a quiz about sales and customer service", where: COMPUTER, link: OLD + "salesAssessment/", email: true, how: [EMAIL, DONE], have: "the result of your sales quiz" },
+    { name: "Computer skills test", what: "a computer skills test with 25 questions", where: COMPUTER, link: TESTS + "computerAssessment/", email: true, how: [EMAIL, DONE], have: "the result of your computer skills test" },
+    { name: "Typing test", what: "a typing test", where: COMPUTER, link: TESTS + "typingAssessment/", email: true, how: [EMAIL, DONE], have: "the result of your typing test" },
+    { name: "Insurance quiz", what: "a quiz about health insurance words", where: COMPUTER, link: TESTS + "comprehensionAssessment/", email: true, how: [EMAIL, DONE], have: "the result of your insurance quiz" },
+    { name: "Sales quiz", what: "a quiz about sales and customer service", where: COMPUTER, link: TESTS + "salesAssessment/", email: true, how: [EMAIL, DONE], have: "the result of your sales quiz" },
     { name: "Candidate profile", what: "a few questions about you and the work you want", where: "You can do it on your phone:", link: "https://survey.hireparamount.com/", email: true, how: [EMAIL, DONE], have: "your answers", many: true },
     { name: "Video interview", what: "a video interview that you record when it suits you", where: "Find a quiet place. You need a camera and a microphone:", link: "", ask: "Each interview has its own link. Sign in to the video interview tool (it has its own password, ask IT), press View or View Details at the interview, then Copy at \"Candidate Link\".", bare: /^(?!.*(\/candidate\/[\w-]+|\/candidate_login\?(.*&)?instance_id=[\w-]+)).*videointerview\.hireparamount\.com/i, email: true, how: [EMAIL, "Keep the page open until it says that you are done."], have: "your video interview" },
     { name: "Call with your recruiter", what: "a call with me", where: "Please pick a time:", link: "", ask: "Your own booking link from Calendly.", how: ["After you book, you get an email with the link to join.", "This page shows how to join: " + SITE + "call"], have: "" }

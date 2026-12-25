@@ -9,18 +9,18 @@
   <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/pm/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
-  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.3">
-  <link rel="stylesheet" href="/app.css?v=4">
-  <script src="/pm/paramount.js?v=1.2.3" defer></script>
-  <script src="/site.js?v=2"></script>
-  <script src="/usage.js?v=1.0.1" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="diagnostic" data-step="opened" async></script>
+  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.4">
+  <link rel="stylesheet" href="/app.css?v=5">
+  <script src="/pm/paramount.js?v=1.2.4" defer></script>
+  <script src="/site.js?v=3"></script>
+  <script src="/usage.js?v=1.1.0" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="diagnostic" data-step="opened" async></script>
 </head>
 <body class="pm-page">
-  <a class="pm-skip" href="#main">Skip to content</a>
+  <a class="pm-skip" data-pm="skip" href="#main">Skip to content</a>
 
   <header class="pm-nav">
     <div class="pm-container pm-nav__inner">
-      <a class="pm-nav__brand" href="https://www.hireparamount.com/">
+      <a class="pm-nav__brand" data-pm="logo" href="https://www.hireparamount.com/">
         <img src="/pm/logo-navy.svg" alt="Paramount" width="88" height="56">
         <span class="pm-nav__app">Computer check</span>
       </a>
@@ -129,7 +129,7 @@
           </div></details>
       </div>
       <div class="app-folds">
-        <details class="pm-details"><summary data-pm="help_no_computer"><h3 class="app-summary">I do not have a computer yet</h3></summary>
+        <details class="pm-details"><summary data-pm="open_topic"><h3 class="app-summary">I do not have a computer yet</h3></summary>
           <div class="pm-details__body">
             <p>Tell your recruiter. Ask what computer the job needs before you buy one.</p>
           </div></details>
@@ -141,7 +141,7 @@
             <p><strong>Link code:</strong> 8 letters, like WDJB-MJHT. You see it on the page your personal link opens. If the app asks for it, type it in the Link code box. No box? Press "I have a link code" in the app.</p>
           </div></details>
         <!-- The app's Help link opens #help. -->
-        <details class="pm-details"><summary data-pm="help_messages"><h3 class="app-summary">The Windows app shows a message</h3></summary>
+        <details class="pm-details"><summary data-pm="open_topic"><h3 class="app-summary">The Windows app shows a message</h3></summary>
           <div class="pm-details__body" id="help">
             <p>Do what it says below your message. Still stuck? Send your recruiter a photo of the screen.</p>
             <dl class="app-messages">
@@ -338,14 +338,14 @@
             <p>The collected data is used to evaluate candidate eligibility for specific job positions and is not shared with third parties outside the organization, except as necessary to fulfill job-related requests.</p>
 
             <h4>Access to Your Information and Control</h4>
-            <p>You have the right to access, correct, or delete your information. Contact <a href="mailto:support@hireparamount.com">support@hireparamount.com</a> to manage your data.</p>
+            <p>You have the right to access, correct, or delete your information. Contact <a href="mailto:support@hireparamount.com" data-pm="mail_support">support@hireparamount.com</a> to manage your data.</p>
 
             <h4>Security Measures</h4>
             <p>While we employ security measures to protect your information, avoid transmitting sensitive data through email to mitigate potential risks.</p>
 
             <h4>Links to Other Sites</h4>
             <p>Paramount Computer Diagnostic contains two links: Help and Privacy. Both open this page, which Paramount maintains.</p>
-            <p>If you enter a code from your recruiter, the code is saved with your results, and your readings are sent to Paramount's readiness service (readiness.hireparamount.com) to check them against the job's requirements. The code is also remembered on your computer for 3 days so you do not have to type it again. A link's pass stops working after 4 hours. Until then, opening the same download again does not need a new link code. The pass, your first name and a part of your email stay in the app's settings file on your computer, encrypted. When the 4 hours are over, the app deletes them the next time you open or close it. You can also delete the file yourself (<a href="/real/#remove">how to delete it</a>).</p>
+            <p>If you enter a code from your recruiter, the code is saved with your results, and your readings are sent to Paramount's readiness service (readiness.hireparamount.com) to check them against the job's requirements. The code is also remembered on your computer for 3 days so you do not have to type it again. A link's pass stops working after 4 hours. Until then, opening the same download again does not need a new link code. The pass, your first name and a part of your email stay in the app's settings file on your computer, encrypted. When the 4 hours are over, the app deletes them the next time you open or close it. You can also delete the file yourself (<a href="/real/#remove" data-pm="how_to_remove">how to delete it</a>).</p>
             <p>To measure your connection the app exchanges test data with Cloudflare (speed.cloudflare.com and 1.1.1.1), asks Google whether you are online and pings it (8.8.8.8), and looks up your network provider with ipinfo.io (or your address with ipify.org if that does not answer). Those services see your public IP address, as any website you visit does.</p>
             </div>
           </div></details>
@@ -357,9 +357,9 @@
     <div class="pm-container pm-footer__inner">
       <span>Paramount Staffing, LLC</span>
       <ul class="pm-footer__links">
-        <li><a href="https://www.hireparamount.com/privacy-policy">Privacy policy</a></li>
-        <li><a href="/privacyPolicy.html#usage">Usage data</a></li>
-        <li><a href="/THIRD-PARTY-NOTICES.txt">Open source notices</a></li>
+        <li><a data-pm="privacy" href="https://www.hireparamount.com/privacy-policy">Privacy policy</a></li>
+        <li><a data-pm="usage_data" href="/privacyPolicy.html#usage">Usage data</a></li>
+        <li><a data-pm="notices" href="/THIRD-PARTY-NOTICES.txt">Open source notices</a></li>
       </ul>
     </div>
   </footer>
