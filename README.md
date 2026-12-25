@@ -18,7 +18,7 @@ This repo is public: no internal system, person or secret goes in here, and of a
 | `apps.js` | **The one list of our tools.** Its head says what each word means |
 | `list.js` | Draws that list into the four pages |
 | `app.exe`, `executables/` | The signed Windows programs. `app.exe` is the same file as `Paramount Computer Diagnostics.exe` |
-| `pm/` | The shared look, version 1.2.4. A copy: never edit it here |
+| `pm/` | The shared look, version 1.2.5. A copy: never edit it here |
 | `app.css`, `site.js`, `help.js`, `fit.js`, `messages.js`, `health.js`, `find.js` | The little that only these pages need |
 | `THIRD-PARTY-NOTICES.txt`, `tools/notices*` | Licences of the free software inside the programs, and the script that writes the file |
 
@@ -58,7 +58,7 @@ Back: `git revert -m 1 <merge commit>` and push. Browsers keep a page for 10 min
 ## Usage data
 
 The pages with the `usage.js` line in the head tell our own server which buttons are pressed and where people get stuck, never who it was
-(`privacyPolicy.html#usage`). That file is an unchanged copy of the usage server's `pm.js` 1.1.0. It
+(`privacyPolicy.html#usage`). That file is an unchanged copy of the usage server's `pm.js` 1.1.1. It
 lives here so that no other server can change these pages: copy a new version by hand. The names are in `data-pm` (buttons) and
 `data-pm-step` (steps), and the server keeps only names on its own list: a new name needs a line there too.
 A name never says which problem somebody has or what a person picked: every fold-out on a help page is `open_topic`. The pages work the

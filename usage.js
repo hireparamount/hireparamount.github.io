@@ -1,6 +1,6 @@
-/*! Usage events 1.1.0: where people get stuck. A shared file: do not edit this copy.
+/*! Usage events 1.1.1: where people get stuck. A shared file: do not edit this copy.
  * Sends names from the page's code: data-pm, a field's or button's name or id, page, step and message names, the plain words of a failed request's path, seconds and counts. Never what
- * someone types or picks in the app's form ("Was anything hard?" is counted), a text on the page, a title, a query or an error message. No cookie. A random number per browser tab. The server throws away every
+ * someone types or picks in the app's form ("Was anything hard?" is counted), a text on the page, a title, a query or an error message. No cookie for people, only our own tests get one (pm_test). A random number per browser tab. The server throws away every
  * word that is not on the app's list, so a name or id made from data leaves the browser but is not stored.
  * <script src="/_pm/pm.js" data-page="form" data-step="opened" defer></script>      Switched off: the server sends a stub instead.   data-words: also the words on a button without a name
  * pm.page('done')  pm.step('sent')  pm.field('phone', 'too_short')  pm.code()  pm.link(url)  data-pm="name"  data-pm-step="name"  data-pm-error="field:rule"  data-pm-msg="name"  data-pm-many  data-pm-private */
@@ -10,9 +10,9 @@
   var startA = 0, tag = d.currentScript || d.querySelector('script[src*="/_pm/pm.js"]'), set = tag ? tag.dataset : {};
   var to = new URL(set.to || (tag ? tag.src.split(/[?#]/)[0].replace(/[^/]*$/, 'e') : '/_pm/e'), d.baseURI);
   var own = to.origin === location.origin, base = own ? to.pathname.replace(/\/_pm\/.*$/, '') : '', KEY = 'pm:' + to.pathname;
-  var ua = navigator.userAgent, robot = navigator.webdriver === true || /bot|crawl|spider|headless|lighthouse/i.test(ua);
+  var ua = navigator.userAgent, robot = navigator.webdriver === true || /bot|crawl|spider|headless|lighthouse/i.test(ua.replace(/\(Linux;[^)]*Android[^)]*\)/, '')) || (/iP(hone|ad|od).* Version\//.test(ua) && 'connection' in navigator);   // without the phone's own name: there is a Cubot and a Spider 8. The last: a scanner that says it is Safari on an iPhone, no Safari has navigator.connection
   var fetch0 = w.fetch, now = function () { return Date.now(); }, tick = function () { return performance.now(); };
-  var page = (set.page || '').slice(0, 80) || undefined, step, buf = [], held = [], timer = 0, fails = 0, waitUntil = 0, kept = false, last, touched, leaving = false, counts = {}, V, failedCode, failedRid;
+  var page = (set.page || '').slice(0, 80) || undefined, step, buf = [], held = [], timer = 0, fails = 0, waitUntil = 0, kept = false, last, touched, leaving = false, counts = {}, V, failedCode, failedRid, gone, stamped;
   var marked = d.hidden ? null : performance.now(), F = {}, focused = null, busy = 0, busySince = 0, worked = 0;
   var safe = function (f) { return function (e) { try { return f(e); } catch (x) { /* never the app's problem */ } }; };
   var on = function (name, f, target, bubble) { (target || w).addEventListener(name, safe(f), { capture: !bubble, passive: true }); };
@@ -36,7 +36,14 @@
     try { t = sessionStorage.getItem(KEY); } catch (x) { t = w.name.indexOf(KEY + '|') === 0 ? w.name.slice(KEY.length + 1) : null; }
     try { t = JSON.parse(t); } catch (x) { t = null; }
     if (!(t && t.i && Array.isArray(t.h) && t.q >= 0 && t.s <= now() && now() - t.l < 72e5)) t = null;   // two hours without anything: a new visit
-    return h && !(t && t.i === h.i) ? h : t || fresh();
+    if (h && !(t && t.i === h.i)) return h; if (t) return t;
+    var v = fresh(); if (stampSeen()) v.w = true; return v;
+  }
+  // our own tests only: a normal form or link can't carry a header, so the server finds the mark in a cookie, for 30 minutes after the last thing done. A person never gets it. In another site's frame it is kept for that site alone, where the browser allows it
+  function stampSeen() { try { return own && /(^|; *)pm_test=1(;|$)/.test(d.cookie); } catch (x) { return false; } }
+  function stamp() {
+    if (!own || !(robot || V.w) || tick() - stamped < 6e4) return; stamped = tick();
+    try { d.cookie = 'pm_test=1; Path=/; Max-Age=1800' + (location.protocol === 'https:' ? '; Secure; SameSite=None' + (w.top === w ? '' : '; Partitioned') : '; SameSite=Lax'); } catch (x) { /* a frame without storage */ }
   }
   function save() {
     var t = JSON.stringify(V); try { sessionStorage.setItem(KEY, t); } catch (x) { if (!w.name || w.name.indexOf('pm:') === 0) w.name = KEY + '|' + t; }
@@ -48,7 +55,7 @@
   var browser = /Edg/.test(ua) ? 'edge' : /Firefox|FxiOS/.test(ua) ? 'firefox' : /Chrome|CriOS/.test(ua) ? 'chrome' : /Safari/.test(ua) ? 'safari' : 'other';
   function add(kind, more) {
     if (now() - V.l > 72e5) { hold(); var own = V.w; V = fresh(); V.w = own; }
-    if (V.q > 5000) return;
+    stamp(); if (V.q > 5000) return;
     var e = { k: kind, t: Math.max(0, now() - V.s), q: V.q++, p: page }; for (var k in more) if (more[k] !== undefined) e[k] = more[k];
     V.l = now(); save(); buf.push(e); if (buf.length > 300) buf.shift();   // no line for long: the oldest go
     if (set.debug !== undefined) console.debug('pm', JSON.stringify(e));
@@ -63,7 +70,7 @@
     some.forEach(post);
   }
   function post(x) {
-    var body = JSON.stringify({ v: '1.1.0', i: x.i, z: now() - x.s, d: device, b: browser, rel: set.rel, w: robot || x.w || undefined, e: x.e });
+    var body = JSON.stringify({ v: '1.1.1', i: x.i, z: now() - x.s, d: device, b: browser, rel: set.rel, w: robot || x.w || undefined, e: x.e });
     try {
       if (leaving && !('keepalive' in Request.prototype)) { navigator.sendBeacon(to, body); return; }
       fetch0.call(w, to, { method: 'POST', body: body, headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, keepalive: true, credentials: own ? 'same-origin' : 'omit',
@@ -146,6 +153,10 @@
       if (r) { var two = r.split(':'); fieldError(two[1] ? two[0] : nameOf(el), two[1] || two[0]); } else if (el.getAttribute('aria-invalid') === 'true' && !hushed(el) && !lone(el)) fieldError(nameOf(el), ruleOf(el) || 'marked');
     });
     seen = next; scanned = true;
+  }
+  function lostPage() {   // answered with 404: "we can't find this page", when no message with a name came or stands there
+    var g = gone; gone = null; if (!g || g !== page) return;
+    if (!Object.keys(counts).some(function (k) { return k[0] === 'm' && k !== 'munnamed'; }) && !Array.prototype.some.call(d.querySelectorAll('[data-pm-msg]'), function (el) { return shown(el) && (el.innerText || '').trim(); })) add('msg', { n: 'not_found', r: codeShown() });
   }
 
   // ---- clicks: used, dead (no reaction in 2.5 s), rage (3 in a row, each within a second and 30 px)
@@ -266,7 +277,7 @@
   watch('event', function (e) { if (e.interactionId) speed.inp = Math.max(speed.inp || 0, e.duration); }, { durationThreshold: 40 });
   function leave() { if (since) { seenFor += tick() - since; since = 0; } mark(playing()); fields(); add('leave', { n: touched, m: Math.round(seenFor), x: Math.round((V.a - startA) / 1000) }); }
   function hide() {
-    if (left) return; left = true; if (pause) resume(); var n = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (left) return; left = true; if (pause) resume(); safe(lostPage)(); var n = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
     if (speed && !wasHidden) { if (n && n.responseStart > 0) speed.ttfb = Math.round(n.responseStart); for (var k in speed) add('vital', { n: k, x: speed[k] }); }
     speed = null; leave(); marked = null; if (navigator.onLine === false || fails) keepLate(); flush(true);
   }
@@ -312,12 +323,19 @@
   on('click', hand); on('auxclick', hand);
 
   function code() { return failedCode || (set.rid || '').slice(0, 8); }
-  w.pm = Object.assign(w.pm || {}, { usage: '1.1.0', page: safe(goPage), step: safe(goStep), field: function (n, rule) { try { fieldError(n, rule); } catch (x) { /* never the app's problem */ } }, send: function () { flush(true); }, code: code, link: onward });
+  w.pm = Object.assign(w.pm || {}, { usage: '1.1.1', page: safe(goPage), step: safe(goStep), field: function (n, rule) { try { fieldError(n, rule); } catch (x) { /* never the app's problem */ } }, send: function () { flush(true); }, code: code, link: onward });
   function start() {
-    if (/[?&]pmtest(?=[=&]|$)/.test(location.search)) V.w = true;   // our own try: ?pmtest
+    var asked = /[?&]pmtest(?=[=&]|$)/.test(location.search); if (asked) V.w = true;   // our own try: ?pmtest
     var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0], first = !V.q, src = source();
+    gone = !!nav && (nav.responseStatus === 404 || Array.prototype.some.call(nav.serverTiming || [], function (x) { return x.name === 'pm' && x.description === '404'; })); if (gone) gone = page = page || 'unmatched';   // Safari knows the status only from our server's header
     takeLate(); view(nav && (nav.type === 'back_forward' ? 'back' : nav.type === 'reload' ? 'reload' : undefined)); if (src && (first || src !== 'direct')) add('from', { n: src }); if (first) around(); if (set.step) goStep(set.step);
-    var f = function () { scan(); d.querySelectorAll('[data-pm-code]').forEach(function (el) { if (!el.textContent.trim() && code()) el.textContent = code(); }); };
+    if (asked) try {   // out of the address, so nobody copies it into a link for a person
+      if (sessionStorage.getItem(KEY)) history.replaceState(history.state, '', location.pathname + ('?' + location.search.slice(1).split('&').filter(function (x) { return !/^pmtest(=|$)/.test(x); }).join('&')).replace(/^\?$/, '') + location.hash);
+    } catch (x) { /* no storage: the address keeps it */ }
+    var f = function () {
+      scan(); if (gone) setTimeout(safe(lostPage), 1500);   // the page's own script may still draw its message
+      d.querySelectorAll('[data-pm-code]').forEach(function (el) { if (!el.textContent.trim() && code()) el.textContent = code(); });
+    };
     if (d.readyState === 'loading') on('DOMContentLoaded', f, d); else safe(f)();
   }
   V = read(); if (d.prerendering) d.addEventListener('prerenderingchange', safe(function () { V = read(); marked = tick(); start(); }), { once: true }); else safe(start)();
