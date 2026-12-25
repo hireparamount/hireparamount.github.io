@@ -13,7 +13,10 @@
     { name: "Insurance quiz", what: "a quiz about health insurance words", where: COMPUTER, link: TESTS + "comprehensionAssessment/", email: true, how: [EMAIL, DONE], have: "the result of your insurance quiz" },
     { name: "Sales quiz", what: "a quiz about sales and customer service", where: COMPUTER, link: TESTS + "salesAssessment/", email: true, how: [EMAIL, DONE], have: "the result of your sales quiz" },
     { name: "Candidate profile", what: "a few questions about you and the work you want", where: "You can do it on your phone:", link: "https://survey.hireparamount.com/", email: true, how: [EMAIL, DONE], have: "your answers", many: true },
+    { name: "Licensed agent questions", what: "a few questions about your insurance license", where: "Please open this page:", link: "https://apply.hireparamount.com/", how: ["Answer the questions. " + DONE], have: "your answers", many: true },
     { name: "Video interview", what: "a video interview that you record when it suits you", where: "Find a quiet place. You need a camera and a microphone:", link: "", ask: "Each interview has its own link. Sign in to the video interview tool (it has its own password, ask IT), press View or View Details at the interview, then Copy at \"Candidate Link\".", bare: /^(?!.*(\/candidate\/[\w-]+|\/candidate_login\?(.*&)?instance_id=[\w-]+)).*videointerview\.hireparamount\.com/i, email: true, how: [EMAIL, "Keep the page open until it says that you are done."], have: "your video interview" },
+    { name: "Solix hub", what: "a short survey, two quizzes, an internet check and a video interview", where: "You find all steps here:", link: "https://solix.hireparamount.com/", email: true, subject: "your steps", how: [EMAIL + " You do not need a password.", "You can stop and come back with the same link."], have: "the results of your steps", many: true },
+    { name: "License hub", what: "3 tests, about 45 minutes in all", where: "Please use the computer you will work with:", link: TESTS + "hub_licenseAssessment/", email: "Use the email you gave us.", subject: "your tests", how: ["Use the email you gave us. You do not need a password.", "You can stop after any test and come back with the same link."], have: "the results of your tests", many: true },
     { name: "Call with your recruiter", what: "a call with me", where: "Please pick a time:", link: "", ask: "Your own booking link from Calendly.", how: ["After you book, you get an email with the link to join.", "This page shows how to join: " + SITE + "call"], have: "" }
   ];
   var result = false;
@@ -49,8 +52,8 @@
     var link = s.link || (bare ? "[link]" : typed("link", "[link]")), it = s.many ? "them" : "it", end = "\n\nQuestions? Just answer this email.\n\n" + me + "\nParamount Staffing";
     var text, mail, subject;
     if (!result) {
-      text = hi + " this is " + me + " from Paramount Staffing about the " + job + " job. Next step: " + s.what + ". " + s.where + " " + link + (s.email ? " " + EMAIL : "") + " Check that it is us: " + SITE + "real Questions? Just reply.";
-      subject = "Next step for the " + job + " job: " + (call ? "our call" : s.many ? "your answers" : s.name.toLowerCase());
+      text = hi + " this is " + me + " from Paramount Staffing about the " + job + " job. Next step: " + s.what + ". " + s.where + " " + link + (s.email ? " " + (s.email === true ? EMAIL : s.email) : "") + " Check that it is us: " + SITE + "real Questions? Just reply.";
+      subject = "Next step for the " + job + " job: " + (call ? "our call" : s.subject || (s.many ? "your answers" : s.name.toLowerCase()));
       mail = hi + "\n\nThis is " + me + " from Paramount Staffing. I am writing about the " + job + " job.\n\nThe next step is " + s.what + ".\n\n1. " + s.where + "\n" + link +
         s.how.map(function (x, i) { return "\n\n" + (i + 2) + ". " + x; }).join("") + "\n\nStuck? This page helps: " + SITE + "stuck\nIs this really from us? Check here: " + SITE + "real" + end;
     } else if (call) {
@@ -66,7 +69,7 @@
     /* A letter outside the old phone alphabet makes every text hold less. */
     var plain = /^[\n -_a-z{|}~@£$¥èéùìòÇØøÅåÆæßÉÄÖÑÜäöñüà¡¿§]*$/.test(text), one = plain ? 160 : 70;
     var parts = text.length <= one ? 1 : Math.ceil(text.length / (plain ? 153 : 67));
-    id("parts").textContent = text.length + " letters. We pay for " + parts + (parts === 1 ? " text" : " texts") + " per person.";
+    id("parts").textContent = text.length + " letters. It goes out as " + parts + (parts === 1 ? " text." : " texts.");
   }
   ["step", "who", "job", "me", "link"].forEach(function (x) { id(x).addEventListener("input", build); });
   id("step").addEventListener("change", function () { id("link").value = ""; toAddress(); build(); });
