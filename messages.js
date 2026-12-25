@@ -6,7 +6,7 @@
   var SITE = "https://hireparamount.github.io/", TESTS = "https://assessment.hireparamount.com/";
   var EMAIL = "Use the email you applied with.", COMPUTER = "Open this on a computer, not on your phone:", DONE = "Keep going until the page says that you are done.";
   var STEPS = [
-    { name: "Computer check", what: "a 2-minute computer check", where: "Open this on your Windows computer, not on your phone:", link: SITE + "check", how: ["Download the app and open it. " + EMAIL, "Press \"Send results\" and wait until you see \"Results sent\"."], have: "the result of your computer check" },
+    { name: "Computer check", what: "a 2-minute computer check", where: "Open this on your Windows computer, not on your phone:", link: SITE + "check", how: ["Download the app and open it. " + EMAIL, "Keep the app open until you see \"Sent\"."], have: "the result of your computer check" },
     { name: "Speed test", what: "a 1-minute internet speed test", where: "Open this on your computer at home, not on your phone:", link: "https://speedtest.hireparamount.com/", email: true, how: [EMAIL + " You do not need a password.", DONE], have: "the result of your speed test" },
     { name: "Computer skills test", what: "a computer skills test with 25 questions", where: COMPUTER, link: TESTS + "computerAssessment/", email: true, how: [EMAIL, DONE], have: "the result of your computer skills test" },
     { name: "Typing test", what: "a typing test", where: COMPUTER, link: TESTS + "typingAssessment/", email: true, how: [EMAIL, DONE], have: "the result of your typing test" },
