@@ -1,7 +1,7 @@
 # Paramount's public pages
 
 Plain web pages for candidates and for the Paramount team, published by GitHub Pages at https://hireparamount.github.io.
-This repo is public: no internal system, person, client detail or secret goes in here, also not in a commit message.
+This repo is public: no internal system, person or secret goes in here, and of a client nothing but the name of its hub. That also goes for commit messages.
 
 | Page | For whom |
 |---|---|
