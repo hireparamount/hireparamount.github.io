@@ -11,6 +11,7 @@
   <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
   <link rel="stylesheet" href="/pm/paramount.css?v=1.2.4">
   <link rel="stylesheet" href="/app.css?v=5">
+  <script src="/apps.js"></script>
   <script src="/pm/paramount.js?v=1.2.4" defer></script>
   <script src="/find.js" defer></script>
   <script src="/usage.js?v=1.1.0" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="links" async></script>
@@ -48,112 +49,26 @@
       <label class="pm-label" for="find-text">What do you need?</label>
       <input class="pm-input" id="find-text" type="search" autocomplete="off" enterkeyhint="search" aria-describedby="found" data-pm="find">
       <p class="pm-muted" id="found" role="status"></p>
-      <p id="none" hidden>Are you applying for a job? <a href="/stuck/#no-link" data-pm="no_link">I cannot find my link</a></p>
+      <p id="none" hidden>Do you need a tool for yourself? Look at <a href="/teamApps.html" data-pm="go_team_apps">tools for our team</a>. Are you applying for a job? <a href="/stuck/#no-link" data-pm="no_link">I cannot find my link</a></p>
     </div>
 
     <section class="pm-card" aria-labelledby="g-computer-and-internet">
       <div class="pm-stack pm-stack--sm"><h2 class="pm-card__title" id="g-computer-and-internet">Computer and internet</h2></div>
-      <ul class="app-rows">
-      <li class="app-row" data-words="diagnostic app specs windows">
-        <div class="app-row__text"><h3 class="app-row__title" id="computer-check">Computer check</h3><p>Is the computer good enough? Shows the right way for Windows, Mac and Chromebook. About 2 minutes.</p></div>
-        <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://hireparamount.github.io/computerDiagnostic.html" data-pm="copy_computer-diagnostic" aria-describedby="computer-check">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://hireparamount.github.io/computerDiagnostic.html" target="_blank" rel="noopener" data-pm="open_computer-diagnostic" aria-describedby="computer-check">Open<span class="pm-sr-only"> in a new tab</span></a>
-        </div>
-      </li>
-      <li class="app-row" data-words="diagnostic apple">
-        <div class="app-row__text"><h3 class="app-row__title" id="computer-check-in-the-browser">Computer check in the browser</h3><p>Only for a Mac or Chromebook. It sees less than the Windows app.</p></div>
-        <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://readiness.hireparamount.com/check" data-pm="copy_browser-check" aria-describedby="computer-check-in-the-browser">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://readiness.hireparamount.com/check" target="_blank" rel="noopener" data-pm="open_browser-check" aria-describedby="computer-check-in-the-browser">Open<span class="pm-sr-only"> in a new tab</span></a>
-        </div>
-      </li>
-      <li class="app-row" data-words="wifi wi fi speedtest connection mbps">
-        <div class="app-row__text"><h3 class="app-row__title" id="speed-test">Speed test</h3><p>Measures the internet at home. About 1 minute.</p></div>
-        <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://speedtest.hireparamount.com/" data-pm="copy_internet-speed-test" aria-describedby="speed-test">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://speedtest.hireparamount.com/" target="_blank" rel="noopener" data-pm="open_internet-speed-test" aria-describedby="speed-test">Open<span class="pm-sr-only"> in a new tab</span></a>
-        </div>
-      </li>
-      </ul>
+      <div data-list="links" data-group="Computer and internet"><noscript><ul><li><a href="https://hireparamount.github.io/computerDiagnostic.html">Computer check</a>: Is the computer good enough? Shows the right way for Windows, Mac and Chromebook. About 2 minutes.</li><li><a href="https://readiness.hireparamount.com/check">Computer check in the browser</a>: Only for a Mac or Chromebook. It sees less than the Windows app.</li><li><a href="https://speedtest.hireparamount.com/">Speed test</a>: Measures the internet at home. About 1 minute.</li></ul></noscript></div>
     </section>
     <section class="pm-card" aria-labelledby="g-tests">
       <div class="pm-stack pm-stack--sm"><h2 class="pm-card__title" id="g-tests">Tests</h2><p class="pm-muted">The candidate types the email they applied with.</p></div>
-      <ul class="app-rows">
-      <li class="app-row" data-words="assessment wpm">
-        <div class="app-row__text"><h3 class="app-row__title" id="typing-test">Typing test</h3><p>Words per minute and mistakes.</p></div>
-        <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://assessment.hireparamount.com/typingAssessment/" data-pm="copy_typing" aria-describedby="typing-test">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://assessment.hireparamount.com/typingAssessment/" target="_blank" rel="noopener" data-pm="open_typing" aria-describedby="typing-test">Open<span class="pm-sr-only"> in a new tab</span></a>
-        </div>
-      </li>
-      <li class="app-row" data-words="assessment">
-        <div class="app-row__text"><h3 class="app-row__title" id="computer-skills-test">Computer skills test</h3><p>25 questions about using a computer.</p></div>
-        <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://assessment.hireparamount.com/computerAssessment/" data-pm="copy_computer-skills" aria-describedby="computer-skills-test">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://assessment.hireparamount.com/computerAssessment/" target="_blank" rel="noopener" data-pm="open_computer-skills" aria-describedby="computer-skills-test">Open<span class="pm-sr-only"> in a new tab</span></a>
-        </div>
-      </li>
-      <li class="app-row" data-words="assessment">
-        <div class="app-row__text"><h3 class="app-row__title" id="insurance-quiz">Insurance quiz</h3><p>Health insurance words. Also called comprehension.</p></div>
-        <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://assessment.hireparamount.com/comprehensionAssessment/" data-pm="copy_comprehension" aria-describedby="insurance-quiz">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://assessment.hireparamount.com/comprehensionAssessment/" target="_blank" rel="noopener" data-pm="open_comprehension" aria-describedby="insurance-quiz">Open<span class="pm-sr-only"> in a new tab</span></a>
-        </div>
-      </li>
-      <li class="app-row" data-words="assessment">
-        <div class="app-row__text"><h3 class="app-row__title" id="sales-quiz">Sales quiz</h3><p>Questions about sales and customer service.</p></div>
-        <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://assessment.hireparamount.com/salesAssessment/" data-pm="copy_sales-and-customer-service" aria-describedby="sales-quiz">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://assessment.hireparamount.com/salesAssessment/" target="_blank" rel="noopener" data-pm="open_sales-and-customer-service" aria-describedby="sales-quiz">Open<span class="pm-sr-only"> in a new tab</span></a>
-        </div>
-      </li>
-      </ul>
+      <div data-list="links" data-group="Tests"><noscript><ul><li><a href="https://assessment.hireparamount.com/typingAssessment/">Typing test</a>: Words per minute and mistakes.</li><li><a href="https://assessment.hireparamount.com/computerAssessment/">Computer skills test</a>: 25 questions about using a computer.</li><li><a href="https://assessment.hireparamount.com/comprehensionAssessment/">Insurance quiz</a>: Health insurance words. Also called comprehension.</li><li><a href="https://assessment.hireparamount.com/salesAssessment/">Sales quiz</a>: Questions about sales and customer service.</li></ul></noscript></div>
     </section>
     <section class="pm-card" aria-labelledby="g-interview-and-several-steps">
       <div class="pm-stack pm-stack--sm"><h2 class="pm-card__title" id="g-interview-and-several-steps">Interview and several steps</h2></div>
-      <ul class="app-rows">
-      <li class="app-row" data-words="recording">
-        <div class="app-row__text"><h3 class="app-row__title" id="video-interview">Video interview</h3><p>Each interview has its own link. Our team signs in here with the username and password of this tool, presses View or View Details at the interview, then Copy at "Candidate Link". No password? Write to IT in Teams.</p><p>Are you applying for a job? <a href="/stuck/#no-link" data-pm="no_link">I cannot find my link</a></p></div>
-        <div class="pm-cluster">
-          <a class="pm-btn pm-btn--secondary" href="https://videointerview.hireparamount.com/reviewer_login" target="_blank" rel="noopener" data-pm="get_video_link" aria-describedby="video-interview">Sign in for the link<span class="pm-sr-only"> in a new tab</span></a>
-        </div>
-      </li>
-      <li class="app-row" data-words="bundle">
-        <div class="app-row__text"><h3 class="app-row__title" id="solix-hub">Solix hub</h3><p>Profile, two tests, speed test and video interview with one link.</p></div>
-        <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://solix.hireparamount.com/" data-pm="copy_solix-hub" aria-describedby="solix-hub">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://solix.hireparamount.com/" target="_blank" rel="noopener" data-pm="open_solix-hub" aria-describedby="solix-hub">Open<span class="pm-sr-only"> in a new tab</span></a>
-        </div>
-      </li>
-      <li class="app-row" data-words="bundle licensed insurance">
-        <div class="app-row__text"><h3 class="app-row__title" id="license-agent-hub">License hub</h3><p>Computer skills test, speed test and insurance quiz with one link.</p></div>
-        <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://assessment.hireparamount.com/hub_licenseAssessment/" data-pm="copy_license-agent-hub" aria-describedby="license-agent-hub">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://assessment.hireparamount.com/hub_licenseAssessment/" target="_blank" rel="noopener" data-pm="open_license-agent-hub" aria-describedby="license-agent-hub">Open<span class="pm-sr-only"> in a new tab</span></a>
-        </div>
-      </li>
-      </ul>
+      <div data-list="links" data-group="Interview and several steps"><noscript><ul><li><a href="https://videointerview.hireparamount.com/reviewer_login">Video interview</a>: Each interview has its own link.</li><li><a href="https://solix.hireparamount.com/">Solix hub</a>: Profile, two tests, speed test and video interview with one link.</li><li><a href="https://assessment.hireparamount.com/hub_licenseAssessment/">License hub</a>: Computer skills test, speed test and insurance quiz with one link.</li></ul></noscript></div>
     </section>
     <section class="pm-card" aria-labelledby="g-questions-about-the-candidate">
       <div class="pm-stack pm-stack--sm"><h2 class="pm-card__title" id="g-questions-about-the-candidate">Questions about the candidate</h2></div>
-      <ul class="app-rows">
-      <li class="app-row" data-words="candidate survey availability">
-        <div class="app-row__text"><h3 class="app-row__title" id="candidate-profile">Candidate profile</h3><p>What work they want and when. Also called the survey.</p></div>
-        <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://survey.hireparamount.com/" data-pm="copy_candidate-profile-survey" aria-describedby="candidate-profile">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://survey.hireparamount.com/" target="_blank" rel="noopener" data-pm="open_candidate-profile-survey" aria-describedby="candidate-profile">Open<span class="pm-sr-only"> in a new tab</span></a>
-        </div>
-      </li>
-      <li class="app-row" data-words="survey apply insurance">
-        <div class="app-row__text"><h3 class="app-row__title" id="licensed-agent-questions">Licensed agent questions</h3><p>First questions, licenses and booking a call. Also called AEP.</p></div>
-        <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://apply.hireparamount.com/" data-pm="copy_aep-licensed-agent-survey" aria-describedby="licensed-agent-questions">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://apply.hireparamount.com/" target="_blank" rel="noopener" data-pm="open_aep-licensed-agent-survey" aria-describedby="licensed-agent-questions">Open<span class="pm-sr-only"> in a new tab</span></a>
-        </div>
-      </li>
-      </ul>
+      <div data-list="links" data-group="Questions about the candidate"><noscript><ul><li><a href="https://survey.hireparamount.com/">Candidate profile</a>: What work they want and when. Also called the survey.</li><li><a href="https://apply.hireparamount.com/">Licensed agent questions</a>: First questions, licenses and booking a call. Also called AEP.</li></ul></noscript></div>
     </section>
+    <script src="/list.js"></script>
   </main>
 
   <footer class="pm-footer">

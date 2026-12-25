@@ -10,11 +10,13 @@ This repo is public: no internal system, person, client detail or secret goes in
 | `real/`, `stuck/`, `fit/`, `call/` | Candidates: "Is this really Paramount?", help when something does not work, "Can I work from home with what I have?", how to join the call. Other tools and messages link to them |
 | `privacyPolicy.html` | Everyone: what our tools collect. Other tools link to `#usage` |
 | `messages.html` | Recruiters: ready texts and emails to copy. The words are in `messages.js` |
-| `index.html`, `assessmentPortal.html`, `teamApps.html`, `executableProjects.html`, `health.html` | The team: links to copy, web apps, downloads, status |
+| `index.html`, `assessmentPortal.html`, `teamApps.html`, `executableProjects.html`, `health.html` | The team: links to copy, web apps, downloads, and every tool with its status. Their lists come from `apps.js` |
 | `tablePrivacy.html` | An old address that sends people on |
 
 | File | What it is |
 |---|---|
+| `apps.js` | **The one list of our tools.** Its head says what each word means |
+| `list.js` | Draws that list into the four pages |
 | `app.exe`, `executables/` | The signed Windows programs. `app.exe` is the same file as `Paramount Computer Diagnostics.exe` |
 | `pm/` | The shared look, version 1.2.4. A copy: never edit it here |
 | `app.css`, `site.js`, `help.js`, `fit.js`, `messages.js`, `health.js`, `find.js` | The little that only these pages need |
@@ -24,11 +26,17 @@ This repo is public: no internal system, person, client detail or secret goes in
 
 ```
 python3 -m http.server 8941 --bind 127.0.0.1                        # then open http://127.0.0.1:8941
-python3 -I tools/check.py                                           # links, places, same program twice, same version
+python3 -I tools/check.py                                           # links, places, the list of tools, same program twice
 python3 -I tools/check.py https://hireparamount.github.io           # the same, and every file answers live
 ```
 
-Look at 390 and 1280 px, and go through the page with the Tab key.
+Look at 360, 390 and 1280 px, and go through the page with the Tab key.
+
+## A tool is new, gone or has another address
+
+1. Change its entry in `apps.js`. The pages need nothing else. A tool that is switched off loses its entry: Azure still answers for it.
+2. `python3 -I tools/check.py --write` puts the plain list, for browsers without JavaScript, into the pages. The check fails until you did.
+3. For candidates also: a ready message in `messages.js`, and a new address on `real/` (see Traps).
 
 ## Publish, and go back
 
@@ -39,7 +47,8 @@ Back: `git revert -m 1 <merge commit>` and push. Browsers keep a page for 10 min
 
 1. Copy the signed file over `app.exe` and `executables/Paramount Computer Diagnostics.exe`. Both, and the same file.
 2. In `computerDiagnostic.html`: version, date and size in the line under "About the Windows app", a new block on top under "What is new", and
-   the privacy policy if the program reads something new. In `executableProjects.html`: version and date.
+   the privacy policy if the program reads something new. The download and status pages read version and date from that line.
+   Job Scraper: its version and date are in `apps.js`.
 3. Write the licences again. The folder is the `site-packages` of the build:
    `python3 -I tools/notices.py diagnostics --version X.Y --packages FOLDER`. It stops when a part has no licence text,
    and lists our own files, which you then name with `--own`.
@@ -61,11 +70,10 @@ same when that server is away.
 - `app.css` and `site.js` are loaded with a number (`?v=5`). Changed one? Raise the number in the pages that need the change, browsers keep the old file for 10 minutes.
 - See the page as another device: `site.js` reads the browser's name, so change the user agent in the browser's tools. `tools/check.py` does not look at this.
 - **No bare link to the video interviews** (`videointerview.hireparamount.com` alone): it knows no interview, and candidates get stuck there. Each interview has its own link with `/candidate/` in it.
-- An app is new or gone? Change `teamApps.html`, `assessmentPortal.html`, `health.html` and, for candidates, `messages.js`. `data-words` holds other names people type into the search box. A link for candidates also gets a row in the hidden list of `teamApps.html`, which only the search shows.
 - **Never move or rename a file.** Emails, the program itself and other websites link to the pages, to `app.exe`, `executables/`, `images/`,
   `favicon.*` and `twilio/`, and to the places `#privacy`, `#help` and `#usage`.
 - The words "Paramount Computer Diagnostics.exe" must stay on `computerDiagnostic.html`: the uptime check looks for them.
 - The pages forbid inline scripts and styles, and scripts from other sites (the `Content-Security-Policy` line). A new script goes into a file.
 - The program's Help button opens `computerDiagnostic.html#help`. The titles there are the program's own messages: keep them the same.
 - The label "Recruiter code" is in emails to candidates. Don't rename it.
-- The status page can only see that another site answers, not what it answers: the browser does not allow more. An app that is switched off in Azure still answers, so take its row out.
+- The status page can only see that another site answers, not what it answers: the browser does not allow more.
