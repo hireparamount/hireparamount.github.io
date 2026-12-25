@@ -55,7 +55,6 @@ html:not([data-start]) [data-for="windows"], [data-start="windows"] [data-for="w
 .pm-one .app-folds .app-summary { font-size: inherit; }
 .app-message { padding: var(--pm-space-3) var(--pm-space-4); border-left: 4px solid var(--pm-info); background: var(--pm-info-soft); overflow-wrap: anywhere; }
 .app-question { gap: var(--pm-space-3); }
-[tabindex="-1"]:focus { outline: none; } /* a heading that gets the focus by script */
 
 /* The search box, and the team page: each row is one big link. */
 .app-find { max-width: 32rem; }

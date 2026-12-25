@@ -16,7 +16,7 @@ This repo is public: no internal system, person, client detail or secret goes in
 | File | What it is |
 |---|---|
 | `app.exe`, `executables/` | The signed Windows programs. `app.exe` is the same file as `Paramount Computer Diagnostics.exe` |
-| `pm/` | The shared look, version 1.2.3. A copy: never edit it here |
+| `pm/` | The shared look, version 1.2.4. A copy: never edit it here |
 | `app.css`, `site.js`, `help.js`, `fit.js`, `messages.js`, `health.js`, `find.js` | The little that only these pages need |
 | `THIRD-PARTY-NOTICES.txt`, `tools/notices*` | Licences of the free software inside the programs, and the script that writes the file |
 
@@ -49,15 +49,16 @@ Back: `git revert -m 1 <merge commit>` and push. Browsers keep a page for 10 min
 ## Usage data
 
 The pages with the `usage.js` line in the head tell our own server which buttons are pressed and where people get stuck, never who it was
-(`privacyPolicy.html#usage`). That file is an unchanged copy of the usage server's `pm.js` 1.0.1. It
+(`privacyPolicy.html#usage`). That file is an unchanged copy of the usage server's `pm.js` 1.1.0. It
 lives here so that no other server can change these pages: copy a new version by hand. The names are in `data-pm` (buttons) and
-`data-pm-step` (steps), and the server keeps only names on its own list: a new name needs a line there too. The pages work the
+`data-pm-step` (steps), and the server keeps only names on its own list: a new name needs a line there too.
+A name never says which problem somebody has or what a person picked: every fold-out on a help page is `open_topic`. The pages work the
 same when that server is away.
 
 ## Traps
 
 - **A new web address for candidates belongs on `real/`**, or people take it for a fake. `tools/check.py` fails when a page or a ready message here uses an address with our name that is missing. It cannot see what only our apps or mails use. Every address that ends in .hireparamount.com is covered.
-- `app.css` and `site.js` are loaded with a number (`?v=4`). Changed one? Raise the number in the pages that need the change, browsers keep the old file for 10 minutes.
+- `app.css` and `site.js` are loaded with a number (`?v=5`). Changed one? Raise the number in the pages that need the change, browsers keep the old file for 10 minutes.
 - See the page as another device: `site.js` reads the browser's name, so change the user agent in the browser's tools. `tools/check.py` does not look at this.
 - **No bare link to the video interviews** (`videointerview.hireparamount.com` alone): it knows no interview, and candidates get stuck there. Each interview has its own link with `/candidate/` in it.
 - An app is new or gone? Change `teamApps.html`, `assessmentPortal.html`, `health.html` and, for candidates, `messages.js`. `data-words` holds other names people type into the search box. A link for candidates also gets a row in the hidden list of `teamApps.html`, which only the search shows.

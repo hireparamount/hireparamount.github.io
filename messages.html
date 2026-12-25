@@ -9,28 +9,28 @@
   <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/pm/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
-  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.3">
-  <link rel="stylesheet" href="/app.css?v=4">
-  <script src="/pm/paramount.js?v=1.2.3" defer></script>
-  <script src="/messages.js" defer></script>
-  <script src="/usage.js?v=1.0.1" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="messages" async></script>
+  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.4">
+  <link rel="stylesheet" href="/app.css?v=5">
+  <script src="/pm/paramount.js?v=1.2.4" defer></script>
+  <script src="/messages.js?v=3" defer></script>
+  <script src="/usage.js?v=1.1.0" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="messages" async></script>
 </head>
 <body class="pm-page">
-  <a class="pm-skip" href="#main">Skip to content</a>
+  <a class="pm-skip" data-pm="skip" href="#main">Skip to content</a>
   <header class="pm-nav">
     <div class="pm-container pm-nav__inner">
-      <a class="pm-nav__brand" href="/index.html">
+      <a class="pm-nav__brand" data-pm="logo" href="/index.html">
         <img src="/pm/logo-navy.svg" alt="Paramount" width="88" height="56">
         <span class="pm-nav__app">Tools</span>
       </a>
       <nav aria-label="Main">
         <ul class="pm-nav__links">
-          <li><a href="/index.html">Overview</a></li>
-          <li><a href="/assessmentPortal.html">Links</a></li>
-          <li><a href="/messages.html" aria-current="page">Messages</a></li>
-          <li><a href="/teamApps.html">Apps</a></li>
-          <li><a href="/executableProjects.html">Downloads</a></li>
-          <li><a href="/health.html">Status</a></li>
+          <li><a data-pm="menu_overview" href="/index.html">Overview</a></li>
+          <li><a data-pm="menu_links" href="/assessmentPortal.html">Links</a></li>
+          <li><a data-pm="menu_messages" href="/messages.html" aria-current="page">Messages</a></li>
+          <li><a data-pm="menu_apps" href="/teamApps.html">Apps</a></li>
+          <li><a data-pm="menu_downloads" href="/executableProjects.html">Downloads</a></li>
+          <li><a data-pm="menu_status" href="/health.html">Status</a></li>
         </ul>
       </nav>
     </div>
@@ -48,21 +48,21 @@
     <div class="pm-field">
       <span class="pm-label" id="kind-label">Which message?</span>
       <div class="pm-chips" role="group" aria-labelledby="kind-label">
-        <button class="pm-chip" type="button" value="invite" aria-pressed="true" data-pm="kind_invite">Please do this step</button>
-        <button class="pm-chip" type="button" value="result" aria-pressed="false" data-pm="kind_result">We have your result</button>
+        <button class="pm-chip" type="button" value="invite" aria-pressed="true" data-pm="pick_kind">Please do this step</button>
+        <button class="pm-chip" type="button" value="result" aria-pressed="false" data-pm="pick_kind">We have your result</button>
       </div>
     </div>
     <div class="pm-grid pm-grid--narrow">
-      <div class="pm-field"><label class="pm-label" for="who">Their first name</label><input class="pm-input" id="who" autocomplete="off" data-pm="type_name"></div>
-      <div class="pm-field"><label class="pm-label" for="job">The job</label><input class="pm-input" id="job" autocomplete="off" placeholder="Example: sales" data-pm="type_job"></div>
-      <div class="pm-field"><label class="pm-label" for="me">Your name</label><input class="pm-input" id="me" autocomplete="off" data-pm="type_me"></div>
+      <div class="pm-field"><label class="pm-label" for="who">Their first name</label><input class="pm-input" id="who" autocomplete="off" data-pm="fill_in"></div>
+      <div class="pm-field"><label class="pm-label" for="job">The job</label><input class="pm-input" id="job" autocomplete="off" placeholder="Example: sales" data-pm="fill_in"></div>
+      <div class="pm-field"><label class="pm-label" for="me">Your name</label><input class="pm-input" id="me" autocomplete="off" data-pm="fill_in"></div>
     </div>
     <div class="pm-field" id="link-field" hidden>
       <label class="pm-label" for="link">The link they need</label>
       <p class="pm-help" id="link-help"></p>
       <p id="get-link" hidden><a href="https://videointerview.hireparamount.com/reviewer_login" target="_blank" rel="noopener" data-pm="get_video_link">Open the video interview tool<span class="pm-sr-only"> in a new tab</span></a></p>
-      <p class="pm-error" id="link-error" role="alert" hidden>This link opens no interview. Copy the one that has /candidate/ in it.</p>
-      <input class="pm-input" id="link" autocomplete="off" aria-describedby="link-help link-error" data-pm="type_link">
+      <p class="pm-error" id="link-error" data-pm-msg="link_wrong" role="alert" hidden>This link opens no interview. Copy the one that has /candidate/ in it.</p>
+      <input class="pm-input" id="link" autocomplete="off" aria-describedby="link-help link-error" data-pm="fill_in">
     </div>
     <p class="pm-muted">We keep only your own name, in this browser.</p>
     <section class="pm-block" aria-labelledby="text-title">

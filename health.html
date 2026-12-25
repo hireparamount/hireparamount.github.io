@@ -9,28 +9,28 @@
   <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/pm/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
-  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.3">
-  <link rel="stylesheet" href="/app.css?v=4">
-  <script src="/pm/paramount.js?v=1.2.3" defer></script>
+  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.4">
+  <link rel="stylesheet" href="/app.css?v=5">
+  <script src="/pm/paramount.js?v=1.2.4" defer></script>
   <script src="/health.js" defer></script>
 </head>
 <body class="pm-page">
-  <a class="pm-skip" href="#main">Skip to content</a>
+  <a class="pm-skip" data-pm="skip" href="#main">Skip to content</a>
 
   <header class="pm-nav">
     <div class="pm-container pm-nav__inner">
-      <a class="pm-nav__brand" href="/">
+      <a class="pm-nav__brand" data-pm="logo" href="/">
         <img src="/pm/logo-navy.svg" alt="Paramount" width="88" height="56">
         <span class="pm-nav__app">Tools</span>
       </a>
       <nav aria-label="Main">
         <ul class="pm-nav__links">
-          <li><a href="/">Overview</a></li>
-          <li><a href="/assessmentPortal.html">Links</a></li>
-          <li><a href="/messages.html">Messages</a></li>
-          <li><a href="/teamApps.html">Apps</a></li>
-          <li><a href="/executableProjects.html">Downloads</a></li>
-          <li><a href="/health.html" aria-current="page">Status</a></li>
+          <li><a data-pm="menu_overview" href="/">Overview</a></li>
+          <li><a data-pm="menu_links" href="/assessmentPortal.html">Links</a></li>
+          <li><a data-pm="menu_messages" href="/messages.html">Messages</a></li>
+          <li><a data-pm="menu_apps" href="/teamApps.html">Apps</a></li>
+          <li><a data-pm="menu_downloads" href="/executableProjects.html">Downloads</a></li>
+          <li><a data-pm="menu_status" href="/health.html" aria-current="page">Status</a></li>
         </ul>
       </nav>
     </div>
@@ -78,20 +78,20 @@
           <div class="app-row__text"><h3 class="app-row__title"><a href="https://speedtest.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="new-tab">Speed test</a></h3></div>
           <span class="pm-badge" data-state>Not checked</span>
         </li>
-        <li class="app-row app-row--short" data-check="https://hireparamount.eastus.cloudapp.azure.com/typingAssessment/health">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="https://hireparamount.eastus.cloudapp.azure.com/typingAssessment/" target="_blank" rel="noopener" aria-describedby="new-tab">Typing test</a></h3></div>
+        <li class="app-row app-row--short" data-check="https://assessment.hireparamount.com/typingAssessment/health">
+          <div class="app-row__text"><h3 class="app-row__title"><a href="https://assessment.hireparamount.com/typingAssessment/" target="_blank" rel="noopener" aria-describedby="new-tab">Typing test</a></h3></div>
           <span class="pm-badge" data-state>Not checked</span>
         </li>
         <li class="app-row app-row--short" data-check="https://assessment.hireparamount.com/computerAssessment/health">
           <div class="app-row__text"><h3 class="app-row__title"><a href="https://assessment.hireparamount.com/computerAssessment/" target="_blank" rel="noopener" aria-describedby="new-tab">Computer skills test</a></h3></div>
           <span class="pm-badge" data-state>Not checked</span>
         </li>
-        <li class="app-row app-row--short" data-check="https://hireparamount.eastus.cloudapp.azure.com/comprehensionAssessment/health">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="https://hireparamount.eastus.cloudapp.azure.com/comprehensionAssessment/" target="_blank" rel="noopener" aria-describedby="new-tab">Insurance quiz</a></h3><p>Also called comprehension.</p></div>
+        <li class="app-row app-row--short" data-check="https://assessment.hireparamount.com/comprehensionAssessment/health">
+          <div class="app-row__text"><h3 class="app-row__title"><a href="https://assessment.hireparamount.com/comprehensionAssessment/" target="_blank" rel="noopener" aria-describedby="new-tab">Insurance quiz</a></h3><p>Also called comprehension.</p></div>
           <span class="pm-badge" data-state>Not checked</span>
         </li>
-        <li class="app-row app-row--short" data-check="https://hireparamount.eastus.cloudapp.azure.com/salesAssessment/health">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="https://hireparamount.eastus.cloudapp.azure.com/salesAssessment/" target="_blank" rel="noopener" aria-describedby="new-tab">Sales quiz</a></h3></div>
+        <li class="app-row app-row--short" data-check="https://assessment.hireparamount.com/salesAssessment/health">
+          <div class="app-row__text"><h3 class="app-row__title"><a href="https://assessment.hireparamount.com/salesAssessment/" target="_blank" rel="noopener" aria-describedby="new-tab">Sales quiz</a></h3></div>
           <span class="pm-badge" data-state>Not checked</span>
         </li>
         <li class="app-row app-row--short" data-check="https://videointerview.hireparamount.com/health">
@@ -110,8 +110,8 @@
           <div class="app-row__text"><h3 class="app-row__title"><a href="https://solix.hireparamount.com/" target="_blank" rel="noopener" aria-describedby="new-tab">Solix hub</a></h3><p>Several steps with one link.</p></div>
           <span class="pm-badge" data-state>Not checked</span>
         </li>
-        <li class="app-row app-row--short" data-check="https://hireparamount.eastus.cloudapp.azure.com/hub_licenseAssessment/health">
-          <div class="app-row__text"><h3 class="app-row__title"><a href="https://hireparamount.eastus.cloudapp.azure.com/hub_licenseAssessment/" target="_blank" rel="noopener" aria-describedby="new-tab">License agent hub</a></h3><p>Several steps with one link.</p></div>
+        <li class="app-row app-row--short" data-check="https://assessment.hireparamount.com/hub_licenseAssessment/health">
+          <div class="app-row__text"><h3 class="app-row__title"><a href="https://assessment.hireparamount.com/hub_licenseAssessment/" target="_blank" rel="noopener" aria-describedby="new-tab">License hub</a></h3><p>Several steps with one link.</p></div>
           <span class="pm-badge" data-state>Not checked</span>
         </li>
         <li class="app-row app-row--short" data-check="https://taxjobs.hireparamount.com/health">
@@ -160,7 +160,7 @@
     <div class="pm-container pm-footer__inner">
       <span>Paramount Staffing, LLC</span>
       <ul class="pm-footer__links">
-        <li><a href="https://www.hireparamount.com/privacy-policy">Privacy policy</a></li>
+        <li><a data-pm="privacy" href="https://www.hireparamount.com/privacy-policy">Privacy policy</a></li>
         <li><a href="mailto:support@hireparamount.com">support@hireparamount.com</a></li>
       </ul>
     </div>

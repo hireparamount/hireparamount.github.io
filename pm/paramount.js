@@ -1,9 +1,10 @@
-/* Paramount design system v1.2.3 (2026-12-24)
+/* Paramount design system v1.2.4 (2026-12-24)
  * Optional helpers for paramount.css. A copy: do not edit it in an app.
  *   <script src="paramount.js" defer></script>     no inline script needed, sends nothing
  * In the HTML:  form[data-pm-form]  form[data-pm-steps]  form[data-pm-keep=KEY]  [data-pm-forget=KEY]  input[data-pm-email]
  *               form[data-pm-sent=URL]  fieldset[data-pm-any=TEXT]  [data-pm-kept=KEY]  button[data-pm-sure=TEXT]  a[data-pm-go]
- *               a[data-pm-share=URL]  [data-pm-ask]  [data-pm-open=ID]  [data-pm-close]  [data-pm-copy=TEXT]  [data-pm-drop]  html[data-pm-frame]
+ *               a[data-pm-help]  [data-pm-page=NAME]  .pm-consent  a[data-pm-share=URL]  [data-pm-ask]  [data-pm-open=ID]  [data-pm-close]  [data-pm-copy=TEXT]
+ *               [data-pm-drop]  html[data-pm-frame]
  * From a script: pm.toast  pm.notice  pm.errors  pm.clearErrors  pm.busy  pm.timer  pm.online  pm.go  pm.forget  pm.scan
  * Stores nothing, except what was typed into a form[data-pm-keep]: on this device only, for one day, or until data-pm-forget.
  * data-pm-forget leaves one mark "sent" in this tab, for the back button.
@@ -11,7 +12,7 @@
 (function () {
   "use strict";
   var d = document, pm = (window.pm = window.pm || {});
-  pm.version = "1.2.3";
+  pm.version = "1.2.4";
 
   function make(tag, cls, text) {
     var e = d.createElement(tag);
@@ -36,20 +37,50 @@
     if (on) btn.setAttribute("aria-busy", "true"); else btn.removeAttribute("aria-busy");
   };
 
-  /* ---- Notice above the main button: pm.notice(form, {title, text, code, kind}), pm.notice(form) takes it away. ---- */
+  /* ---- Notice above the main button: pm.notice(form, {title, text, code, kind, id}), pm.notice(form) takes it away. ---- */
   pm.notice = function (where, o) {
     var old = where.querySelector("[data-pm-notice]"); if (old) old.remove();
     if (!o) return;
     var box = make("div", "pm-alert pm-alert--" + (o.kind || "warning")), body = box.appendChild(make("div", "pm-alert__body"));
     box.setAttribute("data-pm-notice", ""); box.setAttribute("role", "alert");
+    if (o.id) box.setAttribute("data-pm-msg", o.id);   /* a fixed name for the usage tool, never the words */
     if (o.title) body.appendChild(make("p", "pm-alert__title", o.title));
     if (o.text) body.appendChild(make("p", "", o.text));
-    if (o.code) { var c = body.appendChild(make("p", "pm-code", "Code for your recruiter: ")); c.appendChild(make("b", "", o.code)); }
+    if (o.code) {
+      var h = body.appendChild(make("p", "", "If it happens again, write to ")), a = h.appendChild(make("a", "", DESK)); a.setAttribute("data-pm-help", ""); h.append(".");
+      var c = body.appendChild(make("p", "pm-code", "Code: ")); c.appendChild(make("b", "", o.code)); desk(a);
+    }
     var at = where.querySelector(".pm-actions");
     if (at) at.before(box); else where.appendChild(box);
     box.scrollIntoView({ block: "center" });
     return box;
   };
+
+  /* ---- a[data-pm-help]: the mail to the one address for a page that does not work. It says the app, the code on this page, the page's fixed name and the time.
+     The page name comes from [data-pm-page] or the usage tag, never from the address, the title or a heading: those can hold a person's name or a key. ---- */
+  var DESK = "support@hireparamount.com";
+  function desk(a) {
+    var app = d.querySelector(".pm-nav__app"), at = d.querySelector("[data-pm-page]") || d.querySelector("script[data-page]"), form = d.querySelector("form[data-pm-steps]"),
+      code = (a.closest("[data-pm-notice]") || d).querySelector(".pm-code b"), step = form && form.pmSteps && (form.pmSteps.now() || form).getAttribute("data-pm-step"), lines = ["What happened?", "", "", ""];
+    app = app ? app.textContent.trim() : "Paramount"; code = code && code.getClientRects().length ? code.textContent.trim() : "";
+    if (!/^([0-9a-f]{8}|(?=.*\d)(?=.*[A-Z])[0-9A-Z]{6,8})$/.test(code)) code = "";   /* our own kind of code, never a name or a phone number */
+    at = ((at && (at.getAttribute("data-pm-page") || at.getAttribute("data-page"))) || "").split(/[?#]/)[0]; if (/[@%]|\d{5}|[\w-]{25}/.test(at)) at = "";
+    if (at) lines.push("Page: " + at + (step ? ", " + step : ""));
+    lines.push("Time: " + new Date().toLocaleString("en-US", { dateStyle: "medium", timeStyle: "long" }));
+    a.href = "mailto:" + DESK + "?subject=" + encodeURIComponent("[" + app + "] Problem" + (code ? ", code " + code : "")) + "&body=" + encodeURIComponent(lines.join("\r\n"));
+    if (!a.hasAttribute("data-pm")) a.setAttribute("data-pm", "help_mail");
+  }
+  d.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[data-pm-help]"); if (a) desk(a); }, true);
+
+  /* ---- .pm-consent in .pm-actions: the sentence above the button that says what a press means. Read out with the button; in steps only on the page that sends. ---- */
+  function consent(root, off) {
+    all(".pm-actions > .pm-consent", root).forEach(function (p) {
+      var b = p.parentNode.querySelector(".pm-btn:not(.pm-btn--ghost):not(.pm-btn--secondary)");
+      if (off != null) p.hidden = off;
+      if (!p.id) p.id = "pm-consent" + all(".pm-consent[id]").length;
+      if (b) describe(b, p.id, !p.hidden);
+    });
+  }
 
   /* ---- Form errors: a list on top, one message at each field, focus on the list. ---- */
   function control(form, id) { return form.querySelector("#" + CSS.escape(id)) || form.elements[id]; }
@@ -70,7 +101,8 @@
     all(".pm-error[data-pm-auto]", form).forEach(function (m) { clearField(m); });
     var s = form.querySelector(".pm-errors"); if (s) s.hidden = true;
   };
-  /* pm.errors(form, [{id: "email", text: "Enter your email address"}, {text: "Not tied to one field"}]) */
+  /* pm.errors(form, [{id: "email", text: "Enter your email address"}, {text: "Not tied to one field", msg: "email_unknown"}])
+     msg: a fixed name of this message for the usage tool. */
   pm.errors = function (form, list) {
     pm.clearErrors(form);
     if (!list.length) return;
@@ -84,13 +116,15 @@
     var ul = box.appendChild(make("ul"));
     list.forEach(function (e, i) {
       var li = ul.appendChild(make("li")), c = e.id && first(control(form, e.id));
+      if (e.msg && !only) li.setAttribute("data-pm-msg", e.msg);
       if (!c) { li.textContent = e.text; return; }
       if (!c.id) c.id = "pm-f" + i + "-" + (c.name || "x");
       var a = li.appendChild(make("a", "", e.text));
-      a.href = "#" + c.id;
+      a.href = "#" + c.id; a.setAttribute("data-pm", "fix_field");
       a.addEventListener("click", function (ev) { ev.preventDefault(); c.focus(); c.scrollIntoView({ block: "center" }); });
       var h = holder(c), group = c.type === "radio" || h.matches(".pm-fieldset"), msg = make("p", "pm-error", e.text);
       msg.id = c.id + "-error"; msg.setAttribute("data-pm-auto", "");
+      if (e.msg && only) msg.setAttribute("data-pm-msg", e.msg);
       if (group) {
         h.classList.add("is-invalid"); describe(h, msg.id, true);
         /* On the answers, not on the fieldset: the usage tool takes the name from there, and counts the group once. */
@@ -103,7 +137,11 @@
         h.insertBefore(msg, at);
       }
     });
-    if (only) { only.focus({ preventScroll: true }); holder(only).scrollIntoView({ block: "center" }); return; }
+    if (only) {
+      var part = holder(only), said = part.querySelector(".pm-error");
+      only.focus({ preventScroll: true }); (said && part.offsetHeight > innerHeight / 2 ? said : part).scrollIntoView({ block: "center" });   /* a long list of answers: the message, not the middle of the list */
+      return;
+    }
     box.focus();
     box.scrollIntoView({ block: "nearest" });
   };
@@ -150,11 +188,13 @@
     });
     return list;
   };
-  /* Mended: the red message goes at once. */
+  /* Mended, or typed again: the red message and the hint go at once. */
   ["input", "change"].forEach(function (n) { d.addEventListener(n, function (e) {
-    if (n === "change" && !/^(file|radio|checkbox|select-one)$/.test(e.target.type)) return;   /* a typed field moves nothing while you press a button */
+    if (n === "change" && !/^(file|radio|checkbox|select-one)$/.test(e.target.type)) return;
     var c = e.target, h = c.form && c.form.pmOn && holder(c), g = h && h.closest("[data-pm-any]");
-    if (h && h.querySelector(".pm-error[data-pm-auto]") && !problem(c) && !(g && !g.querySelector(":checked"))) clearField(c);
+    var typed = n === "input" && !/^(radio|checkbox|file|select)/.test(c.type), hint = typed && c.form && holder(c).querySelector("[data-pm-hint]");
+    if (hint) hint.remove();
+    if (h && h.querySelector(".pm-error[data-pm-auto]") && (typed || !problem(c)) && !(g && !g.querySelector(":checked"))) clearField(c);
   }); });
   /* Capture: runs before the app's own submit handler. A form with a problem never reaches it. */
   d.addEventListener("submit", function (e) {
@@ -169,7 +209,7 @@
     var gone = (!w || w.last()) && !f.pmNoFile && files(f).filter(function (c) { return c.pmLost; })[0];
     if (gone) {
       stop(); f.pmNoFile = true;
-      pm.notice(f, { title: "Your file is missing.", text: "Please add " + gone.pmLost + " again. Or press the button again to send without it." }); return;
+      pm.notice(f, { id: "file_missing", title: "Your file is missing.", text: "Please add " + gone.pmLost + " again. Or press the button again to send without it." }); return;
     }
     if (all("[data-pm-email]", w ? w.now() : f).some(suggest)) { stop(); return; }
     if (w && !w.last()) { stop(); w.next(); return; }
@@ -179,12 +219,12 @@
   window.addEventListener("submit", function (e) {
     var f = e.target, b = e.submitter;
     if (!f.matches || !f.matches("form[data-pm-form]") || e.defaultPrevented) return;
-    /* data-pm-keep: look for a connection first, so a dead line never swaps the page for the browser's own error. */
-    if (f.hasAttribute("data-pm-keep") && b && !f.pmGo) {
-      e.preventDefault(); pm.busy(b, true);
+    /* "No internet", or data-pm-keep: ask our server first. If it answers, the form goes out by itself, else it stays with what was typed. */
+    if ((navigator.onLine === false || f.hasAttribute("data-pm-keep")) && !f.pmGo && (b && b.getAttribute("formmethod") || f.getAttribute("method")) !== "dialog") {
+      e.preventDefault(); if (f.pmAsks) return; f.pmAsks = true; pm.busy(b, true);
       pm.online().then(function (ok) {
-        pm.busy(b, false);
-        if (ok) { f.pmGo = true; b.click(); } else offline(f);
+        f.pmAsks = false; pm.busy(b, false); if (b) b.disabled = false;
+        if (!ok) offline(f); else { f.pmGo = true; if (b) b.click(); else if (f.requestSubmit) f.requestSubmit(); else f.submit(); }
       });
       return;
     }
@@ -210,7 +250,7 @@
         var m = d.querySelector("main");
         if (ok) { location.replace(url); return; }
         m.classList.add("is-offline");
-        if (!m.querySelector("[data-pm-notice]")) pm.notice(m, { title: "You are offline.", text: "Please keep this page open. We go on when your internet is back." });
+        if (!m.querySelector("[data-pm-notice]")) pm.notice(m, { id: "offline", title: "You are offline.", text: "Please keep this page open. We go on when your internet is back." });
         setTimeout(ask, 3000);
       });
     })();
@@ -222,10 +262,10 @@
     e.preventDefault(); pm.go(a.href, a);
   });
   function offline(f) {
-    pm.notice(f, { title: "You are offline.", text: "What you typed is still here. Check your internet, then press the button again." });
+    pm.notice(f, { id: "offline", title: "You are offline.", text: "What you typed is still here. Check your internet, then press the button again." });
   }
   window.addEventListener("offline", function () { all("form[data-pm-keep]").forEach(offline); });
-  window.addEventListener("online", function () { all("form[data-pm-keep]").forEach(function (f) { pm.notice(f); }); });
+  window.addEventListener("online", function () { all('form [data-pm-notice][data-pm-msg="offline"]').forEach(function (n) { n.remove(); }); });
 
   /* ---- Keep what was typed: form[data-pm-keep="survey-<something of this person>"]. Never passwords, files, hidden fields. ---- */
   var DAY = 864e5, PRE = "pm-keep:";
@@ -287,27 +327,29 @@
     }
     return row[b.length];
   }
+  var SLIP = /\.(con|cmo|ocm|cim|vom|xom|cpm|comm|coom|conm|ccom|(nte|ent|ner))$/i;   /* no such ending: always a slip */
   function better(mail) {
     var at = mail.lastIndexOf("@"), host = mail.slice(at + 1).toLowerCase(), name = host.split(".")[0], hit = "";
     if (at < 1 || !host || MAIL.indexOf(host) > -1) return "";
     MAIL.some(function (m) { return host.length > 5 && m.length > 6 && far(host, m) <= 2 && far(name, m.split(".")[0]) <= 2 && (hit = m); });
+    if (!hit && SLIP.test(host)) hit = host.replace(SLIP, function (x, y, net) { return net ? ".net" : ".com"; });
     return hit && mail.slice(0, at + 1) + hit;
   }
   function suggest(c) {
-    var h = holder(c), old = h.querySelector("[data-pm-hint]"), good = better(c.value.trim());
+    var h = holder(c), old = h.querySelector("[data-pm-hint]"), good = better(c.value.trim()), slip = SLIP.test(c.value.trim());
     if (old) old.remove();
-    if (!good || c.pmAsked === c.value) return false;
+    if (!good || (!slip && c.pmAsked === c.value)) return false;
     c.pmAsked = c.value;
-    var p = make("p", "pm-suggest", "Did you mean "), b = p.appendChild(make("button", "", good));
-    p.append("? If yours is right, press the button again.");
-    p.setAttribute("data-pm-hint", ""); p.setAttribute("role", "alert"); b.type = "button";
+    var p = make("p", "pm-suggest", slip ? "Check the end of your email. Is it " + good.slice(good.lastIndexOf(".")) + "? Press the right one: " : "Did you mean "), b = p.appendChild(make("button", "", good));
+    if (!slip) p.append("? If yours is right, press the button again.");
+    p.setAttribute("data-pm-hint", ""); p.setAttribute("data-pm-msg", "email_typo"); p.setAttribute("role", "alert"); b.type = "button"; b.setAttribute("data-pm", "fix_email");
     b.addEventListener("click", function () { c.value = good; p.remove(); c.dispatchEvent(new Event("change", { bubbles: true })); c.focus(); });
     h.appendChild(p); p.scrollIntoView({ block: "center" });
     return true;
   }
 
   /* ---- One question per screen, made from one normal form: form[data-pm-steps] with [data-pm-step="name"] parts.
-     The name is also the step name of the usage tool (monitoring/clients/USAGE.md), so it is fixed text, never an answer.
+     The name is also the step name of the usage tool, so it is fixed text, never an answer.
      A part with data-pm-skip is left out (set it from the app). A part with data-pm-review lists the answers with "Change".
      Back and the browser's back button go one question back and lose nothing. Event "pm:step" tells the app where we are. ---- */
   function steps(f) {
@@ -327,7 +369,7 @@
       pm.clearErrors(f); pm.notice(f);
       if (review(p)) fill(p, u);
       if (where) { where.textContent = review(p) ? "Last page" : toReview ? "Change your answer" : word + " " + (here + 1) + " of " + n; if (bar) { bar.max = u.length; bar.value = toReview ? u.length : here + 1; } }
-      btn.textContent = here === u.length - 1 ? send : "Next";
+      btn.textContent = here === u.length - 1 ? send : "Next"; consent(f, here < u.length - 1);
       if (how === "push") history.pushState({ pmStep: here, pmIn: true, pmReview: toReview }, ""); else if (how) history.replaceState(Object.assign({}, history.state, { pmStep: here }), "");
       if (f.hasAttribute("data-pm-keep") && how && how !== "first") save(f);   /* only looking is not an answer */
       if (how !== "first") {
@@ -352,7 +394,7 @@
           }).filter(Boolean).join("\n");
           var row = list.appendChild(make("div")), lab = /^(radio|checkbox)$/.test(c.type) && c.closest("fieldset") ? c.closest("fieldset").querySelector("legend") : c.labels[0], name = lab ? bare(lab) : labelOf(c);
           row.appendChild(make("dt", "", name)); row.appendChild(make("dd", "", text || (c.pmLost ? "Please add it again: " + c.pmLost : c.type === "file" ? "Not added" : "No answer")));
-          var ch = row.appendChild(make("dd")).appendChild(make("button", "pm-btn pm-btn--ghost", "Change")); ch.type = "button";
+          var ch = row.appendChild(make("dd")).appendChild(make("button", "pm-btn pm-btn--ghost", "Change")); ch.type = "button"; ch.setAttribute("data-pm", "change");
           ch.appendChild(make("span", "pm-sr-only", ": " + name));
           ch.addEventListener("click", function () { toReview = true; show(i, "push"); });
         });
@@ -367,7 +409,7 @@
         toReview = flag(); show(s != null ? s : old || 0, "first");
         if (s != null || !old) return;
         var p = make("p", "pm-muted", "Welcome back. We kept your answers. " + (got.lost ? "Please add your file again. " : "")), b = p.appendChild(make("button", "pm-link", "Start again")); b.type = "button";
-        p.setAttribute("data-pm-welcome", ""); b.setAttribute("data-pm-sure", "Yes, delete my answers"); b.setAttribute("data-pm-no", "No, keep them");
+        p.setAttribute("data-pm-welcome", ""); b.setAttribute("data-pm-sure", "Yes, delete my answers"); b.setAttribute("data-pm-no", "No, keep them"); b.setAttribute("data-pm", "start_again");
         b.addEventListener("click", function () {
           files(f).forEach(function (c) { c.pmLost = ""; }); all(".pm-suggest", f).forEach(function (x) { x.remove(); });
           pm.forget(f.getAttribute("data-pm-keep")); f.reset(); history.replaceState({}, ""); p.remove(); show(0, "replace"); });
@@ -390,7 +432,7 @@
   var press = null;
   window.addEventListener("click", function (e) {
     if (!e.isTrusted || !e.target.closest) return;   /* a script may press again: "send" after the connection check */
-    var main = e.target.closest("form[data-pm-steps] :is([type=submit], .pm-answers button, [data-pm-welcome] button)");
+    var b = e.target.closest("button, input"), main = b && b.form && b.form.matches("form[data-pm-form]") && (b.type === "submit" || b.closest(".pm-answers, [data-pm-welcome]"));
     var twice = press && e.timeStamp - press.timeStamp < 600 && Math.abs(e.clientX - press.clientX) < 40 && Math.abs(e.clientY - press.clientY) < 40;
     if (twice && (e.detail || main)) { e.preventDefault(); e.stopImmediatePropagation(); return; }
     if (main) press = e;
@@ -407,7 +449,7 @@
     b.pmSure = Date.now(); b.textContent = b.getAttribute("data-pm-sure");
     e.preventDefault(); e.stopImmediatePropagation();
     function calm() { clearTimeout(t); if (no) { if (no === d.activeElement) b.focus({ preventScroll: true }); no.remove(); } b.pmSure = 0; b.textContent = old; }
-    if (no) { no.type = "button"; no.addEventListener("click", calm); b.after(" ", no); }
+    if (no) { no.type = "button"; no.setAttribute("data-pm", "keep"); no.addEventListener("click", calm); b.after(" ", no); }
     t = setTimeout(calm, 12000);
   }, true);
 
@@ -476,6 +518,19 @@
       var got = f.hasAttribute("data-pm-keep") && restore(f);
       if (f.hasAttribute("data-pm-steps")) { steps(f); f.pmSteps.start(got); }
     });
+    consent(root); all("a[data-pm-help]", root).forEach(desk);
+    /* Phone: the menu shows the open page, and fades at the side where there is more. */
+    all(".pm-nav__links", root).forEach(function (u) {
+      var on = u.querySelector("[aria-current]");
+      function edge() { var x = Math.abs(u.scrollLeft); u.classList.toggle("is-more-before", x > 4); u.classList.toggle("is-more-after", x + u.clientWidth < u.scrollWidth - 4); }
+      function show() {
+        if (on) { var a = on.getBoundingClientRect(), b = u.getBoundingClientRect(); u.scrollLeft += a.left - b.left - (b.width - a.width) / 2; }
+        edge();
+      }
+      if (u.pmAt !== on) { u.pmAt = on; show(); }
+      if (u.pmMenu) return; u.pmMenu = true; edge();
+      u.addEventListener("scroll", edge, { passive: true }); window.addEventListener("resize", edge); window.addEventListener("load", show);
+    });
     all("[data-pm-forget]", root).forEach(function (x) {
       var k = x.getAttribute("data-pm-forget"); pm.forget(k);
       try { sessionStorage.setItem("pm-sent:" + k, "1"); } catch (y) { /* no storage */ }
@@ -514,11 +569,11 @@
           if (types.length && ext.length === types.length && !ext.some(function (t) { return f.name.toLowerCase().endsWith(t); })) big = f.name + " does not work here. Please choose one of these: " + ext.join(" ").replace(/\./g, "").toUpperCase().replace(/DOCX?( DOCX?)?/, "Word").replace(/ /g, ", ") + ".";
           if (max && mb > max || big) return;
           var li = list.appendChild(make("li", "", "Added: " + f.name + " (" + (mb < 0.1 ? Math.ceil(f.size / 1024) + " KB" : mb.toFixed(1) + " MB") + ") "));
-          var no = li.appendChild(make("button", "pm-link", "Remove")); no.type = "button"; no.appendChild(make("span", "pm-sr-only", " " + f.name));
+          var no = li.appendChild(make("button", "pm-link", "Remove")); no.type = "button"; no.setAttribute("data-pm", "remove_file"); no.appendChild(make("span", "pm-sr-only", " " + f.name));
           no.addEventListener("click", function () { input.value = ""; input.dispatchEvent(new Event("change", { bubbles: true })); input.focus(); });
         });
         /* A file that does not work is not taken: say so now, not after Next. */
-        if (big) { input.value = ""; list.textContent = ""; list.appendChild(make("li", "pm-error", big)); list.scrollIntoView({ block: "center" }); }
+        if (big) { input.value = ""; list.textContent = ""; list.appendChild(make("li", "pm-error", big)).setAttribute("data-pm-msg", "file_refused"); list.scrollIntoView({ block: "center" }); }
       }
       input.addEventListener("change", fresh);
       if (input.files.length) fresh();   /* Firefox keeps the file over a reload */

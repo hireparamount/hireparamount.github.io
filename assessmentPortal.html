@@ -9,29 +9,29 @@
   <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/pm/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
-  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.3">
-  <link rel="stylesheet" href="/app.css?v=4">
-  <script src="/pm/paramount.js?v=1.2.3" defer></script>
+  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.4">
+  <link rel="stylesheet" href="/app.css?v=5">
+  <script src="/pm/paramount.js?v=1.2.4" defer></script>
   <script src="/find.js" defer></script>
-  <script src="/usage.js?v=1.0.1" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="links" async></script>
+  <script src="/usage.js?v=1.1.0" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="links" async></script>
 </head>
 <body class="pm-page">
-  <a class="pm-skip" href="#main">Skip to content</a>
+  <a class="pm-skip" data-pm="skip" href="#main">Skip to content</a>
 
   <header class="pm-nav">
     <div class="pm-container pm-nav__inner">
-      <a class="pm-nav__brand" href="/">
+      <a class="pm-nav__brand" data-pm="logo" href="/">
         <img src="/pm/logo-navy.svg" alt="Paramount" width="88" height="56">
         <span class="pm-nav__app">Tools</span>
       </a>
       <nav aria-label="Main">
         <ul class="pm-nav__links">
-          <li><a href="/">Overview</a></li>
-          <li><a href="/assessmentPortal.html" aria-current="page">Links</a></li>
-          <li><a href="/messages.html">Messages</a></li>
-          <li><a href="/teamApps.html">Apps</a></li>
-          <li><a href="/executableProjects.html">Downloads</a></li>
-          <li><a href="/health.html">Status</a></li>
+          <li><a data-pm="menu_overview" href="/">Overview</a></li>
+          <li><a data-pm="menu_links" href="/assessmentPortal.html" aria-current="page">Links</a></li>
+          <li><a data-pm="menu_messages" href="/messages.html">Messages</a></li>
+          <li><a data-pm="menu_apps" href="/teamApps.html">Apps</a></li>
+          <li><a data-pm="menu_downloads" href="/executableProjects.html">Downloads</a></li>
+          <li><a data-pm="menu_status" href="/health.html">Status</a></li>
         </ul>
       </nav>
     </div>
@@ -83,8 +83,8 @@
       <li class="app-row" data-words="assessment wpm">
         <div class="app-row__text"><h3 class="app-row__title" id="typing-test">Typing test</h3><p>Words per minute and mistakes.</p></div>
         <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://hireparamount.eastus.cloudapp.azure.com/typingAssessment/" data-pm="copy_typing" aria-describedby="typing-test">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://hireparamount.eastus.cloudapp.azure.com/typingAssessment/" target="_blank" rel="noopener" data-pm="open_typing" aria-describedby="typing-test">Open<span class="pm-sr-only"> in a new tab</span></a>
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://assessment.hireparamount.com/typingAssessment/" data-pm="copy_typing" aria-describedby="typing-test">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://assessment.hireparamount.com/typingAssessment/" target="_blank" rel="noopener" data-pm="open_typing" aria-describedby="typing-test">Open<span class="pm-sr-only"> in a new tab</span></a>
         </div>
       </li>
       <li class="app-row" data-words="assessment">
@@ -97,15 +97,15 @@
       <li class="app-row" data-words="assessment">
         <div class="app-row__text"><h3 class="app-row__title" id="insurance-quiz">Insurance quiz</h3><p>Health insurance words. Also called comprehension.</p></div>
         <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://hireparamount.eastus.cloudapp.azure.com/comprehensionAssessment/" data-pm="copy_comprehension" aria-describedby="insurance-quiz">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://hireparamount.eastus.cloudapp.azure.com/comprehensionAssessment/" target="_blank" rel="noopener" data-pm="open_comprehension" aria-describedby="insurance-quiz">Open<span class="pm-sr-only"> in a new tab</span></a>
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://assessment.hireparamount.com/comprehensionAssessment/" data-pm="copy_comprehension" aria-describedby="insurance-quiz">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://assessment.hireparamount.com/comprehensionAssessment/" target="_blank" rel="noopener" data-pm="open_comprehension" aria-describedby="insurance-quiz">Open<span class="pm-sr-only"> in a new tab</span></a>
         </div>
       </li>
       <li class="app-row" data-words="assessment">
         <div class="app-row__text"><h3 class="app-row__title" id="sales-quiz">Sales quiz</h3><p>Questions about sales and customer service.</p></div>
         <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://hireparamount.eastus.cloudapp.azure.com/salesAssessment/" data-pm="copy_sales-and-customer-service" aria-describedby="sales-quiz">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://hireparamount.eastus.cloudapp.azure.com/salesAssessment/" target="_blank" rel="noopener" data-pm="open_sales-and-customer-service" aria-describedby="sales-quiz">Open<span class="pm-sr-only"> in a new tab</span></a>
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://assessment.hireparamount.com/salesAssessment/" data-pm="copy_sales-and-customer-service" aria-describedby="sales-quiz">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://assessment.hireparamount.com/salesAssessment/" target="_blank" rel="noopener" data-pm="open_sales-and-customer-service" aria-describedby="sales-quiz">Open<span class="pm-sr-only"> in a new tab</span></a>
         </div>
       </li>
       </ul>
@@ -127,10 +127,10 @@
         </div>
       </li>
       <li class="app-row" data-words="bundle licensed insurance">
-        <div class="app-row__text"><h3 class="app-row__title" id="license-agent-hub">License agent hub</h3><p>Computer skills test, speed test and insurance quiz with one link.</p></div>
+        <div class="app-row__text"><h3 class="app-row__title" id="license-agent-hub">License hub</h3><p>Computer skills test, speed test and insurance quiz with one link.</p></div>
         <div class="pm-cluster">
-          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://hireparamount.eastus.cloudapp.azure.com/hub_licenseAssessment/" data-pm="copy_license-agent-hub" aria-describedby="license-agent-hub">Copy link</button>
-          <a class="pm-btn pm-btn--ghost" href="https://hireparamount.eastus.cloudapp.azure.com/hub_licenseAssessment/" target="_blank" rel="noopener" data-pm="open_license-agent-hub" aria-describedby="license-agent-hub">Open<span class="pm-sr-only"> in a new tab</span></a>
+          <button class="pm-btn pm-btn--secondary" type="button" data-pm-copy="https://assessment.hireparamount.com/hub_licenseAssessment/" data-pm="copy_license-agent-hub" aria-describedby="license-agent-hub">Copy link</button>
+          <a class="pm-btn pm-btn--ghost" href="https://assessment.hireparamount.com/hub_licenseAssessment/" target="_blank" rel="noopener" data-pm="open_license-agent-hub" aria-describedby="license-agent-hub">Open<span class="pm-sr-only"> in a new tab</span></a>
         </div>
       </li>
       </ul>
@@ -160,9 +160,9 @@
     <div class="pm-container pm-footer__inner">
       <span>Paramount Staffing, LLC</span>
       <ul class="pm-footer__links">
-        <li><a href="https://www.hireparamount.com/privacy-policy">Privacy policy</a></li>
-        <li><a href="/privacyPolicy.html#usage">Usage data</a></li>
-        <li><a href="mailto:support@hireparamount.com">support@hireparamount.com</a></li>
+        <li><a data-pm="privacy" href="https://www.hireparamount.com/privacy-policy">Privacy policy</a></li>
+        <li><a data-pm="usage_data" href="/privacyPolicy.html#usage">Usage data</a></li>
+        <li><a data-pm="mail_support" href="mailto:support@hireparamount.com">support@hireparamount.com</a></li>
       </ul>
     </div>
   </footer>

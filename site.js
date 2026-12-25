@@ -65,7 +65,7 @@
     });
 
     one("#download-app").addEventListener("click", function () {
-      one("#download-started").innerHTML = '<div class="app-note">' + (navigator.onLine === false
+      one("#download-started").innerHTML = '<div class="app-note" data-pm-msg="' + (navigator.onLine === false ? "offline" : "download_started") + '">' + (navigator.onLine === false
         ? "<p><strong>You are offline.</strong> Connect to the internet, then press the button again.</p>"
         : '<p><strong>Your download should start now.</strong> With slow internet it can take a few minutes. Then do step 1.</p><p>Nothing in your Downloads folder? Press the button again.</p><p><a href="#blocked" data-pm="see_blocked">The browser blocks it</a></p>') + "</div>";
       if (window.pm && window.pm.step) window.pm.step("download");

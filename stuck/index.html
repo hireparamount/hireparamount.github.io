@@ -9,17 +9,17 @@
   <link rel="icon" href="/pm/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/pm/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/pm/apple-touch-icon.png">
-  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.3">
-  <link rel="stylesheet" href="/app.css?v=4">
-  <script src="/pm/paramount.js?v=1.2.3" defer></script>
+  <link rel="stylesheet" href="/pm/paramount.css?v=1.2.4">
+  <link rel="stylesheet" href="/app.css?v=5">
+  <script src="/pm/paramount.js?v=1.2.4" defer></script>
   <script src="/help.js" defer></script>
-  <script src="/usage.js?v=1.0.1" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="stuck" async></script>
+  <script src="/usage.js?v=1.1.0" data-to="https://errors.hireparamount.com/_pm/s/public-site" data-page="stuck" async></script>
 </head>
 <body class="pm-page">
-  <a class="pm-skip" href="#main">Skip to content</a>
+  <a class="pm-skip" data-pm="skip" href="#main">Skip to content</a>
   <header class="pm-nav">
     <div class="pm-container pm-nav__inner">
-      <a class="pm-nav__brand" href="https://www.hireparamount.com/">
+      <a class="pm-nav__brand" data-pm="logo" href="https://www.hireparamount.com/">
         <img src="/pm/logo-navy.svg" alt="Paramount" width="88" height="56">
         <span class="pm-nav__app">Help</span>
       </a>
@@ -28,9 +28,9 @@
 
   <main id="main" class="pm-one">
     <h1>Stuck?</h1>
-    <p>Press what happened.<span id="still" hidden> Still stuck? The button at the bottom writes a message for your recruiter.</span></p>
+    <p>Press what happened.<span id="still" hidden> Still stuck? The blue button writes a message for your recruiter.</span></p>
     <div class="app-folds" id="topics">
-      <details class="pm-details" name="stuck"><summary data-pm="stuck_no_email"><h2 class="app-summary">It does not know my email</h2></summary>
+      <details class="pm-details" name="stuck"><summary data-pm="open_topic"><h2 class="app-summary">It does not know my email</h2></summary>
         <div class="pm-details__body" id="no-email">
           <ol>
             <li>Check the spelling.</li>
@@ -38,7 +38,7 @@
             <li>Still not found? Tell your recruiter which email you use.</li>
           </ol>
         </div></details>
-      <details class="pm-details" name="stuck"><summary data-pm="stuck_no_link"><h2 class="app-summary">I cannot find my link</h2></summary>
+      <details class="pm-details" name="stuck"><summary data-pm="open_topic"><h2 class="app-summary">I cannot find my link</h2></summary>
         <div class="pm-details__body" id="no-link">
           <ol>
             <li>Look for the text or email from your recruiter. Look in spam or junk too.</li>
@@ -46,7 +46,7 @@
             <li>No message? Ask your recruiter to send the link again.</li>
           </ol>
         </div></details>
-      <details class="pm-details" name="stuck"><summary data-pm="stuck_old_link"><h2 class="app-summary">My link does not work</h2></summary>
+      <details class="pm-details" name="stuck"><summary data-pm="open_topic"><h2 class="app-summary">My link does not work</h2></summary>
         <div class="pm-details__body" id="old-link">
           <ol>
             <li>Open our newest message and press the link there.</li>
@@ -54,23 +54,23 @@
             <li>Still no? Ask your recruiter for a new link.</li>
           </ol>
         </div></details>
-      <details class="pm-details" name="stuck"><summary data-pm="stuck_no_download"><h2 class="app-summary">The app will not download or open</h2></summary>
+      <details class="pm-details" name="stuck"><summary data-pm="open_topic"><h2 class="app-summary">The app will not download or open</h2></summary>
         <div class="pm-details__body" id="no-download">
           <ol>
             <li>You need a Windows computer for the app.</li>
-            <li>Did the browser or Windows stop it? <a href="/computerDiagnostic.html#blocked">See what to press</a></li>
+            <li>Did the browser or Windows stop it? <a href="/computerDiagnostic.html#blocked" data-pm="see_blocked">See what to press</a></li>
             <li>Is it a computer from work or school? They often block new apps. Use your own.</li>
           </ol>
         </div></details>
-      <details class="pm-details" name="stuck"><summary data-pm="stuck_not_windows"><h2 class="app-summary">I have a Mac, Chromebook, tablet or phone</h2></summary>
+      <details class="pm-details" name="stuck"><summary data-pm="open_topic"><h2 class="app-summary">I have a Mac, Chromebook, tablet or phone</h2></summary>
         <div class="pm-details__body" id="not-windows">
           <ol>
-            <li>On a Mac or Chromebook, open our <a href="/computerDiagnostic.html">computer check page</a>. It shows you another way.</li>
+            <li>On a Mac or Chromebook, open our <a href="/computerDiagnostic.html" data-pm="go_computer_check">computer check page</a>. It shows you another way.</li>
             <li>A phone or tablet does not work for the computer check.</li>
             <li>Tell your recruiter which computer you have. Some jobs need Windows.</li>
           </ol>
         </div></details>
-      <details class="pm-details" name="stuck"><summary data-pm="stuck_no_sound"><h2 class="app-summary">I hear nothing</h2></summary>
+      <details class="pm-details" name="stuck"><summary data-pm="open_topic"><h2 class="app-summary">I hear nothing</h2></summary>
         <div class="pm-details__body" id="no-sound">
           <ol>
             <li>Turn up the sound on the computer and on the headset.</li>
@@ -78,7 +78,7 @@
             <li>Is there a play button on the page? Press it again.</li>
           </ol>
         </div></details>
-      <details class="pm-details" name="stuck"><summary data-pm="stuck_no_camera"><h2 class="app-summary">My camera or microphone does not work</h2></summary>
+      <details class="pm-details" name="stuck"><summary data-pm="open_topic"><h2 class="app-summary">My camera or microphone does not work</h2></summary>
         <div class="pm-details__body" id="no-camera">
           <ol>
             <li>Does the browser ask for the camera? Press <strong>Allow</strong>.</li>
@@ -86,7 +86,7 @@
             <li>Many laptops have a small slider over the camera. Open it.</li>
           </ol>
         </div></details>
-      <details class="pm-details" name="stuck"><summary data-pm="stuck_slow"><h2 class="app-summary">My internet is too slow</h2></summary>
+      <details class="pm-details" name="stuck"><summary data-pm="open_topic"><h2 class="app-summary">My internet is too slow</h2></summary>
         <div class="pm-details__body" id="slow">
           <ol>
             <li>Connect the computer to the router with a cable. Turn Wi-Fi off.</li>
@@ -94,38 +94,38 @@
             <li>Do the test again.</li>
           </ol>
         </div></details>
-      <details class="pm-details" name="stuck"><summary data-pm="stuck_vpn"><h2 class="app-summary">It says I use a VPN</h2></summary>
+      <details class="pm-details" name="stuck"><summary data-pm="open_topic"><h2 class="app-summary">It says I use a VPN</h2></summary>
         <div class="pm-details__body" id="vpn">
           <ol>
-            <li>A VPN is a program that hides where you are. Look for one near the clock.</li>
-            <li>Press Disconnect or close it.</li>
+            <li>A VPN is a program that hides where you are. On a computer, look for one near the clock. On a phone, open Settings and search for VPN.</li>
+            <li>Turn it off, or press Disconnect.</li>
             <li>Do the test again. Is it a computer from work? Use your own.</li>
           </ol>
         </div></details>
-      <details class="pm-details" name="stuck"><summary data-pm="stuck_got_it"><h2 class="app-summary">Did you get my result?</h2></summary>
+      <details class="pm-details" name="stuck"><summary data-pm="open_topic"><h2 class="app-summary">Did you get my result?</h2></summary>
         <div class="pm-details__body" id="got-it">
           <ol>
-            <li>Did the last page say that your result was sent, saved or recorded? Then we have it. You do not need to do it again.</li>
-            <li>Did it show an error, or did you close it too early? Open the same link and do it once more.</li>
+            <li>Did the last page say "Sent", "Results sent" or "Done. We have your result"? Then we have it. You do not need to do it again.</li>
+            <li>Did it show an error, or did you close it too early? Open the same link. Most tests go on where you stopped.</li>
             <li>Not sure? Ask your recruiter before you do it again.</li>
           </ol>
         </div></details>
-      <details class="pm-details" name="stuck"><summary data-pm="stuck_other_email"><h2 class="app-summary">I used another email</h2></summary>
+      <details class="pm-details" name="stuck"><summary data-pm="open_topic"><h2 class="app-summary">I used another email</h2></summary>
         <div class="pm-details__body" id="other-email">
           <ol>
-            <li>You do not need to do the test again.</li>
+            <li>You do not need to do the test again. The last page of most tests has "Change it" for a wrong email.</li>
             <li>Tell your recruiter both emails: the one you used and the one you applied with.</li>
           </ol>
         </div></details>
-      <details class="pm-details" name="stuck"><summary data-pm="stuck_call"><h2 class="app-summary">Nobody is in the call</h2></summary>
+      <details class="pm-details" name="stuck"><summary data-pm="open_topic"><h2 class="app-summary">Nobody is in the call</h2></summary>
         <div class="pm-details__body" id="call">
           <ol>
             <li>Somebody has to let you in. Wait until 10 minutes after the start time.</li>
             <li>Still nobody? Write to your recruiter that you are there, and stay in the call.</li>
-            <li>Did Teams close the call? Open the link again. <a href="/call/">How to join a call</a></li>
+            <li>Did Teams close the call? Open the link again. <a href="/call/" data-pm="go_call">How to join a call</a></li>
           </ol>
         </div></details>
-      <details class="pm-details" name="stuck"><summary data-pm="stuck_other"><h2 class="app-summary">Something else</h2></summary>
+      <details class="pm-details" name="stuck"><summary data-pm="open_topic"><h2 class="app-summary">Something else</h2></summary>
         <div class="pm-details__body" id="other">
           <ol>
             <li>Close the page and open the link again.</li>
@@ -138,14 +138,24 @@
     <div class="pm-actions">
       <button class="pm-btn" type="button" id="copy-message" data-pm="copy_message" hidden>Copy a message for my recruiter</button>
     </div>
+    <p>You can't reach your recruiter? Write to <a href="mailto:support@hireparamount.com?subject=I%20can%27t%20reach%20my%20recruiter" data-pm="mail_support">support@hireparamount.com</a>. Say which job and which email you applied with.</p>
+    <section class="pm-block" aria-labelledby="more">
+      <h2 id="more">More help</h2>
+      <ul class="app-items">
+        <li class="app-item"><a class="app-go" href="/real/" data-pm="go_real"><strong>Is this really Paramount?</strong><span>How to check a message or a page.</span></a></li>
+        <li class="app-item"><a class="app-go" href="/fit/" data-pm="go_fit"><strong>Can I work from home with what I have?</strong><span>Six quick questions.</span></a></li>
+        <li class="app-item"><a class="app-go" href="/computerDiagnostic.html" data-pm="go_computer_check"><strong>Check your computer</strong><span>See if it is ready for a job from home. About 2 minutes.</span></a></li>
+        <li class="app-item"><a class="app-go" href="/call/" data-pm="go_call"><strong>Join your call</strong><span>The call you booked with your recruiter.</span></a></li>
+      </ul>
+    </section>
   </main>
 
   <footer class="pm-footer pm-footer--quiet">
     <div class="pm-container pm-footer__inner">
       <span>Paramount Staffing, LLC</span>
-      <a href="/">All help</a>
-      <a href="https://www.hireparamount.com/privacy-policy" target="_blank" rel="noopener">Privacy policy</a>
-      <a href="/privacyPolicy.html#usage">Usage data</a>
+      <a data-pm="privacy" href="https://www.hireparamount.com/privacy-policy" target="_blank" rel="noopener">Privacy policy</a>
+      <a data-pm="usage_data" href="/privacyPolicy.html#usage">Usage data</a>
+      <span>Something not working? <a href="mailto:support@hireparamount.com" data-pm-help>support@hireparamount.com</a></span>
     </div>
   </footer>
 </body>
